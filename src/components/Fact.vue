@@ -1,40 +1,47 @@
 <template>
-  <section>
+  <div class="temp">
 
-    <b-collapse class="card" animation="slide" aria-id="contentIdForA11y3">
-      <div
-        slot="trigger"
-        slot-scope="props"
-        class="card-header"
-        role="button"
-        aria-controls="contentIdForA11y3">
-        <p class="card-header-title">
-          Component
-        </p>
-        <a class="card-header-icon">
-          <b-icon
-            :icon="props.open ? 'menu-down' : 'menu-up'">
-          </b-icon>
-        </a>
-      </div>
-      <div class="card-content">
-        <div class="content">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec iaculis mauris.
-          <a>#buefy</a>.
+    <div class="tile is-ancestor">
+      <div class="tile is-vertical is-8">
+        <div class="tile">
+          <div class="tile is-parent">
+            <article class="tile is-child notification is-info">
+              <p>{{ fact }}</p>
+
+            </article>
+          </div>
         </div>
       </div>
-      <footer class="card-footer">
-        <a class="card-footer-item">Save</a>
-        <a class="card-footer-item">Edit</a>
-        <a class="card-footer-item">Delete</a>
-      </footer>
-    </b-collapse>
 
-  </section>
+
+    </div>
+
+
+
+    <footer class="footer">
+      <div class="content has-text-centered">
+        <p>
+          Это мое приложение. Мурррк! :)
+        </p>
+      </div>
+    </footer>
+  </div>
+
 </template>
 
 
 
 <script>
-
+  export default {
+    name: 'temp',
+    data () {
+      return {
+        fact: null
+      }
+    },
+    mounted () {
+      this.axios.get('https://192.168.0.32:8000/fact')
+        .then(response => (this.fact = response.data))
+    }
+  }
 </script>
