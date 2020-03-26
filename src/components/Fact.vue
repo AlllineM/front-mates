@@ -1,26 +1,18 @@
 <template>
   <div class="box temp">
       <div class="container">
-        <h4 class="subtitle"> {{ fact }}</h4>
+        <h4 class="subtitle has-text-centered">{{ fact }}</h4>
 
         <div class="columns is-mobile">
           <div class="column">
-            <svg class="inline-svg-icon main-icon"  @click="next">
+            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="next">
               <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
             </svg>
           </div>
+          <div class="column"></div>
+          <div class="column"></div>
           <div class="column">
-            <svg class="inline-svg-icon main-icon" @click="next">
-              <use xlink:href="../../static/img/icons/sprite.svg#exclamation-thick"></use>
-            </svg>
-          </div>
-          <div class="column">
-            <svg class="inline-svg-icon main-icon" @click="next">
-              <use xlink:href="../../static/img/icons/sprite.svg#content-copy"></use>
-            </svg>
-          </div>
-          <div class="column">
-            <svg class="inline-svg-icon main-icon" @click="next">
+            <svg id="thumb-up-outline" class="inline-svg-icon main-icon" @click="next">
               <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
             </svg>
           </div>
@@ -61,7 +53,8 @@
 
 <style>
   .main-icon {
-    max-width: 25px;
+    max-width: 30px;
+    max-height: 50px;
   }
   #arrow-left-bold {
     fill: #7957d5;

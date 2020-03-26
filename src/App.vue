@@ -1,5 +1,7 @@
 <template>
   <div id="app">
+    <div id="wrapper">
+
     <header>
         <b-navbar type="is-light">
           <template slot="brand">
@@ -42,28 +44,40 @@
     </header>
 
 
-    <main>
-      <router-view></router-view>
-    </main>
+      <main>
+        <router-view></router-view>
+      </main>
 
-    <section class="section">
-      <div class="container">
-        <div class="columns is-mobile">
-          <div class="column">
-            <b-button>Добавить факт</b-button>
-          </div>
-          <div class="column">Мэйты</div>
-          <div class="column"></div>
-        </div>
-      </div>
-    </section>
 
+    </div>
     <footer class="footer">
-      <div class="content has-text-centered">
-      </div>
+        <div class="container">
+          <div class="columns is-mobile">
+            <div class="column">
+              <svg id="exclamation-thick" class="inline-svg-icon footer-icon" @click="next">
+                <use xlink:href="../../static/img/icons/sprite.svg#exclamation-thick"></use>
+              </svg>
+            </div>
+            <div class="column">
+              <svg id="content-copy" class="inline-svg-icon footer-icon" @click="next">
+                <use xlink:href="../../static/img/icons/sprite.svg#content-copy"></use>
+              </svg>
+            </div>
+            <div class="column">
+              <svg id="account-multiple" class="inline-svg-icon footer-icon"  @click="next">
+                <use xlink:href="../../static/img/icons/sprite.svg#account-multiple"></use>
+              </svg>
+            </div>
+            <div class="column">
+              <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="next">
+                <use xlink:href="../../static/img/icons/sprite.svg#plus-circle"></use>
+              </svg>
+            </div>
+          </div>
+        </div>
     </footer>
-
   </div>
+
 </template>
 
 <script>
@@ -78,10 +92,29 @@ export default {
     max-height: 20px;
     margin-right: 5px;
   }
+  .footer-icon {
+    max-width: 25px;
+    max-height: 25px;
+  }
   #star {
     fill: #ffd800
   }
   #circle-multiple {
     fill: #ffd800
+  }
+  html, body, #app {
+    height: 100%;
+  }
+  #app {
+    display: flex;
+    flex-direction: column;
+  }
+  #wrapper {
+    flex: 1 0 auto;
+  }
+  .footer {
+    flex-shrink: 0;
+    padding: 1.3rem;
+    background-color: #f5f5f5;
   }
 </style>
