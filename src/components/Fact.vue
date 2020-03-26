@@ -5,12 +5,20 @@
 
         <div class="columns is-mobile">
           <div class="column">
-            <b-button type="is-primary" @click="next">skip</b-button>
+            <span @click="next">
+              <svg class="inline-svg-icon main-icon">
+                <use xlink:href="../../static/img/icons/sprite.svg#previous"></use>
+              </svg>
+            </span>
           </div>
-          <div class="column"></div>
-          <div class="column"></div>
+          <div class="column">Пожаловаться</div>
+          <div class="column">Дубуль</div>
           <div class="column">
-            <b-button type="is-success" @click="like">like</b-button>
+             <span @click="next">
+              <svg class="inline-svg-icon main-icon">
+                <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
+              </svg>
+            </span>
           </div>
         </div>
       </div>
@@ -46,3 +54,9 @@
     }
   }
 </script>
+
+<style>
+  .main-icon {
+    max-width: 40px;
+  }
+</style>
