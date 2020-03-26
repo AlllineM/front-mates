@@ -1,7 +1,6 @@
 <template>
   <div id="app">
     <header>
-      <div class="box">
         <b-navbar type="is-light">
           <template slot="brand">
             <b-navbar-item tag="router-link" :to="{ path: '/' }">
@@ -10,8 +9,18 @@
                 alt="Murr!"
               >
             </b-navbar-item>
-            <b-navbar-item>1456 рейтинг</b-navbar-item>
-            <b-navbar-item>15000 баланс</b-navbar-item>
+            <b-navbar-item>
+              <svg id="star" class="inline-svg-icon nav-icon" @click="next">
+                <use xlink:href="../../static/img/icons/sprite.svg#star"></use>
+              </svg>
+              1456
+            </b-navbar-item>
+            <b-navbar-item>
+              <svg id="circle-multiple" class="inline-svg-icon nav-icon" @click="next">
+                <use xlink:href="../../static/img/icons/sprite.svg#circle-multiple"></use>
+              </svg>
+              15000
+            </b-navbar-item>
           </template>
           <template slot="start">
             <b-navbar-item href="#">Профиль</b-navbar-item>
@@ -30,7 +39,6 @@
             </b-navbar-item>
           </template>
         </b-navbar>
-      </div>
     </header>
 
 
@@ -65,5 +73,15 @@ export default {
 </script>
 
 <style>
-
+  .nav-icon {
+    max-width: 20px;
+    max-height: 20px;
+    margin-right: 5px;
+  }
+  #star {
+    fill: #ffd800
+  }
+  #circle-multiple {
+    fill: #ffd800
+  }
 </style>

@@ -5,20 +5,24 @@
 
         <div class="columns is-mobile">
           <div class="column">
-            <span @click="next">
-              <svg class="inline-svg-icon main-icon">
-                <use xlink:href="../../static/img/icons/sprite.svg#previous"></use>
-              </svg>
-            </span>
+            <svg class="inline-svg-icon main-icon"  @click="next">
+              <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
+            </svg>
           </div>
-          <div class="column">Пожаловаться</div>
-          <div class="column">Дубуль</div>
           <div class="column">
-             <span @click="next">
-              <svg class="inline-svg-icon main-icon">
-                <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
-              </svg>
-            </span>
+            <svg class="inline-svg-icon main-icon" @click="next">
+              <use xlink:href="../../static/img/icons/sprite.svg#exclamation-thick"></use>
+            </svg>
+          </div>
+          <div class="column">
+            <svg class="inline-svg-icon main-icon" @click="next">
+              <use xlink:href="../../static/img/icons/sprite.svg#content-copy"></use>
+            </svg>
+          </div>
+          <div class="column">
+            <svg class="inline-svg-icon main-icon" @click="next">
+              <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
+            </svg>
           </div>
         </div>
       </div>
@@ -57,6 +61,18 @@
 
 <style>
   .main-icon {
-    max-width: 40px;
+    max-width: 25px;
+  }
+  #arrow-left-bold {
+    fill: #7957d5;
+  }
+  #exclamation-thick {
+    fill: #ff3860;
+  }
+  #content-copy {
+    fill: #ffdd57;
+  }
+  #thumb-up-outline {
+    fill: #23d160;
   }
 </style>
