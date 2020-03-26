@@ -53,22 +53,22 @@
     <footer class="footer">
         <div class="container">
           <div class="columns is-mobile">
-            <div class="column">
+            <div class="column has-text-centered">
               <svg id="exclamation-thick" class="inline-svg-icon footer-icon" @click="next">
                 <use xlink:href="../../static/img/icons/sprite.svg#exclamation-thick"></use>
               </svg>
             </div>
-            <div class="column">
+            <div class="column has-text-centered">
               <svg id="content-copy" class="inline-svg-icon footer-icon" @click="next">
                 <use xlink:href="../../static/img/icons/sprite.svg#content-copy"></use>
               </svg>
             </div>
-            <div class="column">
+            <div class="column has-text-centered">
               <svg id="account-multiple" class="inline-svg-icon footer-icon"  @click="next">
                 <use xlink:href="../../static/img/icons/sprite.svg#account-multiple"></use>
               </svg>
             </div>
-            <div class="column">
+            <div class="column has-text-centered">
               <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="next">
                 <use xlink:href="../../static/img/icons/sprite.svg#plus-circle"></use>
               </svg>
