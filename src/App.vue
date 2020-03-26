@@ -42,11 +42,11 @@
       <div class="container">
         <div class="columns is-mobile">
           <div class="column">
-            <b-button @click="next">skip</b-button>
+            <b-button>skip</b-button>
           </div>
           <div class="column"></div>
           <div class="column">
-            <b-button @click="like">like</b-button>
+            <b-button>like</b-button>
           </div>
         </div>
       </div>
