@@ -43,11 +43,9 @@
         </b-navbar>
     </header>
 
-
       <main>
         <router-view></router-view>
       </main>
-
 
     </div>
     <footer class="footer">
@@ -118,6 +116,12 @@ export default {
   }
   #plus-circle {
     fill: #7957d5
+  }
+  #exclamation-thick {
+    fill: #ff3860;
+  }
+  #content-copy {
+    fill: #ffdd57;
   }
   html, body, #app {
     height: 100%;

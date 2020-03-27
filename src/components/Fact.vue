@@ -1,5 +1,5 @@
 <template>
-  <div class="fact">
+  <div id="fact" class="fact">
     <br>
     <br>
     <div class="container">
@@ -83,12 +83,6 @@
   }
   #arrow-left-bold {
     fill: #7957d5;
-  }
-  #exclamation-thick {
-    fill: #ff3860;
-  }
-  #content-copy {
-    fill: #ffdd57;
   }
   #thumb-up-outline {
     fill: #23d160;
