@@ -12,13 +12,13 @@
               >
             </b-navbar-item>
             <b-navbar-item>
-              <svg id="star" class="inline-svg-icon nav-icon" @click="next">
+              <svg id="star" class="inline-svg-icon nav-icon">
                 <use xlink:href="../../static/img/icons/sprite.svg#star"></use>
               </svg>
               1456
             </b-navbar-item>
             <b-navbar-item>
-              <svg id="circle-multiple" class="inline-svg-icon nav-icon" @click="next">
+              <svg id="circle-multiple" class="inline-svg-icon nav-icon">
                 <use xlink:href="../../static/img/icons/sprite.svg#circle-multiple"></use>
               </svg>
               15000
@@ -54,22 +54,22 @@
         <div class="container">
           <div class="columns is-mobile">
             <div class="column has-text-centered">
-              <svg id="exclamation-thick" class="inline-svg-icon footer-icon" @click="next">
+              <svg id="exclamation-thick" class="inline-svg-icon footer-icon">
                 <use xlink:href="../../static/img/icons/sprite.svg#exclamation-thick"></use>
               </svg>
             </div>
             <div class="column has-text-centered">
-              <svg id="content-copy" class="inline-svg-icon footer-icon" @click="next">
+              <svg id="content-copy" class="inline-svg-icon footer-icon">
                 <use xlink:href="../../static/img/icons/sprite.svg#content-copy"></use>
               </svg>
             </div>
             <div class="column has-text-centered">
-              <svg id="account-multiple" class="inline-svg-icon footer-icon"  @click="next">
+              <svg id="account-multiple" class="inline-svg-icon footer-icon"  @click="mates">
                 <use xlink:href="../../static/img/icons/sprite.svg#account-multiple"></use>
               </svg>
             </div>
             <div class="column has-text-centered">
-              <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="next">
+              <svg id="plus-circle" class="inline-svg-icon footer-icon">
                 <use xlink:href="../../static/img/icons/sprite.svg#plus-circle"></use>
               </svg>
             </div>
@@ -82,7 +82,18 @@
 
 <script>
 export default {
-  name: 'app'
+  name: 'app',
+  data () {
+    return {
+      fact: null,
+      url: 'https://192.168.0.32:8000/'
+    }
+  },
+  methods: {
+    mates () {
+      this.$router.push('mates')
+    }
+  }
 }
 </script>
 

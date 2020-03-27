@@ -1,5 +1,5 @@
 <template>
-  <div class="temp">
+  <div class="fact">
     <br>
     <br>
     <div class="container">
@@ -29,12 +29,12 @@
 
 <script>
   export default {
-    name: 'temp',
+    name: 'fact',
     data () {
       return {
         fact: null,
         url: 'https://192.168.0.32:8000/',
-        postBody: { // пример данных для отправки(позже они преобразуются в json)
+        postBody: {
           user_id: 51,
           fact_id: null,
           status: null
