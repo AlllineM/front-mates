@@ -102,6 +102,12 @@ export default {
   #circle-multiple {
     fill: #ffd800
   }
+  #account-multiple {
+    fill: #23d160
+  }
+  #plus-circle {
+    fill: #7957d5
+  }
   html, body, #app {
     height: 100%;
   }

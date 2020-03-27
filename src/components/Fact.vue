@@ -1,24 +1,26 @@
 <template>
-  <div class="box temp">
-      <div class="container">
-        <h4 class="subtitle has-text-centered">{{ fact }}</h4>
-
-        <div class="columns is-mobile">
-          <div class="column has-text-centered"">
-            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="next">
-              <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
-            </svg>
-          </div>
-          <div class="column"></div>
-          <div class="column"></div>
-          <div class="column has-text-centered"">
-            <svg id="thumb-up-outline" class="inline-svg-icon main-icon" @click="next">
-              <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
-            </svg>
-          </div>
+  <div class="temp">
+    <br>
+    <br>
+    <div class="container">
+      <div class="columns is-mobile">
+        <div class="column has-text-centered">
+          <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="next">
+            <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
+          </svg>
+        </div>
+        <div class="column has-text-centered">
+          <svg id="thumb-up-outline" class="inline-svg-icon main-icon" @click="next">
+            <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
+          </svg>
         </div>
       </div>
-
+    </div>
+    <div class="box">
+      <div class="container">
+        <h4 class="subtitle has-text-centered">{{ fact }}</h4>
+      </div>
+    </div>
 
   </div>
 </template>
