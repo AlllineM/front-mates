@@ -25,7 +25,7 @@
     data () {
       return {
         mates: null,
-        url: 'https://192.168.0.32:8000/',
+        url: 'https://localhost:8000/',
         postBody: {
           user_id: 49
         }

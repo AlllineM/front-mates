@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div id="app" v-on:timeupdate="update">
     <div id="wrapper">
 
     <header>
@@ -15,13 +15,13 @@
               <svg id="star" class="inline-svg-icon nav-icon">
                 <use xlink:href="../../static/img/icons/sprite.svg#star"></use>
               </svg>
-              1456
+              {{ rating }}
             </b-navbar-item>
             <b-navbar-item>
               <svg id="circle-multiple" class="inline-svg-icon nav-icon">
                 <use xlink:href="../../static/img/icons/sprite.svg#circle-multiple"></use>
               </svg>
-              15000
+              {{ balance }}
             </b-navbar-item>
           </template>
           <template slot="start">
@@ -83,13 +83,16 @@ export default {
   name: 'app',
   data () {
     return {
-      fact: null,
-      url: 'https://192.168.0.32:8000/'
+      balance: 15000,
+      rating: 123
     }
   },
   methods: {
     mates () {
       this.$router.push('mates')
+    },
+    update (id) {
+      console.log('qq')
     }
   }
 }

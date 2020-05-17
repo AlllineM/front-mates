@@ -33,7 +33,7 @@
     data () {
       return {
         fact: null,
-        url: 'https://192.168.0.32:8000/',
+        url: 'https://localhost:8000/',
         postBody: {
           user_id: 51,
           fact_id: null,
@@ -53,9 +53,10 @@
         const str = JSON.stringify(this.postBody)
         this.axios.post(this.url + 'reaction/add', str)
           .then((response) => {
-            console.log(response)
+            // this.$emit('upd', response.balance)
           })
           .catch((error) => {
+            this.$emit('upd', 23423)
             console.log(error)
           })
       },
