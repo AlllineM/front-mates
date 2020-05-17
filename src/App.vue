@@ -5,13 +5,13 @@
     <header>
         <b-navbar type="is-light">
           <template slot="brand">
-            <b-navbar-item tag="router-link" :to="{ path: '/' }">
+            <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
               <img
                 src="../static/img/Murr.jpg"
                 alt="Murr!"
               >
             </b-navbar-item>
-            <b-navbar-item>
+            <b-navbar-item> `
               <svg id="star" class="inline-svg-icon nav-icon">
                 <use xlink:href="../../static/img/icons/sprite.svg#star"></use>
               </svg>
@@ -52,13 +52,8 @@
         <div class="container">
           <div class="columns is-mobile">
             <div class="column has-text-centered">
-              <svg id="exclamation-thick" class="inline-svg-icon footer-icon">
-                <use xlink:href="../../static/img/icons/sprite.svg#exclamation-thick"></use>
-              </svg>
-            </div>
-            <div class="column has-text-centered">
-              <svg id="content-copy" class="inline-svg-icon footer-icon">
-                <use xlink:href="../../static/img/icons/sprite.svg#content-copy"></use>
+              <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="fact">
+                <use xlink:href="../../static/img/icons/sprite.svg#home"></use>
               </svg>
             </div>
             <div class="column has-text-centered">
@@ -91,6 +86,9 @@ export default {
     mates () {
       this.$router.push('mates')
     },
+    fact () {
+      this.$router.push('fact')
+    },
     update (id) {
       console.log('qq')
     }
@@ -108,23 +106,14 @@ export default {
     max-width: 25px;
     max-height: 25px;
   }
-  #star {
-    fill: #ffd800
-  }
-  #circle-multiple {
+  #star, #circle-multiple {
     fill: #ffd800
   }
   #account-multiple {
     fill: #23d160
   }
-  #plus-circle {
+  #plus-circle, #home {
     fill: #7957d5
-  }
-  #exclamation-thick {
-    fill: #ff3860;
-  }
-  #content-copy {
-    fill: #ffdd57;
   }
   html, body, #app {
     height: 100%;

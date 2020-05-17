@@ -7,6 +7,7 @@ import VueAxios from 'vue-axios'
 import VueRouter from 'vue-router'
 import Fact from './components/Fact.vue'
 import Mates from './components/Mates.vue'
+import Profile from './components/Profile.vue'
 
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
@@ -16,7 +17,8 @@ Vue.config.productionTip = false
 
 const routes = [
   { path: '/fact', component: Fact },
-  { path: '/mates', component: Mates }
+  { path: '/mates', component: Mates },
+  { path: '/profile', component: Profile }
 ]
 
 const router = new VueRouter({

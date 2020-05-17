@@ -2,6 +2,7 @@
   <div id="fact" class="fact">
     <br>
     <br>
+    <br>
     <div class="container">
       <div class="columns is-mobile">
         <div class="column has-text-centered">
@@ -19,6 +20,20 @@
     <div class="box">
       <div class="container">
         <h4 class="subtitle has-text-centered">{{ fact }}</h4>
+      </div>
+    </div>
+    <div class="container">
+      <div class="columns is-mobile">
+        <div class="column has-text-centered">
+          <svg id="exclamation-thick" class="inline-svg-icon footer-icon">
+            <use xlink:href="../../static/img/icons/sprite.svg#exclamation-thick"></use>
+          </svg>
+        </div>
+        <div class="column has-text-centered">
+          <svg id="content-copy" class="inline-svg-icon footer-icon">
+            <use xlink:href="../../static/img/icons/sprite.svg#content-copy"></use>
+          </svg>
+        </div>
       </div>
     </div>
 
@@ -87,5 +102,11 @@
   }
   #thumb-up-outline {
     fill: #23d160;
+  }
+  #exclamation-thick {
+    fill: #ff3860;
+  }
+  #content-copy {
+    fill: #ffdd57;
   }
 </style>
