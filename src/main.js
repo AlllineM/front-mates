@@ -8,6 +8,9 @@ import VueRouter from 'vue-router'
 import Fact from './components/Fact.vue'
 import Mates from './components/Mates.vue'
 import Profile from './components/Profile.vue'
+import Reg from './components/Reg.vue'
+import Login from './components/Login.vue'
+import Welcome from './components/Welcome.vue'
 
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
@@ -18,7 +21,10 @@ Vue.config.productionTip = false
 const routes = [
   { path: '/fact', component: Fact },
   { path: '/mates', component: Mates },
-  { path: '/profile', component: Profile }
+  { path: '/profile', component: Profile },
+  { path: '/reg', component: Reg },
+  { path: '/login', component: Login },
+  { path: '/welcome', component: Welcome }
 ]
 
 const router = new VueRouter({
