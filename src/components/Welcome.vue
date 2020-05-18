@@ -1,18 +1,18 @@
 <template>
-  <section>
-    <div class="box">
-      <div class="container">
+  <div id="welcome">
+    <figure class="image is-128x128">
+      <img src="../../static/img/logo.png">
+    </figure>
 
         <div class="buttons">
-          <b-button type="is-primary" outlined  @click="login">войти</b-button>
+          <b-button type="is-dark" outlined  @click="login">войти</b-button>
           или
 
-          <b-button type="is-primary" outlined  @click="reg">зарегистрироваться</b-button>
+          <b-button type="is-dark" outlined  @click="reg">зарегистрироваться</b-button>
         </div>
 
-      </div>
-    </div>
-  </section>
+  </div>
+
 </template>
 
 <script>
@@ -27,3 +27,10 @@
     }
   }
 </script>
+
+<style>
+  #welcome {
+    background-image: url("../../static/img/fon.png");
+    background-size: cover;
+  }
+</style>
