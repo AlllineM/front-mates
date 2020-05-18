@@ -37,10 +37,43 @@
 
 <script>
   export default {
+    data () {
+      return {
+        fact: null,
+        url: 'http://192.168.0.102:8000/',
+        postBody: {
+          user_id: 51,
+          fact_id: null,
+          status: null
+        }
+      }
+    },
     methods: {
       login () {
         this.$router.push('login')
+      },
+      getRundomFact () {
+        this.axios.get(this.url + 'fact')
+          .then((response) => {
+            this.fact = response.data.body
+            this.postBody.fact_id = response.data.id
+          })
+      },
+      sentReaction () {
+        const str = JSON.stringify(this.postBody)
+        this.axios.post(this.url + 'reaction/add', str)
+          .then((response) => {
+            // this.$emit('upd', response.balance)
+          })
+          .catch((error) => {
+            this.$emit('upd', 23423)
+            console.log(error)
+          })
       }
+    },
+    mounted () {
+      this.getRundomFact()
     }
   }
 </script>
+
