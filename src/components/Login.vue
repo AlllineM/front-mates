@@ -14,9 +14,22 @@
 
         <div class="buttons">
           <b-button type="is-primary" outlined>войти</b-button>
+
+          <span>нет аккаунта?</span>
+          <b-button type="is-primary" outlined @click="reg">зарегистрироваться</b-button>
         </div>
 
       </div>
     </div>
   </section>
 </template>
+
+<script>
+  export default {
+    methods: {
+      reg () {
+        this.$router.push('reg')
+      }
+    }
+  }
+</script>
