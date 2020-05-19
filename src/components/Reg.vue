@@ -1,37 +1,40 @@
 <template>
-  <section>
     <div class="box">
       <div class="container">
         <h3 class="title">регистрация</h3>
 
-        <b-field label="телефон">
-          <b-input type="phone"></b-input>
-        </b-field>
+         <form v-on:submit.prevent="reg" novalidate>
 
-        <b-field label="логин">
-          <b-input maxlength="30"></b-input>
-        </b-field>
+          <div v-if="error" class="alert alert-danger">
+            {{error}}
+          </div>
 
-        <b-field label="пароль">
-          <b-input type="password" maxlength="30"></b-input>
-        </b-field>
+          <b-field label="телефон">
+            <b-input type="phone" v-model="phone"></b-input>
+          </b-field>
 
-        <b-field label="пароль еще раз">
-          <b-input type="password" maxlength="30"></b-input>
-        </b-field>
+           <b-field label="пароль">
+             <b-input type="password" v-model="password" maxlength="30"></b-input>
+           </b-field>
 
-        <div class="buttons">
-          <b-button type="is-primary" outlined>зарегистрироваться</b-button>
+           <b-field label="пароль еще раз">
+             <b-input type="password" maxlength="30"></b-input>
+           </b-field>
 
-          уже есть аккаунт?
+           <div class="buttons">
+             <b-button type="is-primary" native-type="submit" outlined>зарегистрироваться</b-button>
 
-          <b-button type="is-primary" outlined @click="login">войти</b-button>
+             уже есть аккаунт?
 
-        </div>
+             <b-button type="is-primary" outlined native-type="button" @click="singIn">войти</b-button>
+           </div>
+
+          </form>
+
 
       </div>
     </div>
-  </section>
+
 </template>
 
 
@@ -39,30 +42,23 @@
   export default {
     data () {
       return {
-        fact: null,
-        url: 'http://192.168.0.102:8000/',
-        postBody: {
-          user_id: 51,
-          fact_id: null,
-          status: null
-        }
+        url: 'https://localhost:8000/'
       }
     },
     methods: {
-      login () {
+      singIn () {
         this.$router.push('login')
       },
-      getRundomFact () {
-        this.axios.get(this.url + 'fact')
+      reg () {
+        console.log(this.phone)
+        const str = JSON.stringify({
+          phone: this.phone,
+          password: this.password
+        })
+        this.axios
+          .post(this.url + 'user/register', str)
           .then((response) => {
-            this.fact = response.data.body
-            this.postBody.fact_id = response.data.id
-          })
-      },
-      sentReaction () {
-        const str = JSON.stringify(this.postBody)
-        this.axios.post(this.url + 'reaction/add', str)
-          .then((response) => {
+            console.log(response.data)
             // this.$emit('upd', response.balance)
           })
           .catch((error) => {
@@ -70,9 +66,6 @@
             console.log(error)
           })
       }
-    },
-    mounted () {
-      this.getRundomFact()
     }
   }
 </script>
