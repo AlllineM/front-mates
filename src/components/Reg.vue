@@ -52,11 +52,22 @@
       reg () {
         console.log(this.phone)
         const str = JSON.stringify({
-          phone: this.phone,
-          password: this.password
+          registration_form: {
+            phone: this.phone,
+            plainPassword: this.password,
+            agreeTerms: 1,
+            _token: 'nZAyx5lhGedvrgq4GZSKa8KXCH0LsQNXVbERQzPB6cg'
+          }
         })
+        console.log(str)
         this.axios
-          .post(this.url + 'user/register', str)
+          .post(this.url + 'register', {
+            registration_form: {
+              phone: this.phone,
+              plainPassword: this.password,
+              agreeTerms: 1,
+            }
+          })
           .then((response) => {
             console.log(response.data)
             // this.$emit('upd', response.balance)
