@@ -11,6 +11,7 @@ import Profile from './components/Profile.vue'
 import Reg from './components/Reg.vue'
 import Login from './components/Login.vue'
 import Welcome from './components/Welcome.vue'
+import AddFact from './components/AddFact.vue'
 
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
@@ -24,7 +25,8 @@ const routes = [
   { path: '/profile', component: Profile },
   { path: '/reg', component: Reg },
   { path: '/login', component: Login },
-  { path: '/welcome', component: Welcome }
+  { path: '/welcome', component: Welcome },
+  { path: '/add-fact', component: AddFact }
 ]
 
 const router = new VueRouter({

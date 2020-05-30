@@ -50,13 +50,11 @@
         this.$router.push('login')
       },
       reg () {
-        console.log(this.phone)
         const str = JSON.stringify({
           phone: this.phone,
           plainPassword: this.password,
           agreeTerms: 1
         })
-        console.log(str)
         this.axios
           .post(this.url + 'register', str)
           .then((response) => {

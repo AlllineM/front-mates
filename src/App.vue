@@ -46,7 +46,7 @@
               </svg>
             </div>
             <div class="column has-text-centered">
-              <svg id="plus-circle" class="inline-svg-icon footer-icon">
+              <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="addFact">
                 <use xlink:href="../../static/img/icons/sprite.svg#plus-circle"></use>
               </svg>
             </div>
@@ -72,6 +72,9 @@ export default {
     },
     fact () {
       this.$router.push('fact')
+    },
+    addFact () {
+      this.$router.push('add-fact')
     },
     update (id) {
       console.log('qq')
