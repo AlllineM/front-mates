@@ -9,7 +9,7 @@
           </div>
 
            <b-field label="Добавь факт о себе">
-             <b-input v-model="message" maxlength="200" type="textarea"></b-input>
+             <b-input v-model="body" maxlength="200" type="textarea"></b-input>
            </b-field>
 
            <div class="buttons">
@@ -35,7 +35,7 @@
     methods: {
       reg () {
         const str = JSON.stringify({
-          message: this.message
+          body: this.body
         })
         this.axios
           .post(this.url + 'fact/add', str)

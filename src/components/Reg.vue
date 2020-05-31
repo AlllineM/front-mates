@@ -56,7 +56,7 @@
           agreeTerms: 1
         })
         this.axios
-          .post(this.url + 'register', str)
+          .post(this.url + 'user/add', str)
           .then((response) => {
             console.log(response.data)
             // this.$emit('upd', response.balance)
