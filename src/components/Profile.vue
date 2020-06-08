@@ -2,9 +2,14 @@
   <section>
     <div class="box">
       <div class="container">
+        <h3>Murr</h3>
+
+        <div>Мэйты</div>
+        <div>Мои заявки</div>
 
         <div class="buttons">
           <b-button type="is-primary" outlined @click="welcome">выход</b-button>
+
         </div>
 
       </div>
