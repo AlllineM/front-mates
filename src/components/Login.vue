@@ -4,20 +4,31 @@
       <div class="container">
         <h3 class="title">вход</h3>
 
-        <b-field label="телефон">
-          <b-input type="phone"></b-input>
-        </b-field>
+        <form v-on:submit.prevent="reg" novalidate>
 
-        <b-field label="пароль">
-          <b-input type="password" maxlength="30"></b-input>
-        </b-field>
+          <div v-if="error" class="alert alert-danger">
+            {{error}}
+          </div>
 
-        <div class="buttons">
-          <b-button type="is-primary" outlined>войти</b-button>
+          <b-field label="телефон">
+            <b-input type="phone" v-model="phone"></b-input>
+          </b-field>
 
-          <span>нет аккаунта?</span>
-          <b-button type="is-primary" outlined @click="reg">зарегистрироваться</b-button>
-        </div>
+          <b-field label="пароль">
+            <b-input type="password" v-model="password" maxlength="30"></b-input>
+          </b-field>
+
+          <b-field>
+            <b-input type="hidden" v-model="csrf_token"></b-input>
+          </b-field>
+
+          <div class="buttons">
+            <b-button type="is-primary" outlined @click="singIn">войти</b-button>
+
+            <span>нет аккаунта?</span>
+            <b-button type="is-primary" outlined @click="reg">зарегистрироваться</b-button>
+          </div>
+        </form>
 
       </div>
     </div>
@@ -26,9 +37,30 @@
 
 <script>
   export default {
+    data () {
+      return {
+        url: 'https://localhost:8000/'
+      }
+    },
     methods: {
       reg () {
         this.$router.push('reg')
+      },
+      singIn () {
+        const str = JSON.stringify({
+          phone: this.phone,
+          password: this.password,
+          csrf_token: 'PjwQJJrSJJjDc2_RhvpqX1SM6hFdtU4UzLnW_DTo-iQ'
+        })
+        this.axios
+          .post(this.url + 'user/login', str)
+          .then((response) => {
+            console.log(response.data)
+          })
+          .catch((error) => {
+            this.$emit('upd', 23423)
+            console.log(error)
+          })
       }
     }
   }
