@@ -48,7 +48,7 @@
     data () {
       return {
         fact: null,
-        url: 'https://localhost:8000/',
+        url: 'https://localhost:8000/api/v.0/',
         postBody: {
           user_id: 51,
           fact_id: null,

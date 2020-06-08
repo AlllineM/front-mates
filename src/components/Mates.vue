@@ -40,7 +40,7 @@
     data () {
       return {
         mates: null,
-        url: 'https://localhost:8000/',
+        url: 'https://localhost:8000/api/v.0/',
         postBody: {
           user_id: 49
         },
@@ -66,8 +66,8 @@
       },
       sendRequest (mateId) {
         const str = JSON.stringify({
-          userId: 49,
-          mateId: this.mateId
+          userFrom: 49,
+          userTo: this.mateId
         })
         this.axios
           .post(this.url + 'request/add', str)

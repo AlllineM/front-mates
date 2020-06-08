@@ -42,7 +42,7 @@
   export default {
     data () {
       return {
-        url: 'https://localhost:8000/'
+        url: 'https://localhost:8000/api/v.0/'
       }
     },
     methods: {
