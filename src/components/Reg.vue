@@ -58,7 +58,6 @@
         this.axios
           .post(this.url + 'user/add', str)
           .then((response) => {
-            console.log(response.data)
             // this.$emit('upd', response.balance)
           })
           .catch((error) => {

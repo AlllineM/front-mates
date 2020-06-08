@@ -2,11 +2,11 @@
   <div id="fact" class="fact">
 
     <div class="box" v-for="mate in mates">
-*/8        <div class="columns is-mobile">
+         <div class="columns is-mobile">
           <div class="column has-text-centered">
             <button class="button is-light"
                     @click="isCardModalActive = true
-                    showModal(mate.nick)">
+                    showModal(mate.nick, mate.userAliker)">
               {{ mate.nick }}
             </button>
           </div>
@@ -21,7 +21,7 @@
                 Отправить заявку пользователю {{ mateNick }} за 900 монет?
               </section>
               <footer class="modal-card-foot">
-                <button class="button ">отправить заявку</button>
+                <button class="button" type="button" @click="sendRequest(mateId)">отправить заявку</button>
                 <button class="button" type="button" @click="$parent.close()">отмена</button>
               </footer>
             </div>
@@ -45,7 +45,8 @@
           user_id: 49
         },
         isCardModalActive: false,
-        mateNick: null
+        mateNick: null,
+        mateId: null
       }
     },
     methods: {
@@ -59,8 +60,24 @@
             console.log(error)
           })
       },
-      showModal (nick) {
+      showModal (nick, id) {
         this.mateNick = nick
+        this.mateId = id
+      },
+      sendRequest (mateId) {
+        const str = JSON.stringify({
+          userId: 49,
+          mateId: this.mateId
+        })
+        this.axios
+          .post(this.url + 'request/add', str)
+          .then((response) => {
+            // this.$emit('upd', response.balance)
+          })
+          .catch((error) => {
+            this.$emit('upd', 23423)
+            console.log(error)
+          })
       }
     },
     mounted () {
