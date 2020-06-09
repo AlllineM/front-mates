@@ -4,10 +4,9 @@
       <div class="container">
         <h3>Murr</h3>
 
-        <div>Мэйты</div>
-        <div>Мои заявки</div>
-
         <div class="buttons">
+          <b-button type="is-text">мэйты</b-button>
+          <b-button type="is-text" @click="requests">заявки</b-button>
           <b-button type="is-primary" outlined @click="welcome">выход</b-button>
 
         </div>
@@ -22,6 +21,9 @@
     methods: {
       welcome () {
         this.$router.push('welcome')
+      },
+      requests () {
+        this.$router.push('requests')
       }
     }
   }
