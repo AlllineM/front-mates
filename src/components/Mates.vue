@@ -1,5 +1,5 @@
 <template>
-  <div id="fact" class="fact">
+  <div id="mates" class="mates">
 
     <div class="box" v-for="mate in mates">
          <div class="columns is-mobile">
