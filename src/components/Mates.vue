@@ -11,6 +11,9 @@
             </button>
           </div>
           <div class="column has-text-centered">{{ mate.cnt }}</div>
+          <div class="column has-text-centered">
+            <button class="button is-text" @click="mateCard">карточка</button>
+          </div>
 
           <b-modal :active.sync="isCardModalActive" :width="640" scroll="keep">
             <div class="modal-card" style="width: auto">
@@ -78,6 +81,9 @@
             this.$emit('upd', 23423)
             console.log(error)
           })
+      },
+      mateCard () {
+        this.$router.push('mate-card')
       }
     },
     mounted () {

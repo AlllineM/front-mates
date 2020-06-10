@@ -13,6 +13,7 @@ import Login from './components/Login.vue'
 import Welcome from './components/Welcome.vue'
 import AddFact from './components/AddFact.vue'
 import Requests from './components/Requests.vue'
+import MateCard from './components/MateCard.vue'
 
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
@@ -28,7 +29,8 @@ const routes = [
   { path: '/login', component: Login },
   { path: '/welcome', component: Welcome },
   { path: '/add-fact', component: AddFact },
-  { path: '/requests', component: Requests }
+  { path: '/requests', component: Requests },
+  { path: '/mate-card', component: MateCard }
 ]
 
 const router = new VueRouter({

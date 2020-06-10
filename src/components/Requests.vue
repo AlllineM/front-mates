@@ -1,16 +1,23 @@
 <template>
   <div id="fact" class="fact">
 
-    <h2>входящие заявки</h2>
+    <div class="has-text-centered"><b>входящие заявки</b></div>
     <div class="box" v-for="request in requests.in">
       <div class="columns is-mobile">
         <div class="column has-text-centered">
           {{ request.userFrom.nick }}
         </div>
+        <div class="column has-text-centered">
+          <b-button type="is-text">принять</b-button>
+        </div>
+        <div class="column has-text-centered">
+          <b-button type="is-text">отклонить</b-button>
+        </div>
       </div>
     </div>
 
-    <h2>исходящие заявки</h2>
+
+    <div class="has-text-centered"><b>исходящие заявки</b></div>
     <div class="box" v-for="request in requests.out">
       <div class="columns is-mobile">
         <div class="column has-text-centered">
@@ -19,6 +26,7 @@
       </div>
     </div>
   </div>
+
 
 </template>
 
