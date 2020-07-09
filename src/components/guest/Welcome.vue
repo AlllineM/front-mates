@@ -1,17 +1,19 @@
 <template>
   <div id="welcome">
-    <div id="wrapper">
-
-      <figure class="image is-128x128">
-        <img src="../../../static/img/logo.png">
-      </figure>
-
-      <div id="temp" class="buttons">
-        <b-button type="is-dark" outlined  @click="login">войти</b-button>
-        или
-
-        <b-button type="is-dark" outlined  @click="reg">зарегистрироваться</b-button>
+    <div id="pre-logo"></div>
+    <div class="columns">
+      <div class="column has-text-centered">
+        <figure class="image is-128x128">
+          <img src="../../../static/img/logo.png">
+        </figure>
       </div>
+    </div>
+
+    <div id="temp" class="buttons">
+      <b-button type="is-dark" outlined  @click="login">войти</b-button>
+      или
+
+      <b-button type="is-dark" outlined  @click="reg">зарегистрироваться</b-button>
     </div>
   </div>
 </template>
@@ -37,6 +39,7 @@
     -o-background-size: cover;
     background-size: cover;
   }
-
-
+  #pre-logo {
+    height: 100px;
+  }
 </style>
