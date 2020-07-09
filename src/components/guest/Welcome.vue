@@ -1,7 +1,7 @@
 <template>
   <div id="welcome">
     <figure class="image is-128x128">
-      <img src="../../static/img/logo.png">
+      <img src="../../../static/img/logo.png">
     </figure>
 
         <div class="buttons">
@@ -30,7 +30,7 @@
 
 <style>
   #welcome {
-    background-image: url("../../static/img/fon.png");
+    background-image: url("../../../static/img/fon.png");
     background-size: cover;
   }
 </style>

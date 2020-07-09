@@ -5,15 +5,15 @@ import 'buefy/dist/buefy.css'
 import axios from 'axios'
 import VueAxios from 'vue-axios'
 import VueRouter from 'vue-router'
-import Fact from './components/Fact.vue'
-import Mates from './components/Mates.vue'
-import Profile from './components/Profile.vue'
-import Reg from './components/Reg.vue'
-import Login from './components/Login.vue'
-import Welcome from './components/Welcome.vue'
-import AddFact from './components/AddFact.vue'
-import Requests from './components/Requests.vue'
-import MateCard from './components/MateCard.vue'
+import Fact from './components/auth/Fact.vue'
+import Mates from './components/auth/Mates.vue'
+import Profile from './components/auth/Profile.vue'
+import Reg from './components/guest/Reg.vue'
+import Login from './components/guest/Login.vue'
+import Welcome from './components/guest/Welcome.vue'
+import AddFact from './components/auth/AddFact.vue'
+import Requests from './components/auth/Requests.vue'
+import MateCard from './components/auth/MateCard.vue'
 
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
@@ -41,7 +41,7 @@ router.beforeEach((to, from, next) => {
   if (to.matched.some(record => record.meta.requiresAuth)) {
     if (localStorage.getItem('jwt') == null) {
       next({
-        path: '/login',
+        path: '/welcome',
         params: { nextUrl: to.fullPath }
       })
     } else {
