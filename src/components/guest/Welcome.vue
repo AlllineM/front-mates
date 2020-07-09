@@ -1,18 +1,19 @@
 <template>
   <div id="welcome">
-    <figure class="image is-128x128">
-      <img src="../../../static/img/logo.png">
-    </figure>
+    <div id="wrapper">
 
-        <div class="buttons">
-          <b-button type="is-dark" outlined  @click="login">войти</b-button>
-          или
+      <figure class="image is-128x128">
+        <img src="../../../static/img/logo.png">
+      </figure>
 
-          <b-button type="is-dark" outlined  @click="reg">зарегистрироваться</b-button>
-        </div>
+      <div id="temp" class="buttons">
+        <b-button type="is-dark" outlined  @click="login">войти</b-button>
+        или
 
+        <b-button type="is-dark" outlined  @click="reg">зарегистрироваться</b-button>
+      </div>
+    </div>
   </div>
-
 </template>
 
 <script>
@@ -29,8 +30,13 @@
 </script>
 
 <style>
-  #welcome {
-    background-image: url("../../../static/img/fon.png");
+  html {
+    background: url("../../../static/img/fon.png") no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
     background-size: cover;
   }
+
+
 </style>
