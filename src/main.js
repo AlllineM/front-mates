@@ -5,6 +5,7 @@ import 'buefy/dist/buefy.css'
 import axios from 'axios'
 import VueAxios from 'vue-axios'
 import VueRouter from 'vue-router'
+import Vuex from 'vuex'
 import Fact from './components/auth/Fact.vue'
 import Mates from './components/auth/Mates.vue'
 import Profile from './components/auth/Profile.vue'
@@ -18,6 +19,7 @@ import MateCard from './components/auth/MateCard.vue'
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
 Vue.use(VueRouter)
+Vue.use(Vuex)
 
 Vue.config.productionTip = false
 
