@@ -47,6 +47,8 @@
         this.$router.push('reg')
       },
       singIn () {
+        const { username, password } = this
+        const AUTH_REQUEST = 'VueRocks'
         const str = JSON.stringify({
           phone: this.phone,
           password: this.password,
@@ -57,10 +59,9 @@
           .then((response) => {
             console.log(response.data)
           })
-          .catch((error) => {
-            this.$emit('upd', 23423)
-            console.log(error)
-          })
+        this.$store.dispatch(AUTH_REQUEST, { username, password }).then(() => {
+          this.$router.push('/fact')
+        })
       }
     }
   }
