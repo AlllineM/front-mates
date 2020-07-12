@@ -22,7 +22,7 @@ Vue.use(VueRouter)
 Vue.config.productionTip = false
 
 const routes = [
-  { path: '/fact', component: Fact, meta: {requiresAuth: true} },
+  { path: '/fact', component: Fact, meta: {guest: true} },
   { path: '/mates', component: Mates, meta: {requiresAuth: true} },
   { path: '/profile', component: Profile, meta: {requiresAuth: true} },
   { path: '/reg', component: Reg, meta: {guest: true} },

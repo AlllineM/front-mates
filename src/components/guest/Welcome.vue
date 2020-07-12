@@ -8,7 +8,7 @@
         </figure>
       </div>
     </div>
-
+    <router-view></router-view>
     <div id="temp" class="buttons">
       <b-button type="is-dark" outlined  @click="login">войти</b-button>
       или
