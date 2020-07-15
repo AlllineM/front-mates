@@ -1,10 +1,14 @@
 import Vue from 'vue'
 import App from './App'
+import store from './store'
+
 import Buefy from 'buefy'
 import 'buefy/dist/buefy.css'
 import axios from 'axios'
 import VueAxios from 'vue-axios'
 import VueRouter from 'vue-router'
+import Vuex from 'vuex'
+
 import Fact from './components/Fact.vue'
 import Mates from './components/Mates.vue'
 import Profile from './components/Profile.vue'
@@ -15,9 +19,18 @@ import AddFact from './components/AddFact.vue'
 import Requests from './components/Requests.vue'
 import MateCard from './components/MateCard.vue'
 
+import temp from './store/modules/temp'
+
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
 Vue.use(VueRouter)
+Vue.use(Vuex)
+
+export default new Vuex.Store({
+  modules: {
+    temp
+  }
+})
 
 Vue.config.productionTip = false
 
@@ -40,6 +53,7 @@ const router = new VueRouter({
 new Vue({
   el: '#app',
   router,
+  store,
   template: '<App/>',
   components: { App, Fact }
 }).$mount('#app')
