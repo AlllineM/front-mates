@@ -62,8 +62,12 @@ export default {
   name: 'app',
   data () {
     return {
-      balance: 15000,
       rating: 123
+    }
+  },
+  computed: {
+    balance () {
+      return this.$store.state.temp.balance
     }
   },
   methods: {
@@ -79,6 +83,9 @@ export default {
     update (id) {
       console.log('qq')
     }
+  },
+  created () {
+    this.$store.dispatch('temp/getBalance')
   }
 }
 </script>
