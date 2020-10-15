@@ -58,7 +58,14 @@
     },
     methods: {
       getRundomFact () {
-        this.$axios.get(this.url + 'fact')
+        let token = localStorage.getItem('token')
+        console.log(localStorage.getItem('token'))
+        let config = {
+          headers: {
+            'authorization': token
+          }
+        }
+        this.axios.get(this.url + 'fact', config)
           .then((response) => {
             this.fact = response.data.body
             this.postBody.fact_id = response.data.id
