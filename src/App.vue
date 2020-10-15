@@ -67,7 +67,7 @@ export default {
   },
   computed: {
     balance () {
-      return this.$store.state.temp.balance
+      return this.$store.state.auth.balance
     }
   },
   methods: {
@@ -85,7 +85,7 @@ export default {
     }
   },
   created () {
-    this.$store.dispatch('temp/getBalance')
+    this.$store.dispatch('auth/getBalance')
   }
 }
 </script>

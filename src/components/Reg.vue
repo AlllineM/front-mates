@@ -55,7 +55,7 @@
           plainPassword: this.password,
           agreeTerms: 1
         })
-        this.$store.dispatch('temp/registration', data)
+        this.$store.dispatch('auth/registration', data)
           .then(() => this.$router.push('/'))
           .catch(err => console.log(err))
       }
