@@ -48,7 +48,7 @@
     data () {
       return {
         fact: null,
-        url: 'https://localhost:8000/api/v.0/',
+        url: localStorage.getItem('url'),
         postBody: {
           user_id: 51,
           fact_id: null,
@@ -58,7 +58,7 @@
     },
     methods: {
       getRundomFact () {
-        this.axios.get(this.url + 'fact')
+        this.$axios.get(this.url + 'fact')
           .then((response) => {
             this.fact = response.data.body
             this.postBody.fact_id = response.data.id

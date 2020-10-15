@@ -38,8 +38,6 @@ const router = new VueRouter({
   routes
 })
 
-localStorage.setItem('url', 'https://localhost:8000/api/v.0/')
-
 new Vue({
   el: '#app',
   router,
@@ -47,3 +45,10 @@ new Vue({
   template: '<App/>',
   components: { App, Fact }
 }).$mount('#app')
+
+Vue.prototype.$axios = axios
+const token = localStorage.getItem('token')
+if (token) {
+  Vue.prototype.$axios.defaults.headers.common['Authorization'] = token
+}
+localStorage.setItem('url', 'https://localhost:8000/api/v.0/')

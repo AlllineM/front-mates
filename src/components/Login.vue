@@ -37,30 +37,19 @@
 
 <script>
   export default {
-    data () {
-      return {
-        url: 'https://localhost:8000/api/v.0/'
-      }
-    },
     methods: {
       reg () {
         this.$router.push('reg')
       },
       singIn () {
-        const str = JSON.stringify({
+        const data = JSON.stringify({
           phone: this.phone,
           password: this.password,
           csrf_token: 'PjwQJJrSJJjDc2_RhvpqX1SM6hFdtU4UzLnW_DTo-iQ'
         })
-        this.axios
-          .post(this.url + 'user/login', str)
-          .then((response) => {
-            console.log(response.data)
-          })
-          .catch((error) => {
-            this.$emit('upd', 23423)
-            console.log(error)
-          })
+        this.$store.dispatch('auth/login', data)
+          .then(() => this.$router.push('/'))
+          .catch(err => console.log(err))
       }
     }
   }

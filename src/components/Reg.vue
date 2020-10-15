@@ -42,6 +42,9 @@
   export default {
     data () {
       return {
+        error: null,
+        phone: null,
+        password: null,
         url: 'https://localhost:8000/api/v.0/user/add'
       }
     },

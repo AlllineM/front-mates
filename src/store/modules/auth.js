@@ -2,7 +2,8 @@ import axios from 'axios'
 
 const state = {
   balance: 0,
-  token: null
+  status: '',
+  token: localStorage.getItem('token') || ''
 }
 
 const getters = {}
@@ -13,22 +14,49 @@ const mutations = {
   },
   SET_TOKEN (state, token) {
     state.token = token
+  },
+  auth_request (state) {
+    state.status = 'loading'
+  },
+  auth_success (state, token) {
+    state.status = 'success'
+    state.token = token
+  },
+  auth_error (state) {
+    state.status = 'error'
+  },
+  logout (state) {
+    state.status = ''
+    state.token = ''
   }
 }
 
 const actions = {
   getBalance (context) {
+    /*
     axios
       .get('https://localhost:8000/api/v.0/balance')
       .then(response => {
         context.commit('SET_BALANCE', response.data.records)
       })
+      */
   },
   registration (context, data) {
-    axios
+    this.http
       .post(localStorage.getItem('url') + 'user/add', data)
       .then(response => {
-        context.commit('SET_TOKEN', response.data.records)
+        console.log(response.headers)
+        const token = response.data.result.token
+        localStorage.setItem('token', token)
+        this.http.defaults.headers.common['Authorization'] = token
+        context.commit('auth_success', token)
+      })
+  },
+  login (context) {
+    axios
+      .post(localStorage.getItem('url') + 'user/login')
+      .then(response => {
+        context.commit('SET_TOKEN', response.headers['Authorization'])
       })
   }
 }
