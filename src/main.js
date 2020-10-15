@@ -38,6 +38,8 @@ const router = new VueRouter({
   routes
 })
 
+localStorage.setItem('url', 'https://localhost:8000/api/v.0/')
+
 new Vue({
   el: '#app',
   router,

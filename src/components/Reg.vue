@@ -42,7 +42,7 @@
   export default {
     data () {
       return {
-        url: 'https://localhost:8000/api/v.0/'
+        url: 'https://localhost:8000/api/v.0/user/add'
       }
     },
     methods: {
@@ -50,20 +50,14 @@
         this.$router.push('login')
       },
       reg () {
-        const str = JSON.stringify({
+        const data = JSON.stringify({
           phone: this.phone,
           plainPassword: this.password,
           agreeTerms: 1
         })
-        this.axios
-          .post(this.url + 'user/add', str)
-          .then((response) => {
-            // this.$emit('upd', response.balance)
-          })
-          .catch((error) => {
-            this.$emit('upd', 23423)
-            console.log(error)
-          })
+        this.$store.dispatch('temp/registration', data)
+          .then(() => this.$router.push('/'))
+          .catch(err => console.log(err))
       }
     }
   }
