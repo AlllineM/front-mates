@@ -65,7 +65,7 @@
             'authorization': token
           }
         }
-        this.axios.get(this.url + 'fact', config)
+        this.axios.get(this.url + 'fact/get-random', config)
           .then((response) => {
             this.fact = response.data.body
             this.postBody.fact_id = response.data.id
