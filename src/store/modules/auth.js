@@ -45,7 +45,6 @@ const actions = {
     this.http
       .post(localStorage.getItem('url') + 'user/add', data)
       .then(response => {
-        console.log(response.headers)
         const token = response.data.result.token
         localStorage.setItem('token', token)
         this.http.defaults.headers.common['Authorization'] = token
