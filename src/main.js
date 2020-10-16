@@ -8,12 +8,15 @@ import axios from 'axios'
 import VueAxios from 'vue-axios'
 import VueRouter from 'vue-router'
 
+import AlikerLayout from './layouts/Aliker'
+import WelcomeLayout from './layouts/Welcome'
+
 import Fact from './components/Fact.vue'
 import Mates from './components/Mates.vue'
 import Profile from './components/Profile.vue'
 import Reg from './components/Reg.vue'
 import Login from './components/Login.vue'
-import Welcome from './components/Welcome.vue'
+import Welcome from './layouts/Welcome.vue'
 import AddFact from './components/AddFact.vue'
 import Requests from './components/Requests.vue'
 import MateCard from './components/MateCard.vue'
@@ -22,16 +25,74 @@ Vue.use(Buefy)
 Vue.use(VueAxios, axios)
 Vue.use(VueRouter)
 
+Vue.component('aliker-layout', AlikerLayout)
+Vue.component('welcome-layout', WelcomeLayout)
+
 const routes = [
-  { path: '/fact', component: Fact },
-  { path: '/mates', component: Mates },
-  { path: '/profile', component: Profile },
-  { path: '/reg', component: Reg },
-  { path: '/login', component: Login },
-  { path: '/welcome', component: Welcome },
-  { path: '/add-fact', component: AddFact },
-  { path: '/requests', component: Requests },
-  { path: '/mate-card', component: MateCard }
+  {
+    path: '/fact',
+    component: Fact,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/mates',
+    component: Mates,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/profile',
+    component: Profile,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/reg',
+    component: Reg,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/login',
+    component: Login
+  },
+  {
+    path: '/welcome',
+    component: Welcome
+  },
+  {
+    path: '/add-fact',
+    component: AddFact,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/requests',
+    component: Requests,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/mate-card',
+    component: MateCard,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  }
 ]
 
 const router = new VueRouter({
@@ -43,7 +104,7 @@ new Vue({
   router,
   store,
   template: '<App/>',
-  components: { App, Fact }
+  components: { App }
 }).$mount('#app')
 
 Vue.prototype.$axios = axios
