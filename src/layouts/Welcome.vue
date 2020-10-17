@@ -4,19 +4,18 @@
       <img src="../../static/img/logo.png">
     </figure>
 
-        <div class="buttons">
-          <b-button type="is-dark" outlined  @click="login">войти</b-button>
-          или
+    <div class="buttons">
+      <b-button type="is-dark" outlined  @click="login">войти</b-button>
+      или
 
-          <b-button type="is-dark" outlined  @click="reg">зарегистрироваться</b-button>
-        </div>
-
+      <b-button type="is-dark" outlined  @click="reg">зарегистрироваться</b-button>
+    </div>
   </div>
-
 </template>
 
 <script>
   export default {
+    name: 'Welcome',
     methods: {
       reg () {
         this.$router.push('reg')

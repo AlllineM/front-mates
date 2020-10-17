@@ -27,9 +27,9 @@
         </b-navbar>
       </header>
 
-      <aliker>
-        <router-view></router-view>
-      </aliker>
+      <div>
+
+      </div>
 
     </div>
     <footer class="footer">
@@ -59,7 +59,7 @@
 
 <script>
   export default {
-    name: 'aliker',
+    name: 'Aliker',
     data () {
       return {
         rating: 123

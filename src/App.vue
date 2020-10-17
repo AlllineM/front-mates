@@ -1,6 +1,5 @@
 <template>
   <div id="app">
-    <!--Динамический компонент-->
     <component :is="layout">
       <router-view/>
     </component>

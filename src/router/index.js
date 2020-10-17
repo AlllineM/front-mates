@@ -22,7 +22,7 @@ const routes = [
     // А вот это свойство как раз будет содержать название компонента-шаблона,
     // который мы хотим использовать для данной страницы
     meta: {
-      layout: 'green-layout'
+      layout: 'aliker-layout'
     }
   },
   {
@@ -30,7 +30,7 @@ const routes = [
     name: 'Page3',
     component: Page3,
     meta: {
-      layout: 'red-layout'
+      layout: 'welcome-layout'
     }
   },
   {
