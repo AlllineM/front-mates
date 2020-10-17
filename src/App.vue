@@ -1,8 +1,6 @@
 <template>
   <div id="app">
-    <component :is="layout">
       <router-view/>
-    </component>
   </div>
 </template>
 
@@ -10,7 +8,9 @@
   export default {
     computed: {
       layout () {
-        return this.$route.meta.layout || 'welcome-layout'
+        let temp = this.$route.meta.layout || 'welcome-layout'
+        console.log(this.$route.meta.layout)
+        return temp
       }
     }
   }

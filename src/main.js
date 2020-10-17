@@ -25,7 +25,7 @@ Vue.use(Buefy)
 Vue.use(VueAxios, axios)
 Vue.use(VueRouter)
 
-Vue.component('aliker-layout', AlikerLayout)
+Vue.component('alikerlayout', AlikerLayout)
 Vue.component('welcome-layout', WelcomeLayout)
 
 const routes = [
@@ -33,7 +33,7 @@ const routes = [
     path: '/fact',
     component: Fact,
     meta: {
-      layout: 'aliker-layout',
+      // layout: 'aliker-layout',
       requiresAuth: true
     }
   },
@@ -96,6 +96,7 @@ const routes = [
 ]
 
 const router = new VueRouter({
+  mode: 'history',
   routes
 })
 
@@ -104,7 +105,7 @@ new Vue({
   router,
   store,
   template: '<App/>',
-  components: { App }
+  components: { App, Fact }
 }).$mount('#app')
 
 Vue.prototype.$axios = axios
