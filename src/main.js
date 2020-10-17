@@ -9,15 +9,9 @@ import axios from 'axios'
 import VueAxios from 'vue-axios'
 import VueRouter from 'vue-router'
 
-import DefaultLayout from './layouts/Default'
-import GreenLayout from './layouts/Green'
-import RedLayout from './layouts/Red'
 import WelcomeLayout from './layouts/Welcome'
 import AlikerLayout from './layouts/Aliker'
 
-Vue.component('default-layout', DefaultLayout)
-Vue.component('green-layout', GreenLayout)
-Vue.component('red-layout', RedLayout)
 Vue.component('welcome-layout', WelcomeLayout)
 Vue.component('aliker-layout', AlikerLayout)
 

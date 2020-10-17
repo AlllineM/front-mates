@@ -28,7 +28,7 @@
       </header>
 
       <div>
-
+        <slot/>
       </div>
 
     </div>
