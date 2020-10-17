@@ -36,12 +36,8 @@
         </div>
       </div>
     </div>
-
-
   </div>
 </template>
-
-
 
 <script>
   export default {
@@ -60,7 +56,6 @@
     methods: {
       getRundomFact () {
         let token = localStorage.getItem('token')
-        console.log(localStorage.getItem('token'))
         let config = {
           headers: {
             'authorization': token
@@ -68,10 +63,10 @@
         }
         this.axios.get(this.url + 'fact/get-random', config)
           .then((response) => {
-            console.log(response)
             this.fact = response.data.result.body
             this.postBody.fact_id = response.data.result.id
           })
+          /*
           .catch(function (error) {
             if (error.response) {
               // The request was made and the server responded with a status code
@@ -90,16 +85,13 @@
             }
             console.log(error.config)
           })
+          */
       },
       sentReaction () {
         const str = JSON.stringify(this.postBody)
         this.axios.post(this.url + 'reaction/add', str)
           .then((response) => {
             // this.$emit('upd', response.balance)
-          })
-          .catch((error) => {
-            this.$emit('upd', 23423)
-            console.log(error)
           })
       },
       like () {

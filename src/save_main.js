@@ -11,7 +11,7 @@ import VueRouter from 'vue-router'
 import AlikerLayout from './layouts/Aliker'
 import WelcomeLayout from './layouts/Welcome'
 
-import Fact from './components/Fact.vue'
+import Fact from './views/Fact.vue'
 import Mates from './components/Mates.vue'
 import Profile from './components/Profile.vue'
 import Reg from './components/Reg.vue'

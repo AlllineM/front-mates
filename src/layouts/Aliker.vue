@@ -1,7 +1,6 @@
 <template>
   <div id="aliker">
     <div id="wrapper">
-
       <header>
         <b-navbar type="is-light">
           <template slot="brand">
@@ -26,12 +25,11 @@
           </template>
         </b-navbar>
       </header>
-
       <div>
         <slot/>
       </div>
-
     </div>
+
     <footer class="footer">
       <div class="container">
         <div class="columns is-mobile">
@@ -54,7 +52,6 @@
       </div>
     </footer>
   </div>
-
 </template>
 
 <script>

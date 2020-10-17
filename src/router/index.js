@@ -3,16 +3,23 @@ import VueRouter from 'vue-router'
 
 import Page2 from '../views/Page2'
 import Page3 from '../views/Page3'
+import Fact from '../views/Fact'
 
 Vue.use(VueRouter)
 
 const routes = [
   {
+    path: '/fact',
+    component: Fact,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
     path: '/page2',
     name: 'Page2',
     component: Page2,
-    // А вот это свойство как раз будет содержать название компонента-шаблона,
-    // который мы хотим использовать для данной страницы
     meta: {
       layout: 'aliker-layout'
     }
