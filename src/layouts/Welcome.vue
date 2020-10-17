@@ -3,27 +3,13 @@
     <figure class="image is-128x128">
       <img src="../../static/img/logo.png">
     </figure>
-
-    <div class="buttons">
-      <b-button type="is-dark" outlined  @click="login">войти</b-button>
-      или
-
-      <b-button type="is-dark" outlined  @click="reg">зарегистрироваться</b-button>
-    </div>
+    <slot/>
   </div>
 </template>
 
 <script>
   export default {
-    name: 'Welcome',
-    methods: {
-      reg () {
-        this.$router.push('reg')
-      },
-      login () {
-        this.$router.push('login')
-      }
-    }
+    name: 'Welcome'
   }
 </script>
 

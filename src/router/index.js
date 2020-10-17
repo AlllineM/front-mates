@@ -1,13 +1,31 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 
-import Page2 from '../views/Page2'
-import Page3 from '../views/Page3'
 import Fact from '../views/Fact'
+import Mates from '../views/Mates'
+import Profile from '../views/Profile'
+import Requests from '../views/Requests'
+import MateCard from '../views/MateCard'
+import Reg from '../views/Reg'
+import Login from '../views/Login'
 
 Vue.use(VueRouter)
 
 const routes = [
+  {
+    path: '/reg',
+    component: Reg,
+    meta: {
+      layout: 'welcome-layout'
+    }
+  },
+  {
+    path: '/login',
+    component: Login,
+    meta: {
+      layout: 'welcome-layout'
+    }
+  },
   {
     path: '/fact',
     component: Fact,
@@ -17,19 +35,35 @@ const routes = [
     }
   },
   {
-    path: '/page2',
-    name: 'Page2',
-    component: Page2,
+    path: '/mates',
+    component: Mates,
     meta: {
-      layout: 'aliker-layout'
+      layout: 'aliker-layout',
+      requiresAuth: true
     }
   },
   {
-    path: '/page3',
-    name: 'Page3',
-    component: Page3,
+    path: '/profile',
+    component: Profile,
     meta: {
-      layout: 'welcome-layout'
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/requests',
+    component: Requests,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/mate-card',
+    component: MateCard,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
     }
   }
 ]

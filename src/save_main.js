@@ -12,14 +12,14 @@ import AlikerLayout from './layouts/Aliker'
 import WelcomeLayout from './layouts/Welcome'
 
 import Fact from './views/Fact.vue'
-import Mates from './components/Mates.vue'
-import Profile from './components/Profile.vue'
-import Reg from './components/Reg.vue'
-import Login from './components/Login.vue'
+import Mates from './views/Mates.vue'
+import Profile from './views/Profile.vue'
+import Reg from './views/Reg.vue'
+import Login from './views/Login.vue'
 import Welcome from './layouts/Welcome.vue'
-import AddFact from './components/AddFact.vue'
-import Requests from './components/Requests.vue'
-import MateCard from './components/MateCard.vue'
+import AddFact from './views/AddFact.vue'
+import Requests from './views/Requests.vue'
+import MateCard from './views/MateCard.vue'
 
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
