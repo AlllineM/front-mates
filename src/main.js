@@ -26,3 +26,10 @@ new Vue({
   store,
   render: h => h(App)
 }).$mount('#app')
+
+Vue.prototype.$axios = axios
+const token = localStorage.getItem('token')
+if (token) {
+  Vue.prototype.$axios.defaults.headers.common['Authorization'] = token
+}
+localStorage.setItem('url', 'https://localhost:8000/api/v.0/')

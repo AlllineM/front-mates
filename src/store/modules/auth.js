@@ -6,7 +6,10 @@ const state = {
   token: localStorage.getItem('token') || ''
 }
 
-const getters = {}
+const getters = {
+  isLoggedIn: state => !!state.token,
+  authStatus: state => state.status
+}
 
 const mutations = {
   SET_BALANCE (state, balance) {
