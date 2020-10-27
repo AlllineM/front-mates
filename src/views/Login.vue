@@ -42,13 +42,6 @@
         this.$router.push('reg')
       },
       singIn: function () {
-        let phone = this.phone
-        let password = this.password
-        this.$store.dispatch('login', { phone, password })
-          .then(() => this.$router.push('/'))
-          .catch(err => console.log(err))
-      },
-      singInOld () {
         const data = JSON.stringify({
           phone: this.phone,
           password: this.password,

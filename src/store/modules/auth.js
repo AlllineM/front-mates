@@ -45,7 +45,7 @@ const actions = {
       */
   },
   registration (context, data) {
-    this.http
+    axios
       .post(localStorage.getItem('url') + 'user/add', data)
       .then(response => {
         const token = response.data.result.token
@@ -53,10 +53,14 @@ const actions = {
         this.http.defaults.headers.common['Authorization'] = token
         context.commit('auth_success', token)
       })
+      .catch(err => {
+        context.commit('auth_error', err)
+        localStorage.removeItem('token')
+      })
   },
-  login (context) {
+  login (context, data) {
     axios
-      .post(localStorage.getItem('url') + 'user/login')
+      .post(localStorage.getItem('url') + 'user/login', data)
       .then(response => {
         context.commit('SET_TOKEN', response.headers['Authorization'])
       })
