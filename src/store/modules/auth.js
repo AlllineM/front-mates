@@ -21,7 +21,7 @@ const mutations = {
   auth_request (state) {
     state.status = 'loading'
   },
-  auth_success (state, token) {
+  AUTH_SUCCESS (state, token) {
     state.status = 'success'
     state.token = token
   },
@@ -49,13 +49,10 @@ const actions = {
       .post(localStorage.getItem('url') + 'user/add', data)
       .then(response => {
         const token = response.data.result.token
+        console.log(token)
         localStorage.setItem('token', token)
-        this.http.defaults.headers.common['Authorization'] = token
-        context.commit('auth_success', token)
-      })
-      .catch(err => {
-        context.commit('auth_error', err)
-        localStorage.removeItem('token')
+        axios.defaults.headers.common['Authorization'] = token
+        context.commit('AUTH_SUCCESS', token)
       })
   },
   login (context, data) {
