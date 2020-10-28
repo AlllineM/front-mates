@@ -1,4 +1,5 @@
 import axios from 'axios'
+import store from '../index'
 
 const state = {
   balance: 0,
@@ -22,8 +23,10 @@ const mutations = {
     state.status = 'loading'
   },
   AUTH_SUCCESS (state, token) {
+    console.log('qq')
     state.status = 'success'
     state.token = token
+    console.log(store.getters.isLoggedIn)
   },
   auth_error (state) {
     state.status = 'error'
@@ -44,16 +47,24 @@ const actions = {
       })
       */
   },
-  registration (context, data) {
-    axios
-      .post(localStorage.getItem('url') + 'user/add', data)
-      .then(response => {
-        const token = response.data.result.token
-        console.log(token)
-        localStorage.setItem('token', token)
-        axios.defaults.headers.common['Authorization'] = token
-        context.commit('AUTH_SUCCESS', token)
-      })
+  registration ({commit}, data) {
+    return new Promise((resolve, reject) => {
+      axios
+        .post(localStorage.getItem('url') + 'user/add', data)
+        .then(response => {
+          const token = response.data.result.token
+          console.log(token)
+          localStorage.setItem('token', token)
+          axios.defaults.headers.common['Authorization'] = token
+          commit('AUTH_SUCCESS', token)
+          resolve(response)
+        })
+        .catch(err => {
+          commit('auth_error', err)
+          localStorage.removeItem('token')
+          reject(err)
+        })
+    })
   },
   login (context, data) {
     axios

@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import store from '../store/index'
+// import store from '../store/index'
 
 import Fact from '../views/Fact'
 import Mates from '../views/Mates'
@@ -77,8 +77,9 @@ const router = new VueRouter({
 
 router.beforeEach((to, from, next) => {
   if (to.matched.some(record => record.meta.requiresAuth)) {
-    console.log(store.getters)
-    if (store.getters.isLoggedIn) {
+    // if (store.getters.isLoggedIn) {
+    // Не по фэншую, но хрен с ним.
+    if (localStorage.getItem('token') != null) {
       next()
       return
     }
