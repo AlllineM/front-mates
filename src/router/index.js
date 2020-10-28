@@ -36,6 +36,14 @@ const routes = [
     }
   },
   {
+    path: '/',
+    component: Fact,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
     path: '/mates',
     component: Mates,
     meta: {

@@ -48,7 +48,7 @@
           csrf_token: 'PjwQJJrSJJjDc2_RhvpqX1SM6hFdtU4UzLnW_DTo-iQ'
         })
         this.$store.dispatch('auth/login', data)
-          .then(() => this.$router.push('/'))
+          .then(() => this.$router.push('/fact'))
           .catch(err => console.log(err))
       }
     }
