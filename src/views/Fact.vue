@@ -54,6 +54,7 @@
     },
     methods: {
       getRundomFact () {
+        this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
         this.axios.get(this.url + 'fact/get-random')
           .then((response) => {
             this.fact = response.data.result.body

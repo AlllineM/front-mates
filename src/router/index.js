@@ -9,6 +9,7 @@ import Requests from '../views/Requests'
 import MateCard from '../views/MateCard'
 import Reg from '../views/Reg'
 import Login from '../views/Login'
+import AddFact from '../views/AddFact'
 
 Vue.use(VueRouter)
 
@@ -70,6 +71,14 @@ const routes = [
   {
     path: '/mate-card',
     component: MateCard,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/add-fact',
+    component: AddFact,
     meta: {
       layout: 'aliker-layout',
       requiresAuth: true

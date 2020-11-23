@@ -39,13 +39,12 @@ const mutations = {
 
 const actions = {
   getBalance (context) {
-    /*
+    axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
     axios
-      .get('https://localhost:8000/api/v.0/balance')
+      .get(localStorage.getItem('url') + 'user/get/balance')
       .then(response => {
-        context.commit('SET_BALANCE', response.data.records)
+        context.commit('SET_BALANCE', response.data.result)
       })
-      */
   },
   registration ({commit}, data) {
     return new Promise((resolve, reject) => {

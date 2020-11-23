@@ -44,9 +44,6 @@
       return {
         mates: null,
         url: 'https://localhost:8000/api/v.0/',
-        postBody: {
-          user_id: 49
-        },
         isCardModalActive: false,
         mateNick: null,
         mateId: null
@@ -54,8 +51,7 @@
     },
     methods: {
       getMates () {
-        const str = JSON.stringify(this.postBody)
-        this.axios.post(this.url + 'user/get/mates', str)
+        this.axios.get(this.url + 'user/get/mates')
           .then((response) => {
             this.mates = response.data
           })
@@ -69,7 +65,6 @@
       },
       sendRequest (mateId) {
         const str = JSON.stringify({
-          userFrom: 49,
           userTo: this.mateId
         })
         this.axios
