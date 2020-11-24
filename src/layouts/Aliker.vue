@@ -34,19 +34,25 @@
       <div class="container">
         <div class="columns is-mobile">
           <div class="column has-text-centered">
-            <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="fact">
-              <use xlink:href="../../static/img/icons/sprite.svg#home"></use>
-            </svg>
+            <b-button type="is-text">
+              <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="fact">
+                <use xlink:href="../../static/img/icons/sprite.svg#home"></use>
+              </svg>
+            </b-button>
           </div>
           <div class="column has-text-centered">
-            <svg id="account-multiple" class="inline-svg-icon footer-icon"  @click="mates">
-              <use xlink:href="../../static/img/icons/sprite.svg#account-multiple"></use>
-            </svg>
+            <b-button type="is-text">
+              <svg id="account-multiple" class="inline-svg-icon footer-icon"  @click="mates">
+                <use xlink:href="../../static/img/icons/sprite.svg#account-multiple"></use>
+              </svg>
+            </b-button>
           </div>
           <div class="column has-text-centered">
-            <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="addFact">
-              <use xlink:href="../../static/img/icons/sprite.svg#plus-circle"></use>
-            </svg>
+            <b-button type="is-text">
+              <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="addFact">
+                <use xlink:href="../../static/img/icons/sprite.svg#plus-circle"></use>
+              </svg>
+            </b-button>
           </div>
         </div>
       </div>

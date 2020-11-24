@@ -4,16 +4,21 @@
     <br>
     <br>
     <div class="container">
+      <icon-button></icon-button>
       <div class="columns is-mobile">
         <div class="column has-text-centered">
-          <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="next">
-            <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
-          </svg>
+          <b-button type="is-text">
+            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="next">
+              <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
+            </svg>
+          </b-button>
         </div>
         <div class="column has-text-centered">
-          <svg id="thumb-up-outline" class="inline-svg-icon main-icon" @click="like">
-            <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
-          </svg>
+          <b-button type="is-text">
+            <svg id="thumb-up-outline" class="inline-svg-icon main-icon" @click="like">
+              <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
+            </svg>
+          </b-button>
         </div>
       </div>
     </div>
