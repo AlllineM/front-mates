@@ -21,15 +21,6 @@ Vue.use(VueRouter)
 
 Vue.config.productionTip = false
 
-Vue.component('icon-button', {
-  data: function () {
-    return {
-      count: 0
-    }
-  },
-  template: '<button v-on:click="count++">Счётчик кликов — {{ count }}</button>'
-})
-
 new Vue({
   router,
   store,

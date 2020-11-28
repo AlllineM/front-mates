@@ -4,7 +4,6 @@
     <br>
     <br>
     <div class="container">
-      <icon-button></icon-button>
       <div class="columns is-mobile">
         <div class="column has-text-centered">
           <b-button type="is-text">
