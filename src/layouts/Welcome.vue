@@ -14,7 +14,7 @@
       <br><br><br>
       <div class="columns is-mobile">
         <div class="column has-text-centered">
-          <span v-if="isLoggedIn">
+          <span>
             <a @click="logout">регистрация</a>
           </span>
         </div>
@@ -42,10 +42,6 @@
         let temp = this.$store.getters['auth/isLoggedIn']
         console.log(temp)
         return temp
-      },
-      test: function () {
-        console.log(this.$store.getters.isLoggedIn)
-        return this.$store.state.auth.balance
       }
     },
     methods: {

@@ -100,6 +100,11 @@ router.beforeEach((to, from, next) => {
     }
     next('/welcome')
   } else {
+    if (to.path === 'welcome') {
+      if (store.getters['auth/isLoggedIn']) {
+        next('/fact')
+      }
+    }
     next()
   }
 })
