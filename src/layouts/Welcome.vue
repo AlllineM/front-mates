@@ -22,13 +22,6 @@
 <script>
   export default {
     name: 'Welcome',
-    computed: {
-      isLoggedIn: function () {
-        let temp = this.$store.getters['auth/isLoggedIn']
-        console.log(temp)
-        return temp
-      }
-    },
     methods: {
       logout: function () {
         this.$store.dispatch('logout')

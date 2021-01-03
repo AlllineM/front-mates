@@ -4,14 +4,14 @@
     <div class="columns is-mobile">
       <div class="column has-text-centered">
           <span>
-            <a @click="logout">регистрация</a>
+            <a @click="singUp">регистрация</a>
           </span>
       </div>
     </div>
     <div class="columns is-mobile">
       <div class="column has-text-centered">
           <span>
-            <a @click="logout">вход</a>
+            <a @click="singIn">вход</a>
           </span>
       </div>
     </div>
@@ -21,11 +21,11 @@
 <script>
 export default {
   methods: {
-    logout: function () {
-      this.$store.dispatch('logout')
-        .then(() => {
-          this.$router.push('/login')
-        })
+    singIn () {
+      this.$router.push('login')
+    },
+    singUp () {
+      this.$router.push('reg')
     }
   }
 }

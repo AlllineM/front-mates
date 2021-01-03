@@ -10,10 +10,18 @@ import MateCard from '../views/MateCard'
 import Reg from '../views/Reg'
 import Login from '../views/Login'
 import AddFact from '../views/AddFact'
+import Welcome from '../views/welcome/Welcome'
 
 Vue.use(VueRouter)
 
 const routes = [
+  {
+    path: '/welcome',
+    component: Welcome,
+    meta: {
+      layout: 'welcome-layout'
+    }
+  },
   {
     path: '/reg',
     component: Reg,
