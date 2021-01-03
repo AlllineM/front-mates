@@ -11,21 +11,6 @@
           <span id="name">Aliker</span>
         </div>
       </div>
-      <br><br><br>
-      <div class="columns is-mobile">
-        <div class="column has-text-centered">
-          <span>
-            <a @click="logout">регистрация</a>
-          </span>
-        </div>
-      </div>
-      <div class="columns is-mobile">
-        <div class="column has-text-centered">
-          <span v-if="isLoggedIn">
-            <a @click="logout">вход</a>
-          </span>
-        </div>
-      </div>
       <div>
         <slot/>
       </div>
