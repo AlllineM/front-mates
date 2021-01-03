@@ -1,10 +1,7 @@
 <template>
       <div class="container">
-        <span>регистрация</span>
           <form v-on:submit.prevent="reg" novalidate>
-            <div v-if="error" class="alert alert-danger">
-              {{error}}
-            </div>
+            <div v-if="error" class="alert alert-danger">{{error}}</div>
             <b-field label="телефон">
               <b-input type="phone" v-model="phone"></b-input>
             </b-field>

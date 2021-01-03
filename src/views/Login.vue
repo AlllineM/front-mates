@@ -1,37 +1,24 @@
 <template>
   <section>
-    <div class="box">
       <div class="container">
-        <h3 class="title">вход</h3>
-
         <form v-on:submit.prevent="reg" novalidate>
-
-          <div v-if="error" class="alert alert-danger">
-            {{error}}
-          </div>
-
+          <div v-if="error" class="alert alert-danger">{{error}}</div>
           <b-field label="телефон">
             <b-input type="phone" v-model="phone"></b-input>
           </b-field>
-
           <b-field label="пароль">
             <b-input type="password" v-model="password" maxlength="30"></b-input>
           </b-field>
-
           <b-field>
             <b-input type="hidden" v-model="csrf_token"></b-input>
           </b-field>
-
           <div class="buttons">
             <b-button type="is-primary" outlined @click="singIn">войти</b-button>
-
             <span>нет аккаунта?</span>
             <b-button type="is-primary" outlined @click="reg">зарегистрироваться</b-button>
           </div>
         </form>
-
       </div>
-    </div>
   </section>
 </template>
 

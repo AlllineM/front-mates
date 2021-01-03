@@ -11,7 +11,7 @@
           <span id="name">Aliker</span>
         </div>
       </div>
-      <div>
+      <div class="custom-card">
         <slot/>
       </div>
     </div>
@@ -21,15 +21,7 @@
 
 <script>
   export default {
-    name: 'Welcome',
-    methods: {
-      logout: function () {
-        this.$store.dispatch('logout')
-          .then(() => {
-            this.$router.push('/login')
-          })
-      }
-    }
+    name: 'Welcome'
   }
 </script>
 
@@ -67,5 +59,8 @@
   }
   a:active {
     color: #ff8200;
+  }
+  .custom-card {
+    padding: 20px;
   }
 </style>
