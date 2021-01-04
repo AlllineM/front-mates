@@ -5,10 +5,7 @@
         <b-navbar type="is-light">
           <template slot="brand">
             <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
-              <img
-                src="../../static/img/Murr.jpg"
-                alt="Murr!"
-              >
+              <img src="../../static/img/Murr.jpg" alt="Murr!">
             </b-navbar-item>
             <b-navbar-item> `
               <svg id="star" class="inline-svg-icon nav-icon">
