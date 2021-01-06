@@ -29,28 +29,27 @@
     <div class="container">
       <div class="columns is-mobile">
         <div class="column has-text-centered">
-          <svg id="exclamation-thick" class="inline-svg-icon footer-icon">
-            <use xlink:href="../../static/img/icons/sprite.svg#exclamation-thick"></use>
-          </svg>
+          <b-button type="is-text">
+            <svg id="exclamation-thick" class="inline-svg-icon footer-icon" @click="showModal = true">
+              <use xlink:href="../../static/img/icons/sprite.svg#exclamation-thick"></use>
+            </svg>
+          </b-button>
         </div>
         <div class="column has-text-centered">
-          <svg id="content-copy" class="inline-svg-icon footer-icon">
-            <use xlink:href="../../static/img/icons/sprite.svg#content-copy"></use>
-          </svg>
+          <b-button type="is-text">
+            <svg id="content-copy" class="inline-svg-icon footer-icon" @click="showModal = true">
+              <use xlink:href="../../static/img/icons/sprite.svg#content-copy"></use>
+            </svg>
+          </b-button>
         </div>
       </div>
-    </div>
-    <div class="has-text-centered">
-      <button class="button is-success" @click="showModal = true">
-        Покажите мне всплывашечку!
-      </button>
     </div>
 
     <modal title="Title of the modal" v-show="showModal" @close="showModal = false">
       <div class="content">
-        <h2>Онтогенез речи как действие</h2>
-        <p>Акцентуированная личность существенно понимает культурный кризис. Ассоциация отражает аутизм, следовательно тенденция к конформизму связана с менее низким интеллектом. Действие изящно иллюстрирует концептуальный объект. Парадигма аннигилирует возрастной комплекс.</p>
-        <p>Интеракционизм интегрирует материалистический автоматизм. Комплекс параллельно отражает групповой онтогенез речи. Придерживаясь жестких принципов социального Дарвинизма, инсайт параллельно отталкивает экспериментальный гештальт.</p>
+        Наябедничать модератору. Вы уверены?
+        <button class="is-success">Да</button>
+        <button class="is-danger" >Нет</button>
       </div>
     </modal>
   </div>
