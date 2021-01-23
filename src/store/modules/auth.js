@@ -52,7 +52,6 @@ const actions = {
         .post(localStorage.getItem('url') + 'user/add', data)
         .then(response => {
           const token = response.data.result.token
-          console.log(token)
           localStorage.setItem('token', token)
           axios.defaults.headers.common['Authorization'] = token
           commit('AUTH_SUCCESS', token)
@@ -65,12 +64,23 @@ const actions = {
         })
     })
   },
-  login (context, data) {
-    axios
-      .post(localStorage.getItem('url') + 'user/login', data)
-      .then(response => {
-        context.commit('SET_TOKEN', response.headers['Authorization'])
-      })
+  login ({commit}, data) {
+    return new Promise((resolve, reject) => {
+      axios
+        .post(localStorage.getItem('url') + 'user/login', data)
+        .then(response => {
+          const token = response.data.result.token
+          localStorage.setItem('token', token)
+          axios.defaults.headers.common['Authorization'] = token
+          commit('AUTH_SUCCESS', token)
+          resolve(response)
+        })
+        .catch(err => {
+          commit('auth_error', err)
+          localStorage.removeItem('token')
+          reject(err)
+        })
+    })
   },
   logout ({commit}) {
     return new Promise((resolve, reject) => {
