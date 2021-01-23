@@ -10,10 +10,7 @@
               {{ mate.nick }}
             </button>
           </div>
-          <div class="column has-text-centered">{{ mate.cnt }}</div>
-          <div class="column has-text-centered">
-            <button class="button is-text" @click="mateCard">карточка</button>
-          </div>
+          <div class="column has-text-centered button is-text" @click="mateCard">{{ mate.cnt }}</div>
 
           <b-modal :active.sync="isCardModalActive" :width="640" scroll="keep">
             <div class="modal-card" style="width: auto">
@@ -53,7 +50,7 @@
       getMates () {
         this.axios.get(this.url + 'user/get/mates')
           .then((response) => {
-            this.mates = response.data
+            this.mates = response.data.result
           })
           .catch((error) => {
             console.log(error)
