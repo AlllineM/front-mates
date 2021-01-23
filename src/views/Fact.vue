@@ -14,6 +14,13 @@
         </div>
         <div class="column has-text-centered">
           <b-button type="is-text">
+            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="same">
+              <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
+            </svg>
+          </b-button>
+        </div>
+        <div class="column has-text-centered">
+          <b-button type="is-text">
             <svg id="thumb-up-outline" class="inline-svg-icon main-icon" @click="like">
               <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
             </svg>
@@ -89,6 +96,11 @@
       },
       next () {
         this.postBody.status = 0
+        this.sentReaction()
+        this.getRundomFact()
+      },
+      same () {
+        this.postBody.status = 2
         this.sentReaction()
         this.getRundomFact()
       }
