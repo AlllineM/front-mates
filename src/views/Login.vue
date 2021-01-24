@@ -4,16 +4,11 @@
         <form v-on:submit.prevent="reg" novalidate>
           <div v-if="error" class="alert alert-danger">{{error}}</div>
           <b-field label="телефон">
-            <b-input type="phone" v-model="phone"></b-input>
-          </b-field>
-
-          <div>
-            <input type="text"  v-model.lazy="$v.passportData.$model">
-            <span v-if="$v.passportData.$error">
+            <b-input type="phone" v-model="phone" @blur="$v.phone.$touch()"></b-input>
+            <div v-if="$v.phone.$error" class="alert alert-danger">
               Это поле обязательно
-            </span>
-          </div>
-
+            </div>
+          </b-field>
 
           <b-field label="пароль">
             <b-input type="password" v-model="password" maxlength="30"></b-input>
@@ -38,7 +33,6 @@
       return {
         phone: null,
         password: null,
-        passportData: null,
         error: null
       }
     },
@@ -58,7 +52,7 @@
       }
     },
     validations: {
-      passportData: {
+      phone: {
         required
       }
     }
