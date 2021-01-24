@@ -8,6 +8,7 @@ import 'buefy/dist/buefy.css'
 import axios from 'axios'
 import VueAxios from 'vue-axios'
 import VueRouter from 'vue-router'
+import Vuelidate from 'vuelidate'
 
 import WelcomeLayout from './layouts/Welcome'
 import AlikerLayout from './layouts/Aliker'
@@ -18,6 +19,7 @@ Vue.component('aliker-layout', AlikerLayout)
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
 Vue.use(VueRouter)
+Vue.use(Vuelidate)
 
 Vue.component('modal', {
   template: `
