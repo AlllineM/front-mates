@@ -32,6 +32,20 @@ Vue.component('modal', {
     </div>
   `
 })
+Vue.component('hint', {
+  props: ['text'],
+  template: `
+    <div class="modal is-active">
+      <div class="modal-background"></div>
+      <div class="modal-content">
+        <div class="box">
+          <div class="content">{{ text }}</div>
+        </div>
+      </div>
+      <button class="modal-close" @click="$emit('close')"></button>
+    </div>
+  `
+})
 
 Vue.config.productionTip = false
 
@@ -47,3 +61,10 @@ if (token) {
   Vue.prototype.$axios.defaults.headers.common['Authorization'] = token
 }
 localStorage.setItem('url', 'https://localhost:8000/api/v.0/')
+let hints = {
+  welcome: true,
+  like: true,
+  same: true,
+  next: true
+}
+localStorage.setItem('hints', JSON.stringify(hints))

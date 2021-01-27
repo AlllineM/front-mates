@@ -7,21 +7,21 @@
       <div class="columns is-mobile">
         <div class="column has-text-centered">
           <b-button type="is-text">
-            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="next">
+            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('next')">
               <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
             </svg>
           </b-button>
         </div>
         <div class="column has-text-centered">
           <b-button type="is-text">
-            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="same">
+            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('same')">
               <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
             </svg>
           </b-button>
         </div>
         <div class="column has-text-centered">
           <b-button type="is-text">
-            <svg id="thumb-up-outline" class="inline-svg-icon main-icon" @click="like">
+            <svg id="thumb-up-outline" class="inline-svg-icon main-icon" @click="rate('like')">
               <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
             </svg>
           </b-button>
@@ -52,13 +52,15 @@
       </div>
     </div>
 
-    <modal title="Title of the modal" v-show="showModal" @close="showModal = false">
+    <modal v-show="showModal" @close="showModal = false">
       <div class="content">
         Наябедничать модератору. Вы уверены?
         <button class="is-success">Да</button>
         <button class="is-danger" >Нет</button>
       </div>
     </modal>
+
+    <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
   </div>
 </template>
 
@@ -73,10 +75,39 @@
           fact_id: null,
           status: null
         },
-        showModal: false
+        rateData: {
+          like: {
+            status: 1,
+            hintText: 'Лайк. Тебе понравился факт, ты бы хотел общаться с человеком, который это написал'
+          },
+          next: {
+            status: 0,
+            hintText: 'Пропустить, не ставить оценку'
+          },
+          same: {
+            status: 2,
+            hintText: 'Ты можешь сказать про себя тоже самое. Старайся использовать эту кнопку. Рекомендации будут точнее'
+          }
+        },
+        showModal: false,
+        showHint: false,
+        text: '',
+        hints: JSON.parse(localStorage.getItem('hints'))
       }
     },
     methods: {
+      rate (action) {
+        if (this.hints[action]) {
+          this.text = this.rateData[action].hintText
+          this.showHint = true
+          this.hints[action] = false
+          localStorage.setItem('hints', JSON.stringify(this.hints))
+        } else {
+          this.postBody.status = this.rateData[action].status
+          this.sentReaction()
+          this.getRundomFact()
+        }
+      },
       getRundomFact () {
         this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
         this.axios.get(this.url + 'fact/get-random')
@@ -88,24 +119,17 @@
       sentReaction () {
         const str = JSON.stringify(this.postBody)
         this.axios.post(this.url + 'reaction/add', str)
-      },
-      like () {
-        this.postBody.status = 1
-        this.sentReaction()
-        this.getRundomFact()
-      },
-      next () {
-        this.postBody.status = 0
-        this.sentReaction()
-        this.getRundomFact()
-      },
-      same () {
-        this.postBody.status = 2
-        this.sentReaction()
-        this.getRundomFact()
       }
     },
     mounted () {
+      if (this.hints.welcome) {
+        this.text = 'Добро пожаловать в Алайкер, приложение для поиска своих :) Чтобы порекомендовать тебе человека, нам нужно немного узнать про тебя. ' +
+          'Мы будем показывать тебе разные факты о людях, а твоя задача оценивать эти факты.' +
+          'Можешь пока понажимать на любые кнопки, а мы подскажем тебе, что тут происходит'
+        this.showHint = true
+        this.hints.welcome = false
+        localStorage.setItem('hints', JSON.stringify(this.hints))
+      }
       this.getRundomFact()
     }
   }
