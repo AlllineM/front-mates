@@ -16,7 +16,7 @@
         facts: null,
         url: 'https://localhost:8000/api/v.0/',
         postBody: {
-          alikerId: 73
+          alikerId: 614
         }
       }
     },
@@ -25,7 +25,7 @@
         const str = JSON.stringify(this.postBody)
         this.axios.post(this.url + 'reaction/get/common', str)
           .then((response) => {
-            this.facts = response.data
+            this.facts = response.data.result
           })
           .catch((error) => {
             console.log(error)

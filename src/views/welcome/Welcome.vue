@@ -3,9 +3,9 @@
     <br><br><br>
     <div class="columns is-mobile">
       <div class="column has-text-centered">
-          <span>
-            <a @click="singUp">регистрация</a>
-          </span>
+        <span>
+          <a @click="singUp">регистрация</a>
+        </span>
       </div>
     </div>
     <div class="columns is-mobile">

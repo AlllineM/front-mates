@@ -104,9 +104,7 @@
           agreeTerms: 1
         })
         this.$store.dispatch('auth/registration', data)
-          .then(function () {
-            this.$router.push('/fact')
-          })
+          .then(() => this.$router.push('/fact'))
           .catch(err => console.log(err))
       }
     }
