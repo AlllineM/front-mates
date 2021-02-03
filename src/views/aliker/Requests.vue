@@ -1,24 +1,12 @@
 <template>
   <div id="fact" class="fact">
 
-    <div class="has-text-centered"><b>входящие заявки</b></div>
-    <div class="box" v-for="request in requests.in">
-      <div class="columns is-mobile">
-        <div class="column has-text-centered">
-          {{ request.userFrom.nick }}
-        </div>
-        <div class="column has-text-centered">
-          <b-button type="is-text">принять</b-button>
-        </div>
-        <div class="column has-text-centered">
-          <b-button type="is-text">отклонить</b-button>
-        </div>
-      </div>
-    </div>
 
 
     <div class="has-text-centered"><b>исходящие заявки</b></div>
-    <div class="box" v-for="request in requests.out">
+    <div v-if="!requests" class="alert alert-danger">Тут какая-то фигня</div>
+    <div v-if="!requests.length" class="alert alert-danger">А тут пустой</div>
+    <div class="box" v-else v-for="request in requests">
       <div class="columns is-mobile">
         <div class="column has-text-centered">
           {{ request.userTo.nick }}
@@ -41,10 +29,11 @@
     },
     methods: {
       getRequests () {
-        this.axios.get(this.url + 'request/get-all')
+        this.axios.get(this.url + 'request/get-in')
           .then((response) => {
-            this.requests = response.data
-            console.log(response.data[0])
+            this.requests = response.data.result
+            console.log(response.data)
+            console.log(this.requests)
           })
           .catch((error) => {
             console.log(error)
