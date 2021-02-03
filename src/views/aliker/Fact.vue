@@ -14,13 +14,6 @@
         </div>
         <div class="column has-text-centered">
           <b-button type="is-text">
-            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('same')">
-              <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
-            </svg>
-          </b-button>
-        </div>
-        <div class="column has-text-centered">
-          <b-button type="is-text">
             <svg id="thumb-up-outline" class="inline-svg-icon main-icon" @click="rate('like')">
               <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
             </svg>
@@ -77,15 +70,15 @@
         },
         rateData: {
           like: {
-            status: 1,
+            status: 'LIKE',
             hintText: 'Эта кнопка означает, что тебе понравился факт. Или ты бы хотел общаться с человеком, который это написал'
           },
           next: {
-            status: 0,
+            status: 'NEXT',
             hintText: 'Пропустить, не ставить оценку'
           },
           same: {
-            status: 2,
+            status: 'SAME',
             hintText: 'Ставь эту оценку, если ты можешь сказать про себя тоже самое. Старайся использовать эту кнопку, рекомендации будут точнее'
           }
         },
