@@ -7,7 +7,9 @@
             <button class="button is-light"
                     @click="isCardModalActive = true
                     showModal(mate.nick, mate.userAliker)">
-              {{ mate.nick }}
+              <span>user №</span>
+              <span v-if="!mate.nick">{{ mate.userAliker }}</span>
+              <span v-else>{{ mate.nick }}</span>
             </button>
           </div>
           <div class="column has-text-centered button is-text" @click="mateCard">{{ mate.cnt }}</div>
