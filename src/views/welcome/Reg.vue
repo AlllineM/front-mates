@@ -55,6 +55,7 @@
             </div>
         </form>
       </div>
+  <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
 </template>
 
 <script>
@@ -67,7 +68,9 @@
         password: null,
         confirmPassword: null,
         url: 'https://localhost:8000/api/v.0/user/add',
-        error: null
+        error: null,
+        showHint: false,
+        text: null
       }
     },
     validations: {
@@ -105,7 +108,10 @@
         })
         this.$store.dispatch('auth/registration', data)
           .then(() => this.$router.push('/fact'))
-          .catch(err => console.log(err))
+          .catch((error) => {
+            this.text = error
+            this.showHint = true
+          })
       }
     }
   }

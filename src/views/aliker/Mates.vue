@@ -1,6 +1,9 @@
 <template>
   <div id="mates" class="mates">
-
+    <div class="box columns is-mobile">
+      <div class="column has-text-centered"><b>ник</b></div>
+      <div class="column has-text-centered"><b>рейтинг</b></div>
+    </div>
     <div class="box" v-for="mate in mates">
          <div class="columns is-mobile">
           <div class="column has-text-centered">
@@ -29,9 +32,8 @@
             </div>
           </b-modal>
         </div>
-      </div>
     </div>
-
+    <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
   </div>
 </template>
 
@@ -45,7 +47,10 @@
         url: 'https://localhost:8000/api/v.0/',
         isCardModalActive: false,
         mateNick: null,
-        mateId: null
+        mateId: null,
+        showHint: false,
+        hints: JSON.parse(localStorage.getItem('hints')),
+        text: null
       }
     },
     methods: {
@@ -55,7 +60,8 @@
             this.mates = response.data.result
           })
           .catch((error) => {
-            console.log(error)
+            this.text = error
+            this.showHint = true
           })
       },
       showModal (nick, id) {
@@ -72,8 +78,8 @@
             // this.$emit('upd', response.balance)
           })
           .catch((error) => {
-            this.$emit('upd', 23423)
-            console.log(error)
+            this.text = error
+            this.showHint = true
           })
       },
       mateCard () {
@@ -81,6 +87,13 @@
       }
     },
     mounted () {
+      if (this.hints.mates) {
+        this.text = 'Здесь список пользователей, у которых наибольший рейтинг сходства с тобой. ' +
+          'Чтобы увидеть факты, которые вы оценили одинаково, кликни на ник и отправь заявку :)'
+        this.showHint = true
+        this.hints.mates = false
+        localStorage.setItem('hints', JSON.stringify(this.hints))
+      }
       this.getMates()
     }
   }

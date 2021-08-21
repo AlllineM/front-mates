@@ -23,6 +23,7 @@
           </div>
         </form>
       </div>
+    <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
   </section>
 </template>
 
@@ -33,7 +34,9 @@
       return {
         phone: null,
         password: null,
-        error: null
+        error: null,
+        showHint: false,
+        text: null
       }
     },
     methods: {
@@ -48,7 +51,10 @@
         })
         this.$store.dispatch('auth/login', data)
           .then(() => this.$router.push('/fact'))
-          .catch(err => console.log(err))
+          .catch((error) => {
+            this.text = error
+            this.showHint = true
+          })
       }
     },
     validations: {
