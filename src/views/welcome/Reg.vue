@@ -54,8 +54,8 @@
               <b-button type="is-primary" outlined native-type="button" @click="singIn">войти</b-button>
             </div>
         </form>
+        <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
       </div>
-  <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
 </template>
 
 <script>

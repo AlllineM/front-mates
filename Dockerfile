@@ -3,7 +3,7 @@ FROM node:lts-alpine
 # устанавливаем простой HTTP-сервер для статики
 RUN npm install -g http-server
 
-WORKDIR /home/alina/PhpstormProjects/front-mates
+WORKDIR /app
 
 # копируем оба 'package.json' и 'package-lock.json' (если есть)
 COPY package*.json ./
