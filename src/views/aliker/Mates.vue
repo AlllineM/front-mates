@@ -44,7 +44,7 @@
     data () {
       return {
         mates: null,
-        url: 'https://localhost:8000/api/v.0/',
+        url: 'http://back.672287-cr25966.tmweb.ru/api/v.0/',
         isCardModalActive: false,
         mateNick: null,
         mateId: null,

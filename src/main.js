@@ -60,7 +60,7 @@ const token = localStorage.getItem('token')
 if (token) {
   Vue.prototype.$axios.defaults.headers.common['Authorization'] = token
 }
-localStorage.setItem('url', 'https://localhost:8000/api/v.0/')
+localStorage.setItem('url', 'http://back.672287-cr25966.tmweb.ru/api/v.0/')
 let hints = {
   welcome: true,
   like: true,
