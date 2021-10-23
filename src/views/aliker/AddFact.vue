@@ -29,7 +29,7 @@
   export default {
     data () {
       return {
-        url: 'http://back.672287-cr25966.tmweb.ru/api/v.0/'
+        url: localStorage.getItem('url')
       }
     },
     methods: {

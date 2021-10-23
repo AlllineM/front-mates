@@ -44,7 +44,7 @@
     data () {
       return {
         mates: null,
-        url: 'http://back.672287-cr25966.tmweb.ru/api/v.0/',
+        url: localStorage.getItem('url'),
         isCardModalActive: false,
         mateNick: null,
         mateId: null,

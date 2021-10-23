@@ -67,7 +67,7 @@
         email: null,
         password: null,
         confirmPassword: null,
-        url: 'http://back.672287-cr25966.tmweb.ru/api/v.0/user/add',
+        url: 'http://back.672287-cr25966.tmweb.ru:8081/api/v.0/user/add',
         error: null,
         showHint: false,
         text: null
