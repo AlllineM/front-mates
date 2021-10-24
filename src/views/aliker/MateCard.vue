@@ -14,7 +14,7 @@
     data () {
       return {
         facts: null,
-        url: 'https://localhost:8000/api/v.0/',
+        url: localStorage.getItem('url'),
         postBody: {
           alikerId: 614
         }
