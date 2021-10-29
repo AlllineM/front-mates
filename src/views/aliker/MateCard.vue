@@ -2,11 +2,13 @@
   <div id="mate-card">
     <div class="box">
       <div class="columns is-mobile">
-        <div class="column has-text-centered">Пользователь {{ alikerId }}</div>
+        <div class="column has-text-centered">Здесь факты, которые понравились вам обоим</div>
+      </div>
+      <div class="columns is-mobile">
         <div class="column has-text-centered buttons">
-           <b-button type="is-primary"  outlined>написать</b-button>
+           <b-button type="is-primary" @click="sendMessage()" is-text>написать пользователю {{ alikerId }}</b-button>
         </div>
-      </div> 
+      </div>
     </div>
 
     <div class="box" v-for="fact in facts">
@@ -25,7 +27,7 @@
     <div class="box">
       <div class="columns is-mobile">
         <div class="column has-text-centered buttons">
-           <b-button type="is-primary" @click="sendMessage() outlined>написать</b-button>
+           <b-button type="is-primary" @click="sendMessage()" outlined>написать</b-button>
         </div>
       </div>
     </div>
