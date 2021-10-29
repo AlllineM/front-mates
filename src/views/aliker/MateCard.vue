@@ -11,6 +11,12 @@
 
 <script>
   export default {
+    props: {
+      userId: {
+        type: String,
+        default: null,
+      },
+    },
     data () {
       return {
         facts: null,
@@ -19,6 +25,9 @@
           alikerId: 614
         }
       }
+    },
+    created () {
+      console.log('Params: ', this.$route.params)
     },
     methods: {
       getFacts () {

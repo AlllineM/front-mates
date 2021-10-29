@@ -2,19 +2,11 @@
   <div id="mates" class="mates">
     <div class="box columns is-mobile">
       <div class="column has-text-centered"><b>ник</b></div>
-      <div class="column has-text-centered"><b>рейтинг</b></div>
+      <div class="column has-text-centered"><b>сходство</b></div>
     </div>
     <div class="box" v-for="mate in mates">
          <div class="columns is-mobile">
-          <div class="column has-text-centered">
-            <button class="button is-light"
-                    @click="isCardModalActive = true
-                    showModal(mate.nick, mate.userAliker)">
-              <span>user №</span>
-              <span v-if="!mate.nick">{{ mate.userAliker }}</span>
-              <span v-else>{{ mate.nick }}</span>
-            </button>
-          </div>
+	  <div class="column has-text-centered button is-text" @click="mateCard">user №{{ mate.userAliker }}</div>
           <div class="column has-text-centered button is-text" @click="mateCard">{{ mate.cnt }}</div>
 
           <b-modal :active.sync="isCardModalActive" :width="640" scroll="keep">
@@ -83,7 +75,10 @@
           })
       },
       mateCard () {
-        this.$router.push('mate-card')
+        this.$router.push({
+          name: 'mate-card',
+          params: {data: 17}
+        })
       }
     },
     mounted () {
