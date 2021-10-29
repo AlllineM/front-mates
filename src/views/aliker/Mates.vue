@@ -76,8 +76,10 @@
       },
       mateCard () {
         this.$router.push({
-          name: 'mate-card',
-          params: {data: 17}
+          path: '/mate-card',
+          query: {
+            mateId: 17
+          }
         })
       }
     },

@@ -77,9 +77,8 @@ const routes = [
     }
   },
   {
-    path: '/mate-card/:userId',
+    path: '/mate-card',
     component: MateCard,
-    props: true,
     meta: {
       layout: 'aliker-layout',
       requiresAuth: true

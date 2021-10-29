@@ -11,12 +11,6 @@
 
 <script>
   export default {
-    props: {
-      userId: {
-        type: String,
-        default: null,
-      },
-    },
     data () {
       return {
         facts: null,
@@ -26,11 +20,9 @@
         }
       }
     },
-    created () {
-      console.log('Params: ', this.$route.params)
-    },
     methods: {
       getFacts () {
+        console.log(this.$route.query.mateId)
         const str = JSON.stringify(this.postBody)
         this.axios.post(this.url + 'reaction/get/common', str)
           .then((response) => {
