@@ -1,0 +1,55 @@
+<template>
+    <div class="box">
+      <div class="container">
+
+         <form v-on:submit.prevent="reg" novalidate>
+
+          <div v-if="error" class="alert alert-danger">
+            {{error}}
+          </div>
+
+           <b-field>
+             <b-input v-model="body" maxlength="1000" type="textarea"></b-input>
+           </b-field>
+
+           <div class="buttons">
+             <b-button type="is-primary" native-type="submit" outlined>отправить</b-button>
+           </div>
+
+          </form>
+
+
+      </div>
+    </div>
+
+</template>
+
+
+<script>
+  export default {
+    data () {
+      return {
+        url: localStorage.getItem('url'),
+        alikerId: this.$route.query.alikerId
+      }
+    },
+    methods: {
+      reg () {
+        console.log(this.$route.query.alikerId)
+        const str = JSON.stringify({
+          body: this.body
+        })
+        this.axios
+          .post(this.url + 'message/add', str)
+          .then((response) => {
+            console.log(response.data)
+          })
+          .catch((error) => {
+            this.$emit('upd', 23423)
+            console.log(error)
+          })
+      }
+    }
+  }
+</script>
+

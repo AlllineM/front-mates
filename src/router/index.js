@@ -11,6 +11,7 @@ import Reg from '../views/welcome/Reg'
 import Login from '../views/welcome/Login'
 import AddFact from '../views/aliker/AddFact'
 import Welcome from '../views/welcome/Welcome'
+import Messages from '../views/aliker/Messages'
 
 Vue.use(VueRouter)
 
@@ -91,7 +92,16 @@ const routes = [
       layout: 'aliker-layout',
       requiresAuth: true
     }
+  },
+  {
+    path: '/messages',
+    component: Messages,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
   }
+
 ]
 
 const router = new VueRouter({
