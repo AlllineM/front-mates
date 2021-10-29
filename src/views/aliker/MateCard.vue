@@ -16,13 +16,14 @@
         facts: null,
         url: localStorage.getItem('url'),
         postBody: {
-          alikerId: 614
+          alikerId: this.$route.query.mateId
         }
       }
     },
     methods: {
       getFacts () {
         console.log(this.$route.query.mateId)
+        console.log(this.postBody.alikerId)
         const str = JSON.stringify(this.postBody)
         this.axios.post(this.url + 'reaction/get/common', str)
           .then((response) => {

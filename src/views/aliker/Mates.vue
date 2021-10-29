@@ -6,8 +6,8 @@
     </div>
     <div class="box" v-for="mate in mates">
          <div class="columns is-mobile">
-	  <div class="column has-text-centered button is-text" @click="mateCard">user №{{ mate.userAliker }}</div>
-          <div class="column has-text-centered button is-text" @click="mateCard">{{ mate.cnt }}</div>
+	  <div class="column has-text-centered button is-text" @click="mateCard(mate.userAliker)">user №{{ mate.userAliker }}</div>
+          <div class="column has-text-centered button is-text" @click="mateCard(mate.userAliker)">{{ mate.cnt }}</div>
 
           <b-modal :active.sync="isCardModalActive" :width="640" scroll="keep">
             <div class="modal-card" style="width: auto">
@@ -74,11 +74,11 @@
             this.showHint = true
           })
       },
-      mateCard () {
+      mateCard (mateId) {
         this.$router.push({
           path: '/mate-card',
           query: {
-            mateId: 17
+            mateId: mateId
           }
         })
       }
