@@ -30,7 +30,8 @@
     data () {
       return {
         url: localStorage.getItem('url'),
-        alikerId: this.$route.query.alikerId
+        alikerId: this.$route.query.alikerId,
+        messages: null
       }
     },
     methods: {
@@ -49,7 +50,23 @@
             this.$emit('upd', 23423)
             console.log(error)
           })
+      },
+      getMessages () {
+        const str = JSON.stringify({
+          userId: this.$route.query.alikerId
+        })
+        this.axios.post(this.url + 'message/get', str)
+          .then((response) => {
+            this.messages = response.data.result
+            console.log(this.messages)
+          })
+          .catch((error) => {
+            console.log(error)
+          })
       }
+    },
+    mounted () {
+      this.getMessages()
     }
   }
 </script>
