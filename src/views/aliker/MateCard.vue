@@ -17,13 +17,6 @@
       </div>
     </div>
 
-
-    <div class="box" v-for="fact in facts">
-      <div class="columns is-mobile">
-        <div class="column has-text-centered">{{ fact.body }}</div>
-      </div>
-    </div>
-
     <div class="box">
       <div class="columns is-mobile">
         <div class="column has-text-centered buttons">
