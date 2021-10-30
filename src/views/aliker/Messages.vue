@@ -1,11 +1,5 @@
 <template>
   <div id="messages">
-    <div class="box" v-for="message in messages">
-      <div class="columns is-mobile">
-        <div class="column has-text-centered">{{ message.body }}</div>
-      </div>
-    </div>
-
     <div class="box">
       <div class="container">
 
@@ -31,6 +25,12 @@
 
     <div class="box" v-for="message in messages">
       <div class="columns is-mobile">
+        <div v-if="alikerId == message.userTo"> 
+           Сейчас меня видно
+        </div>
+        <div v-else>
+           А теперь — нет
+        </div>
         <div class="column has-text-centered">{{ message.body }}</div>
       </div>
     </div>
