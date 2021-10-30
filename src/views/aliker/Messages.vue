@@ -37,10 +37,11 @@
       reg () {
         console.log(this.$route.query.alikerId)
         const str = JSON.stringify({
-          body: this.body
+          body: this.body,
+          userTo: this.$route.query.alikerId
         })
         this.axios
-          .post(this.url + 'message/add', str)
+          .post(this.url + 'message/send', str)
           .then((response) => {
             console.log(response.data)
           })
