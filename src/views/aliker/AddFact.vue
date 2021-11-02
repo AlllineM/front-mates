@@ -1,4 +1,5 @@
 <template>
+  <div id="idfact">
     <div class="box">
       <div class="container">
 
@@ -18,11 +19,14 @@
            </div>
 
           </form>
-
-
       </div>
     </div>
-
+    <modal v-show="showModal" @close="showModal = false">
+      <div class="content">
+        Факт добавлен
+      </div>
+    </modal>
+  </div>
 </template>
 
 
@@ -30,7 +34,8 @@
   export default {
     data () {
       return {
-        url: localStorage.getItem('url')
+        url: localStorage.getItem('url'),
+        showModal: false
       }
     },
     methods: {
@@ -42,6 +47,8 @@
           .post(this.url + 'fact/add', str)
           .then((response) => {
             console.log(response.data)
+            this.showModal = true
+            this.body = ''
           })
           .catch((error) => {
             this.$emit('upd', 23423)

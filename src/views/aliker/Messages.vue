@@ -24,15 +24,14 @@
     </div>
 
     <div class="box" v-for="message in messages">
-      <div class="columns is-mobile">
-        <div v-if="alikerId == message.userTo"> 
-           Сейчас меня видно
+        <div v-if="alikerId == message.userTo" class="columns is-mobile"> 
+          <div class="column is-one-fifth"></div>
+          <div class="column is-four-fifths has-text-centered">{{ message.body }}</div>
         </div>
-        <div v-else>
-           А теперь — нет
+        <div v-else class="columns is-mobile">
+          <div class="column is-one-fifth has-text-centered">{{ message.body }}</div>
+          <div class="column is-four-fifths"></div>
         </div>
-        <div class="column has-text-centered">{{ message.body }}</div>
-      </div>
     </div>
   </div>
 
@@ -59,6 +58,12 @@
           .post(this.url + 'message/send', str)
           .then((response) => {
             console.log(response.data)
+            this.$router.push({
+              path: '/messages',
+              query: {
+                alikerId: this.$route.query.alikerId
+              }
+            })
           })
           .catch((error) => {
             this.$emit('upd', 23423)
