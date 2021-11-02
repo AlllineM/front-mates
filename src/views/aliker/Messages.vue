@@ -33,8 +33,12 @@
           <div class="column is-four-fifths"></div>
         </div>
     </div>
+    <modal v-show="showModal" @close="showModal = false">
+      <div class="content">
+        Сообщение отправлено
+      </div>
+    </modal>
   </div>
-
 </template>
 
 
@@ -44,7 +48,8 @@
       return {
         url: localStorage.getItem('url'),
         alikerId: this.$route.query.alikerId,
-        messages: null
+        messages: null,
+        showModal: false
       }
     },
     methods: {
@@ -58,12 +63,8 @@
           .post(this.url + 'message/send', str)
           .then((response) => {
             console.log(response.data)
-            this.$router.push({
-              path: '/messages',
-              query: {
-                alikerId: this.$route.query.alikerId
-              }
-            })
+            this.body = ''
+            this.getMessages()
           })
           .catch((error) => {
             this.$emit('upd', 23423)
