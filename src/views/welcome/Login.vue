@@ -3,14 +3,19 @@
       <div class="container">
         <form v-on:submit.prevent="reg" novalidate>
           <div v-if="error" class="alert alert-danger">{{error}}</div>
-          <b-field label="телефон">
-            <b-input type="phone" v-model="phone" @blur="$v.phone.$touch()"></b-input>
-            <div v-if="$v.phone.$error" class="alert alert-danger">
-              Это поле обязательно
-            </div>
+          <b-field label="email *">
+              <b-input type="email" v-model="email" @blur="$v.email.$touch()"></b-input>
+              <div v-if="$v.email.$error" class="alert alert-danger">
+                <template v-if="!$v.email.email">
+                  Введите валидный email
+                </template>
+                <template v-else>
+                  Это поле обзятельно
+                </template>
+              </div>
           </b-field>
 
-          <b-field label="пароль">
+          <b-field label="пароль *">
             <b-input type="password" v-model="password" maxlength="30"></b-input>
           </b-field>
           <b-field>
@@ -32,7 +37,7 @@
   export default {
     data () {
       return {
-        phone: null,
+        email: null,
         password: null,
         error: null,
         showHint: false,
@@ -45,7 +50,7 @@
       },
       singIn: function () {
         const data = JSON.stringify({
-          phone: this.phone,
+          email: this.email,
           password: this.password,
           csrf_token: 'PjwQJJrSJJjDc2_RhvpqX1SM6hFdtU4UzLnW_DTo-iQ'
         })
@@ -58,7 +63,10 @@
       }
     },
     validations: {
-      phone: {
+      email: {
+        required
+      },
+      password: {
         required
       }
     }
