@@ -6,7 +6,7 @@
       </div>
       <div class="columns is-mobile">
         <div class="column has-text-centered buttons">
-           <b-button type="is-primary" @click="sendMessage(alikerId)" is-text>написать пользователю {{ alikerId }}</b-button>
+           <b-button type="is-primary" outlined @click="sendMessage(alikerId)">написать пользователю {{ alikerId }}</b-button>
         </div>
       </div>
     </div>

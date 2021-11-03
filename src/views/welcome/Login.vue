@@ -24,7 +24,7 @@
           <div class="buttons">
             <b-button type="is-primary" outlined @click="singIn" :disabled="$v.$invalid">войти</b-button>
             <span>нет аккаунта?</span>
-            <b-button type="is-primary" outlined @click="reg">зарегистрироваться</b-button>
+            <b-button type="is-text" @click="reg">зарегистрироваться</b-button>
           </div>
         </form>
       </div>

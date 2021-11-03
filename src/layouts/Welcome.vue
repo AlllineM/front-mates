@@ -1,11 +1,11 @@
 <template>
   <div id="welcome">
     <div id="wrapper">
-      <div class="columns is-mobile">
-        <div class="column has-text-centered">
-          <img id="logo" src="../../static/img/logo2.png">
-        </div>
-      </div>
+      <br>
+<br>
+<br>
+<br>
+<br>
       <div class="columns is-mobile">
         <div class="column has-text-centered">
           <span id="name">Aliker</span>

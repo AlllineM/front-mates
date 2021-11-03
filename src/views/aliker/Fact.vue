@@ -26,24 +26,6 @@
         <h4 class="subtitle has-text-centered">{{ fact }}</h4>
       </div>
     </div>
-    <div class="container">
-      <div class="columns is-mobile">
-        <div class="column has-text-centered">
-          <b-button type="is-text">
-            <svg id="exclamation-thick" class="inline-svg-icon footer-icon" @click="showModal = true">
-              <use xlink:href="../../static/img/icons/sprite.svg#exclamation-thick"></use>
-            </svg>
-          </b-button>
-        </div>
-        <div class="column has-text-centered">
-          <b-button type="is-text">
-            <svg id="content-copy" class="inline-svg-icon footer-icon" @click="showModal = true">
-              <use xlink:href="../../static/img/icons/sprite.svg#content-copy"></use>
-            </svg>
-          </b-button>
-        </div>
-      </div>
-    </div>
 
     <modal v-show="showModal" @close="showModal = false">
       <div class="content">

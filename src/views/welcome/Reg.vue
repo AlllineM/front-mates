@@ -51,7 +51,7 @@
             <div class="buttons">
               <b-button type="is-primary" native-type="submit" outlined :disabled="$v.$invalid">зарегистрироваться</b-button>
               уже есть аккаунт?
-              <b-button type="is-primary" outlined native-type="button" @click="singIn">войти</b-button>
+              <b-button type="is-text" native-type="button" @click="singIn">войти</b-button>
             </div>
         </form>
         <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
