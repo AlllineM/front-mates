@@ -29,8 +29,8 @@
           <div class="column is-four-fifths has-text-centered">{{ message.body }}</div>
         </div>
         <div v-else class="columns is-mobile">
-          <div class="column is-one-fifth has-text-centered">{{ message.body }}</div>
-          <div class="column is-four-fifths"></div>
+          <div class="column is-four-fifth has-text-centered">{{ message.body }}</div>
+          <div class="column is-one-fifths"></div>
         </div>
     </div>
     <modal v-show="showModal" @close="showModal = false">
@@ -54,7 +54,6 @@
     },
     methods: {
       reg () {
-        console.log(this.$route.query.alikerId)
         const str = JSON.stringify({
           body: this.body,
           userTo: this.$route.query.alikerId
@@ -62,7 +61,6 @@
         this.axios
           .post(this.url + 'message/send', str)
           .then((response) => {
-            console.log(response.data)
             this.body = ''
             this.getMessages()
           })
@@ -78,7 +76,6 @@
         this.axios.post(this.url + 'message/get', str)
           .then((response) => {
             this.messages = response.data.result
-            console.log(this.messages)
           })
           .catch((error) => {
             console.log(error)
