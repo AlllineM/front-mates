@@ -7,13 +7,13 @@
             <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
               <img src="../../static/img/Murr.jpg" alt="Murr!">
             </b-navbar-item>
-            <b-navbar-item> `
-              <svg id="star" class="inline-svg-icon nav-icon">
-                <use xlink:href="../../static/img/icons/sprite.svg#star"></use>
-              </svg>
-              {{ rating }}
-            </b-navbar-item>
             <b-navbar-item>
+              <svg id="circle-multiple" class="inline-svg-icon nav-icon">
+                <use xlink:href="../../static/img/icons/sprite.svg#circle-multiple"></use>
+              </svg>
+              {{ balance }}
+            </b-navbar-item>
+             <b-navbar-item>
               <svg id="circle-multiple" class="inline-svg-icon nav-icon">
                 <use xlink:href="../../static/img/icons/sprite.svg#circle-multiple"></use>
               </svg>
@@ -62,7 +62,8 @@
     name: 'Aliker',
     data () {
       return {
-        rating: 123
+        messages: null,
+        url: localStorage.getItem('url')
       }
     },
     computed: {
@@ -82,10 +83,21 @@
       },
       update (id) {
         console.log('qq')
+      },
+      getUnreadCount () {
+        this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
+        this.axios.get(this.url + 'message/get-unread-count')
+          .then((response) => {
+            this.messages = response.data.result
+            console.log(this.messages)
+          })
       }
     },
     created () {
       this.$store.dispatch('auth/getBalance')
+    },
+    mounted () {
+      this.getUnreadCount()
     }
   }
 </script>
