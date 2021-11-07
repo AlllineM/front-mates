@@ -53,22 +53,21 @@ Vue.component('messagecount', {
         <use xlink:href="../static/img/icons/sprite.svg#circle-multiple"></use>
       </svg>
       <slot></slot>
-      {{ messages }}
+      {{ cnt }}
     </div>
   `,
   data () {
     return {
       url: localStorage.getItem('url'),
-      messages: null
+      cnt: null
     }
   },
   methods: {
     getUnreadCount () {
       this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
-      this.axios.get(this.url + 'message/get-unread-count')
+      this.axios.get(this.url + 'message/get-unread-general')
         .then((response) => {
-          this.messages = response.data.result
-          console.log(this.messages)
+          this.cnt = response.data.result
         })
     }
   },
