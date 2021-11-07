@@ -17,13 +17,13 @@
               <svg id="circle-multiple" class="inline-svg-icon nav-icon">
                 <use xlink:href="../../static/img/icons/sprite.svg#circle-multiple"></use>
               </svg>
-              {{ balance }}
+              {{ messages }}
             </b-navbar-item>
           </template>
         </b-navbar>
       </header>
       <div>
-        <slot/>
+        <slot></slot>
       </div>
     </div>
 

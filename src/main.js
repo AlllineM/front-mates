@@ -46,6 +46,36 @@ Vue.component('hint', {
     </div>
   `
 })
+Vue.component('messagecount', {
+  template: `
+    <div>
+       <svg id="circle-multiple" class="inline-svg-icon nav-icon">
+        <use xlink:href="../static/img/icons/sprite.svg#circle-multiple"></use>
+      </svg>
+      <slot></slot>
+      {{ messages }}
+    </div>
+  `,
+  data () {
+    return {
+      url: localStorage.getItem('url'),
+      messages: null
+    }
+  },
+  methods: {
+    getUnreadCount () {
+      this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
+      this.axios.get(this.url + 'message/get-unread-count')
+        .then((response) => {
+          this.messages = response.data.result
+          console.log(this.messages)
+        })
+    }
+  },
+  mounted () {
+    this.getUnreadCount()
+  }
+})
 
 Vue.config.productionTip = false
 
