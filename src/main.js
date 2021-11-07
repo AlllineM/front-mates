@@ -73,7 +73,9 @@ Vue.component('messagecount', {
     }
   },
   mounted () {
-    this.getUnreadCount()
+    setInterval(() => {
+      this.getUnreadCount()
+    }, 5000)
   }
 })
 

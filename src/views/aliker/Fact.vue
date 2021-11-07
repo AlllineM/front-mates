@@ -1,6 +1,5 @@
 <template>
   <div id="fact" class="fact">
-    <messagecount></messagecount>
     <br>
     <br>
     <br>
@@ -68,8 +67,7 @@
         showModal: false,
         showHint: false,
         text: '',
-        hints: JSON.parse(localStorage.getItem('hints')),
-        messages: null
+        hints: JSON.parse(localStorage.getItem('hints'))
       }
     },
     methods: {
@@ -96,14 +94,6 @@
       sentReaction () {
         const str = JSON.stringify(this.postBody)
         this.axios.post(this.url + 'reaction/add', str)
-      },
-      getUnreadCount () {
-        this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
-        this.axios.get(this.url + 'message/get-unread-count')
-          .then((response) => {
-            this.messages = response.data.result
-            console.log(this.messages)
-          })
       }
     },
     mounted () {
@@ -115,7 +105,6 @@
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
       this.getRundomFact()
-      this.getUnreadCount()
     }
   }
 </script>

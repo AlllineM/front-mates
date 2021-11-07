@@ -14,10 +14,7 @@
               {{ balance }}
             </b-navbar-item>
              <b-navbar-item>
-              <svg id="circle-multiple" class="inline-svg-icon nav-icon">
-                <use xlink:href="../../static/img/icons/sprite.svg#circle-multiple"></use>
-              </svg>
-              {{ messages }}
+              <messagecount></messagecount>
             </b-navbar-item>
           </template>
         </b-navbar>
@@ -62,7 +59,6 @@
     name: 'Aliker',
     data () {
       return {
-        messages: null,
         url: localStorage.getItem('url')
       }
     },
@@ -83,21 +79,10 @@
       },
       update (id) {
         console.log('qq')
-      },
-      getUnreadCount () {
-        this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
-        this.axios.get(this.url + 'message/get-unread-count')
-          .then((response) => {
-            this.messages = response.data.result
-            console.log(this.messages)
-          })
       }
     },
     created () {
       this.$store.dispatch('auth/getBalance')
-    },
-    mounted () {
-      this.getUnreadCount()
     }
   }
 </script>
