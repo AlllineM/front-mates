@@ -67,7 +67,7 @@ Vue.component('messagecount', {
       this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
       this.axios.get(this.url + 'message/get-unread-general')
         .then((response) => {
-          this.cnt = response.data.result
+          this.cnt = response.data.result.cnt
         })
     }
   },
