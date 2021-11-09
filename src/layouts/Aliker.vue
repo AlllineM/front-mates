@@ -7,7 +7,7 @@
             <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
               <img src="../../static/img/Murr.jpg" alt="Murr!">
             </b-navbar-item>
-            <b-navbar-item>
+            <b-navbar-item tag="router-link" :to="{ path: '/mates' }">
               <messagecount></messagecount>
             </b-navbar-item>
           </template>
