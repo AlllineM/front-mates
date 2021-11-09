@@ -9,12 +9,11 @@
 	  <div class="column has-text-centered button is-text" @click="mateCard(mate.userAliker)">Пользователь №{{ mate.userAliker }}</div>
           <div class="column has-text-centered button is-text" @click="mateCard(mate.userAliker)">
             {{ mate.cnt }}
-            <div>
               <svg id="circle-multiple" class="inline-svg-icon nav-icon">
                 <use xlink:href="../static/img/icons/sprite.svg#circle-multiple"></use>
               </svg>
               {{ cnt }}
-            <div>
+           
           </div>
 
           <b-modal :active.sync="isCardModalActive" :width="640" scroll="keep">
