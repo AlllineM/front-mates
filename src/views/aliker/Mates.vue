@@ -8,12 +8,13 @@
          <div class="columns is-mobile">
 	  <div class="column has-text-centered button is-text" @click="mateCard(mate.userAliker)">Пользователь №{{ mate.userAliker }}</div>
           <div class="column has-text-centered button is-text" @click="mateCard(mate.userAliker)">
-            {{ mate.cnt }}
-              <svg id="circle-multiple" class="inline-svg-icon nav-icon">
-                <use xlink:href="../static/img/icons/sprite.svg#circle-multiple"></use>
-              </svg>
-              {{ cnt }}
-           
+            {{ mate.cnt }}   
+          </div>
+          <div v-if="mate.userAliker in cnt" class="column has-text-centered button is-text" @click="showMessages(mate.userAliker)">
+            <svg id="circle-multiple" class="inline-svg-icon nav-icon">
+              <use xlink:href="../static/img/icons/sprite.svg#circle-multiple"></use>
+            </svg>
+            {{ cnt[mate.userAliker] }}
           </div>
 
           <b-modal :active.sync="isCardModalActive" :width="640" scroll="keep">
@@ -97,6 +98,14 @@
             this.cnt = response.data.result
             console.log(this.cnt)
           })
+      },
+      showMessages (alikerId) {
+        this.$router.push({
+          path: '/messages',
+          query: {
+            alikerId: alikerId
+          }
+        })
       }
     },
     mounted () {
