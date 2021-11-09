@@ -5,7 +5,7 @@
         <b-navbar type="is-light">
           <template slot="brand">
             <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
-              <img src="../../static/img/Murr.jpg" alt="Murr!">
+              <span class="material-icons green">person</span>
             </b-navbar-item>
             <b-navbar-item tag="router-link" :to="{ path: '/mates' }">
               <messagecount></messagecount>
@@ -114,5 +114,11 @@
     flex-shrink: 0;
     padding: 1.3rem;
     background-color: #f5f5f5;
+  }
+  .material-icons.orange {
+    color: #ff8200;
+  }
+  .material-icons.green {
+    color: #23d160;
   }
 </style>

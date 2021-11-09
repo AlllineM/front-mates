@@ -48,10 +48,8 @@ Vue.component('hint', {
 })
 Vue.component('messagecount', {
   template: `
-    <div>
-       <svg id="circle-multiple" class="inline-svg-icon nav-icon">
-        <use xlink:href="../static/img/icons/sprite.svg#circle-multiple"></use>
-      </svg>
+    <div v-if="cnt != 0">
+      <span class="material-icons orange">chat</span>
       <slot></slot>
       {{ cnt }}
     </div>

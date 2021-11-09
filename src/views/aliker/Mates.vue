@@ -11,9 +11,7 @@
             {{ mate.cnt }}   
           </div>
           <div v-if="mate.userAliker in cnt" class="column has-text-centered button is-text" @click="showMessages(mate.userAliker)">
-            <svg id="circle-multiple" class="inline-svg-icon nav-icon">
-              <use xlink:href="../static/img/icons/sprite.svg#circle-multiple"></use>
-            </svg>
+            <span class="material-icons orange">chat</span>
             {{ cnt[mate.userAliker] }}
           </div>
 
@@ -121,3 +119,8 @@
     }
   }
 </script>
+<style>
+  .material-icons.orange {
+    color: #ff8200;
+  }
+</style>
