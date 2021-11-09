@@ -8,12 +8,6 @@
               <img src="../../static/img/Murr.jpg" alt="Murr!">
             </b-navbar-item>
             <b-navbar-item>
-              <svg id="circle-multiple" class="inline-svg-icon nav-icon">
-                <use xlink:href="../../static/img/icons/sprite.svg#circle-multiple"></use>
-              </svg>
-              {{ balance }}
-            </b-navbar-item>
-             <b-navbar-item>
               <messagecount></messagecount>
             </b-navbar-item>
           </template>

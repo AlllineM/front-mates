@@ -7,7 +7,15 @@
     <div class="box" v-for="mate in mates">
          <div class="columns is-mobile">
 	  <div class="column has-text-centered button is-text" @click="mateCard(mate.userAliker)">Пользователь №{{ mate.userAliker }}</div>
-          <div class="column has-text-centered button is-text" @click="mateCard(mate.userAliker)">{{ mate.cnt }}</div>
+          <div class="column has-text-centered button is-text" @click="mateCard(mate.userAliker)">
+            {{ mate.cnt }}
+            <div>
+              <svg id="circle-multiple" class="inline-svg-icon nav-icon">
+                <use xlink:href="../static/img/icons/sprite.svg#circle-multiple"></use>
+              </svg>
+              {{ cnt }}
+            <div>
+          </div>
 
           <b-modal :active.sync="isCardModalActive" :width="640" scroll="keep">
             <div class="modal-card" style="width: auto">
@@ -42,7 +50,8 @@
         mateId: null,
         showHint: false,
         hints: JSON.parse(localStorage.getItem('hints')),
-        text: null
+        text: null,
+        cnt: null
       }
     },
     methods: {
@@ -81,6 +90,14 @@
             mateId: mateId
           }
         })
+      },
+      getUnreadCount () {
+        this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
+        this.axios.get(this.url + 'message/get-unread')
+          .then((response) => {
+            this.cnt = response.data.result
+            console.log(this.cnt)
+          })
       }
     },
     mounted () {
@@ -92,6 +109,7 @@
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
       this.getMates()
+      this.getUnreadCount()
     }
   }
 </script>
