@@ -2,17 +2,24 @@
   <div id="mates" class="mates">
     <div class="box columns is-mobile">
       <div class="column has-text-centered"><b>ник</b></div>
-      <div class="column has-text-centered"><b>сходство</b></div>
+      <div class="column has-text-centered"><b>рейтинг сходства</b></div>
+      <div class="column has-text-centered"><b>процент сходства</b></div>
     </div>
     <div class="box" v-for="mate in mates">
          <div class="columns is-mobile">
-	  <div class="column has-text-centered button is-text" @click="mateCard(mate.userAliker)">Пользователь №{{ mate.userAliker }}</div>
-          <div class="column has-text-centered button is-text" @click="mateCard(mate.userAliker)">
-            {{ mate.cnt }}   
+	  <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">Пользователь №{{ mate.user_aliker_id }}</div>
+          <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
+            {{ mate.rating }}   
           </div>
-          <div v-if="mate.userAliker in cnt" class="column has-text-centered button is-text" @click="showMessages(mate.userAliker)">
+          <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
+            {{ mate.percent }}%
+          </div>
+           <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
+            {{ mate.rating*mate.percent/100 }}
+          </div>
+          <div v-if="mate.user_aliker_id in cnt" class="column has-text-centered button is-text" @click="showMessages(mate.user_aliker_id)">
             <span class="material-icons orange">chat</span>
-            {{ cnt[mate.userAliker] }}
+            {{ cnt[mate.user_aliker_id] }}
           </div>
 
           <b-modal :active.sync="isCardModalActive" :width="640" scroll="keep">
@@ -54,7 +61,7 @@
     },
     methods: {
       getMates () {
-        this.axios.get(this.url + 'user/get/mates')
+        this.axios.get(this.url + 'user/get/new-mates')
           .then((response) => {
             this.mates = response.data.result
           })
