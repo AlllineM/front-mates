@@ -7,7 +7,21 @@
       <div class="columns is-mobile">
         <div class="column has-text-centered">
           <b-button type="is-text">
-            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('next')">
+            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('skip')">
+              <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
+            </svg>
+          </b-button>
+        </div>
+        <div class="column has-text-centered">
+          <b-button type="is-text">
+            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('dislike')">
+              <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
+            </svg>
+          </b-button>
+        </div>
+        <div class="column has-text-centered">
+          <b-button type="is-text">
+            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('same')">
               <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
             </svg>
           </b-button>
@@ -77,11 +91,10 @@
           this.showHint = true
           this.hints[action] = false
           localStorage.setItem('hints', JSON.stringify(this.hints))
-        } else {
-          this.postBody.status = this.rateData[action].status
-          this.sentReaction()
-          this.getRundomFact()
-        }
+        } else
+        this.postBody.status = this.rateData[action].status
+        this.sentReaction()
+        this.getRundomFact()
       },
       getRundomFact () {
         this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
