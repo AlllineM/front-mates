@@ -14,23 +14,17 @@
         </div>
         <div class="column has-text-centered">
           <b-button type="is-text">
-            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('dislike')">
-              <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
-            </svg>
+            <span class="material-icons red" @click="rate('dislike')">thumb_down</span>
           </b-button>
         </div>
         <div class="column has-text-centered">
           <b-button type="is-text">
-            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('same')">
-              <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
-            </svg>
+            <span class="material-icons gold" @click="rate('same')">star</span>
           </b-button>
         </div>
         <div class="column has-text-centered">
           <b-button type="is-text">
-            <svg id="thumb-up-outline" class="inline-svg-icon main-icon" @click="rate('like')">
-              <use xlink:href="../../static/img/icons/sprite.svg#thumb-up-outline"></use>
-            </svg>
+            <span class="material-icons green" @click="rate('like')">thumb_up</span>
           </b-button>
         </div>
       </div>
@@ -67,15 +61,19 @@
         rateData: {
           like: {
             status: 'LIKE',
-            hintText: 'Лайк. Ставь эту оценку, если ты хотел бы общаться с человеком, который это написал. Или если можешь сказать про себя то же самое.'
+            hintText: 'Лайк. Ставь эту оценку, если ты хотел бы общаться с человеком, который это написал'
           },
-          next: {
+          skip: {
             status: 'SKIP',
             hintText: 'Пропустить, не ставить оценку'
           },
           same: {
             status: 'SAME',
             hintText: 'Ставь эту оценку, если ты можешь сказать про себя тоже самое. Старайся использовать эту кнопку, рекомендации будут точнее'
+          },
+          dislike: {
+            status: 'DISLIKE',
+            hintText: 'Не нравится. Ты не хотел бы общаться с человеком, который это написал или лайкнул'
           }
         },
         showModal: false,
@@ -91,7 +89,7 @@
           this.showHint = true
           this.hints[action] = false
           localStorage.setItem('hints', JSON.stringify(this.hints))
-        } else
+        }
         this.postBody.status = this.rateData[action].status
         this.sentReaction()
         this.getRundomFact()
@@ -138,5 +136,17 @@
   }
   #content-copy {
     fill: #ffdd57;
+  }
+  .material-icons.orange {
+    color: #ff8200;
+  }
+  .material-icons.green {
+    color: #23d160;
+  }
+  .material-icons.red {
+    color: #ff4040;
+  }
+  .material-icons.gold {
+    color: #ffd700;
   }
 </style>
