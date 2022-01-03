@@ -14,9 +14,6 @@
           <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
             {{ mate.percent }}%
           </div>
-           <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
-            {{ mate.rating*mate.percent/100 }}
-          </div>
           <div v-if="mate.user_aliker_id in cnt" class="column has-text-centered button is-text" @click="showMessages(mate.user_aliker_id)">
             <span class="material-icons orange">chat</span>
             {{ cnt[mate.user_aliker_id] }}

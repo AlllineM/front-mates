@@ -1,19 +1,61 @@
+esy
 <template>
   <div id="mate-card">
     <div class="box">
-      <div class="columns is-mobile">
-        <div class="column has-text-centered">Здесь факты, которые понравились вам обоим</div>
-      </div>
       <div class="columns is-mobile">
         <div class="column has-text-centered buttons">
            <b-button type="is-primary" outlined @click="sendMessage(alikerId)">написать пользователю {{ alikerId }}</b-button>
         </div>
       </div>
     </div>
-
-    <div class="box" v-for="fact in facts">
+    
+    <div class="box" v-if="'yours' in facts && facts.yours.length != 0">
       <div class="columns is-mobile">
-        <div class="column has-text-centered">{{ fact.body }}</div>
+        <div class="column has-text-centered"><b>факты, которые написал пользователь №{{ alikerId }}:</b></div>
+      </div>
+      <div class="columns is-mobile">
+        <div class="column has-text-centered is-three-quarters">факт</div>
+        <div class="column has-text-centered is-one-quarter">твоя оценка</div>
+      </div>
+    </div>
+    <div class="box" v-if="'yours' in facts && facts.yours.length != 0" v-for="fact in facts.yours">
+      <div class="columns is-mobile">
+        <div class="column is-three-quarters">{{ fact.body }}</div>
+        <div class="column has-text-centered is-one-quarter">{{ fact.status }}</div>
+      </div>
+    </div>
+
+    <div class="box" v-if="'mine' in facts && facts.mine.length != 0">
+      <div class="columns is-mobile">
+        <div class="column has-text-centered"><b>твои факты, которые понравились пользователю №{{ alikerId }}:</b></div>
+      </div>
+      <div class="columns is-mobile">
+        <div class="column has-text-centered is-three-quarters">факт</div>
+        <div class="column has-text-centered is-one-quarter">его оценка</div>
+      </div>
+    </div>
+    <div class="box" v-if="'mine' in facts && facts.mine.length != 0" v-for="fact in facts.mine">
+      <div class="columns is-mobile">
+        <div class="column is-three-quarters">{{ fact.body }}</div>
+        <div class="column has-text-centered is-one-quarter">{{ fact.status }}</div>
+      </div>
+    </div>
+
+    <div class="box" v-if="'common' in facts && facts.common.length != 0">
+      <div class="columns is-mobile">
+        <div class="column has-text-centered"><b>совпадающие оценки</b></div>
+      </div>
+      <div class="columns is-mobile">
+        <div class="column has-text-centered is-three-fifths">факт</div>
+        <div class="column has-text-centered is-one-fifth">твоя оценка</div>
+        <div class="column has-text-centered is-one-fifth">его оценка</div>
+      </div>
+    </div>
+    <div class="box" v-if="'common' in facts && facts.common.length != 0" v-for="fact in facts.common">
+      <div class="columns is-mobile">
+        <div class="column is-three-fifths">{{ fact.body }}</div>
+        <div class="column has-text-centered is-one-fifth">{{ fact.current_status }}</div>
+        <div class="column has-text-centered is-one-fifth">{{ fact.aliker_status }}</div>
       </div>
     </div>
 
