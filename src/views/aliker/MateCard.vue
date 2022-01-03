@@ -43,7 +43,7 @@
     methods: {
       getFacts () {
         const str = JSON.stringify(this.postBody)
-        this.axios.post(this.url + 'reaction/get/common', str)
+        this.axios.post(this.url + 'reaction/get/match-detail', str)
           .then((response) => {
             this.facts = response.data.result
           })
