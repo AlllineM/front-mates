@@ -21,7 +21,10 @@ esy
     <div class="box" v-if="'yours' in facts && facts.yours.length != 0" v-for="fact in facts.yours">
       <div class="columns is-mobile">
         <div class="column is-three-quarters">{{ fact.body }}</div>
-        <div class="column has-text-centered is-one-quarter">{{ fact.status }}</div>
+        <div class="column has-text-centered is-one-quarter">
+          <span v-if="fact.status == 1" class="material-icons green">thumb_up</span>
+          <span v-else-if="fact.status == 2" class="material-icons gold">star</span>
+        </div>
       </div>
     </div>
 
@@ -37,7 +40,10 @@ esy
     <div class="box" v-if="'mine' in facts && facts.mine.length != 0" v-for="fact in facts.mine">
       <div class="columns is-mobile">
         <div class="column is-three-quarters">{{ fact.body }}</div>
-        <div class="column has-text-centered is-one-quarter">{{ fact.status }}</div>
+        <div class="column has-text-centered is-one-quarter">
+	  <span v-if="fact.status == 1" class="material-icons green">thumb_up</span>
+          <span v-else-if="fact.status == 2" class="material-icons gold">star</span>
+	</div>
       </div>
     </div>
 
@@ -54,8 +60,16 @@ esy
     <div class="box" v-if="'common' in facts && facts.common.length != 0" v-for="fact in facts.common">
       <div class="columns is-mobile">
         <div class="column is-three-fifths">{{ fact.body }}</div>
-        <div class="column has-text-centered is-one-fifth">{{ fact.current_status }}</div>
-        <div class="column has-text-centered is-one-fifth">{{ fact.aliker_status }}</div>
+        <div class="column has-text-centered is-one-fifth">
+          <span v-if="fact.current_status == 1" class="material-icons green">thumb_up</span>
+          <span v-else-if="fact.current_status == 2" class="material-icons gold">star</span>
+          <span v-else-if="fact.current_status == 3" class="material-icons red">thumb_down</span>
+        </div>
+        <div class="column has-text-centered is-one-fifth">
+	  <span v-if="fact.aliker_status == 1" class="material-icons green">thumb_up</span>
+          <span v-else-if="fact.aliker_status == 2" class="material-icons gold">star</span>
+          <span v-else-if="fact.aliker_status == 3" class="material-icons red">thumb_down</span>
+        </div>
       </div>
     </div>
 
