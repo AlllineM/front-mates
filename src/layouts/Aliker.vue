@@ -121,4 +121,8 @@
   .material-icons.green {
     color: #23d160;
   }
+  .navbar-burger {
+    display: none;
+  }
 </style>
+
