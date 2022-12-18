@@ -42,7 +42,7 @@
       return {
         requestsIn: null,
         requestsOut: null,
-        url: 'https://localhost:8000/api/v.0/'
+        url: 'https://localhost:7777/api/v.0/'
       }
     },
     methods: {
