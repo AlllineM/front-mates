@@ -30,9 +30,13 @@
     },
     methods: {
       logout: function () {
-        this.$store.dispatch('auth/logout')
+        this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
+        this.axios.get(this.url + 'user/get/loguot')
           .then(() => {
-            this.$router.push('/welcome')
+            this.$store.dispatch('auth/logout')
+              .then(() => {
+                this.$router.push('/welcome')
+              })
           })
       },
       getProfileInfo () {
