@@ -54,7 +54,18 @@
             this.$emit('upd', 23423)
             console.log(error)
           })
+      },
+      closeModalBack: function (ev) {
+        console.log(ev.offsetX, ev.offsetY)
       }
+    },
+    mounted () {
+      let modalBack = this.$el.querySelector('.modal-background')
+      modalBack.addEventListener('click', this.closeModalBack)
+    },
+    beforeDestroy: function () {
+      let modalBack = this.$el.querySelector('.modal-background')
+      modalBack.removeEventListener('click', this.closeModalBack)
     }
   }
 </script>
