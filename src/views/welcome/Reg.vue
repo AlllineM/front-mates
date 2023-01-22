@@ -102,6 +102,16 @@
             this.showHint = true
           })
       }
+    },
+    mounted () {
+      let hints = {
+        welcome: true,
+        like: true,
+        same: true,
+        next: true,
+        mates: true
+      }
+      localStorage.setItem('hints', JSON.stringify(hints))
     }
   }
 </script>

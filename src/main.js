@@ -90,11 +90,3 @@ if (token) {
   Vue.prototype.$axios.defaults.headers.common['Authorization'] = token
 }
 localStorage.setItem('url', 'http://localhost:7777/api/v.0/')
-let hints = {
-  welcome: true,
-  like: true,
-  same: true,
-  next: true,
-  mates: true
-}
-localStorage.setItem('hints', JSON.stringify(hints))
