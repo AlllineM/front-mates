@@ -98,8 +98,18 @@
         this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
         this.axios.get(this.url + 'fact/get-random')
           .then((response) => {
-            this.fact = response.data.result.body
-            this.postBody.fact_id = response.data.result.id
+            if (response.status === 200) {
+              if (response.data.status === 200) {
+                this.fact = response.data.result.body
+                this.postBody.fact_id = response.data.result.id
+              } else {
+                if (response.data.status === 404) {
+                  this.fact = 'Ты оценил все факты. Скоро появятся еще. Пока можешь посмотреть, сколько людей похожи на тебя, или написать факт о себе'
+                }
+              }
+            } else {
+              this.fact = 'Что-то пошло не так. Перезагрузите страницу'
+            }
           })
       },
       sentReaction () {

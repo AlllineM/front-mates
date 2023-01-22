@@ -98,7 +98,6 @@
         this.axios.get(this.url + 'message/get-unread')
           .then((response) => {
             this.cnt = response.data.result
-            console.log(this.cnt)
           })
       },
       showMessages (alikerId) {
