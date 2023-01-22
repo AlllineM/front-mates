@@ -56,7 +56,7 @@
           })
       },
       closeModalBack: function (ev) {
-        console.log(ev.offsetX, ev.offsetY)
+        this.showModal = false
       }
     },
     mounted () {
