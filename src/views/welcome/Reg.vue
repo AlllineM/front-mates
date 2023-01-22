@@ -16,19 +16,16 @@
             </b-field>
 
             <b-field label="пароль *">
-              <b-input type="password" v-model="password" @blur="$v.password.$touch()" maxlength="30"></b-input>
+              <b-input
+                  type="password"
+                  v-model="password"
+                  @blur="$v.password.$touch()"
+                  maxlength="20"
+                  v-bind:placeholder=placeholder
+              ></b-input>
               <div v-if="$v.password.$error" class="alert alert-danger">
                 <template v-if="!$v.password.minLength">
                   Пароль должен состоять хотя бы из {{ $v.password.$params.minLength.min }} символов
-                </template>
-                <template v-else-if="!$v.password.containsUppercase">
-                  Пароль должен содержать хотя бы одну заглавную букву
-                </template>
-                <template v-else-if="!$v.password.containsLowercase">
-                  Пароль должен содержать хотя бы одну строчную букву
-                </template>
-                <template v-else-if="!$v.password.containsNumber">
-                  Пароль должен содержать хотя бы одну цифру
                 </template>
                 <template v-else>
                   Это поле обзятельно
@@ -37,7 +34,7 @@
             </b-field>
 
             <b-field label="пароль еще раз *">
-              <b-input type="password" v-model="confirmPassword" @blur="$v.confirmPassword.$touch()" maxlength="30"></b-input>
+              <b-input type="password" v-model="confirmPassword" @blur="$v.confirmPassword.$touch()" maxlength="20"></b-input>
               <div v-if="$v.confirmPassword.$error" class="alert alert-danger">
                 <template v-if="!$v.confirmPassword.sameAsPassword">
                   Пароли не совпадают
@@ -70,7 +67,8 @@
         url: 'http://localhost:7777/api/v.0/user/add',
         error: null,
         showHint: false,
-        text: null
+        text: null,
+        placeholder: 'минимум 6 символов'
       }
     },
     validations: {
@@ -80,16 +78,7 @@
       },
       password: {
         required,
-        minLength: minLength(6),
-        containsUppercase: function (value) {
-          return /[A-Z]/.test(value)
-        },
-        containsLowercase: function (value) {
-          return /[a-z]/.test(value)
-        },
-        containsNumber: function (value) {
-          return /[0-9]/.test(value)
-        }
+        minLength: minLength(6)
       },
       confirmPassword: {
         required,
