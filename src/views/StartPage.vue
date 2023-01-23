@@ -7,9 +7,6 @@
             <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
               <span class="material-icons green">person</span>
             </b-navbar-item>
-            <b-navbar-item tag="router-link" :to="{ path: '/mates' }">
-              <messagecount></messagecount>
-            </b-navbar-item>
           </template>
         </b-navbar>
       </header>
@@ -71,7 +68,7 @@
         <div class="columns is-mobile">
           <div class="column has-text-centered">
             <b-button type="is-text">
-              <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="fact">
+              <svg id="plus-circle" class="inline-svg-icon footer-icon">
                 <use xlink:href="../../static/img/icons/sprite.svg#home"></use>
               </svg>
             </b-button>
@@ -138,16 +135,10 @@ export default {
   },
   methods: {
     mates () {
-      this.$router.push('mates')
-    },
-    fact () {
-      this.$router.push('fact')
+      alert('Чтобы посмотреть список похожих на вас людей, нужно зарегистрироваться')
     },
     addFact () {
-      this.$router.push('add-fact')
-    },
-    update (id) {
-      console.log('qq')
+      alert('Чобы добавить факт о себе, нужно зарегистрироваться')
     },
     rate (action) {
       if (this.hints[action]) {
@@ -161,30 +152,11 @@ export default {
       this.getRundomFact()
     },
     getRundomFact () {
-      this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
-      this.axios.get(this.url + 'fact/get-random')
-        .then((response) => {
-          if (response.status === 200) {
-            if (response.data.status === 200) {
-              this.fact = response.data.result.body
-              this.postBody.fact_id = response.data.result.id
-            } else {
-              if (response.data.status === 404) {
-                this.fact = 'Ты оценил все факты. Скоро появятся еще. Пока можешь посмотреть, сколько людей похожи на тебя, или написать факт о себе'
-              }
-            }
-          } else {
-            this.fact = 'Что-то пошло не так. Перезагрузите страницу'
-          }
-        })
+      alert('Новый факт')
     },
     sentReaction () {
-      const str = JSON.stringify(this.postBody)
-      this.axios.post(this.url + 'reaction/add', str)
+      alert('Сенд реактион, но пусть будет)')
     }
-  },
-  created () {
-    this.$store.dispatch('auth/getBalance')
   },
   mounted () {
     if (this.hints.welcome) {
