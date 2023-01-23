@@ -12,10 +12,14 @@ import Vuelidate from 'vuelidate'
 
 import WelcomeLayout from './layouts/Welcome'
 import AlikerLayout from './layouts/Aliker'
+import EmptyLayout from './layouts/Empty.vue'
+
 import ModalComponent from './components/Modal'
 
 Vue.component('welcome-layout', WelcomeLayout)
 Vue.component('aliker-layout', AlikerLayout)
+Vue.component('empty-layout', EmptyLayout)
+
 Vue.component('modal-component', ModalComponent)
 
 Vue.use(Buefy)

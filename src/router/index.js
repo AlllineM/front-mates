@@ -12,10 +12,18 @@ import Login from '../views/welcome/Login'
 import AddFact from '../views/aliker/AddFact'
 import Welcome from '../views/welcome/Welcome'
 import Messages from '../views/aliker/Messages'
+import StartPage from '../views/StartPage.vue'
 
 Vue.use(VueRouter)
 
 const routes = [
+  {
+    path: '/start',
+    component: StartPage,
+    meta: {
+      layout: 'empty-layout'
+    }
+  },
   {
     path: '/welcome',
     component: Welcome,
@@ -116,7 +124,7 @@ router.beforeEach((to, from, next) => {
       next()
       return
     }
-    next('/welcome')
+    next('/start')
   } else {
     if (to.path === 'welcome') {
       if (store.getters['auth/isLoggedIn']) {
