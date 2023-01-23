@@ -1,5 +1,5 @@
 <template>
-  <div id="start-page">
+  <div id="empty-layout">
     <div id="wrapper">
       <header>
         <b-navbar type="is-light">
@@ -193,7 +193,6 @@ export default {
 }
 
 
-
 html, body, #start-page {
   height: 100%;
 }
@@ -209,6 +208,9 @@ html, body, #start-page {
   padding: 1.3rem;
   background-color: #f5f5f5;
 }
+
+
+
 .material-icons.orange {
   color: #ff8200;
 }
@@ -218,6 +220,12 @@ html, body, #start-page {
 .navbar-burger {
   display: none;
 }
+
+
+
+
+
+
 .main-icon {
   max-width: 30px;
   max-height: 50px;
@@ -247,4 +255,3 @@ html, body, #start-page {
   color: #ffd700;
 }
 </style>
-

@@ -100,6 +100,7 @@
   #plus-circle, #home {
     fill: #7957d5
   }
+
   html, body, #aliker {
     height: 100%;
   }
@@ -115,6 +116,8 @@
     padding: 1.3rem;
     background-color: #f5f5f5;
   }
+
+
   .material-icons.orange {
     color: #ff8200;
   }
