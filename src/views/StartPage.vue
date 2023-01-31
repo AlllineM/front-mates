@@ -128,11 +128,6 @@ export default {
       hints: JSON.parse(localStorage.getItem('hints'))
     }
   },
-  computed: {
-    balance () {
-      return this.$store.state.auth.balance
-    }
-  },
   methods: {
     mates () {
       alert('Чтобы посмотреть список похожих на вас людей, нужно зарегистрироваться')
