@@ -13,7 +13,6 @@
       <div>
 
 
-
         <div id="fact" class="fact">
           <br>
           <br>
@@ -66,15 +65,8 @@
             </div>
           </div>
 
-          <modal v-show="showModal" @close="showModal = false">
-            <div class="content">
-              Наябедничать модератору. Вы уверены?
-              <button class="is-success">Да</button>
-              <button class="is-danger" >Нет</button>
-            </div>
-          </modal>
 
-          <modal v-bind:text="this.text" v-show="showHint" @close="showHint = false"></modal>
+          <modal v-show="showHint" @close="showHint = false"></modal>
         </div>
       </div>
     </div>
@@ -141,7 +133,7 @@ export default {
       showModal: false,
       showHint: false,
       text: '',
-      hints: JSON.parse(localStorage.getItem('hints'))
+      hints: true
     }
   },
   methods: {
@@ -163,7 +155,7 @@ export default {
       this.getRundomFact()
     },
     getRundomFact () {
-      alert('Новый факт')
+      console.log('new')
     },
     sentReaction () {
       alert('Сенд реактион, но пусть будет)')
@@ -176,6 +168,14 @@ export default {
     }
   },
   mounted () {
+    let hints = {
+      welcome: true,
+      like: true,
+      same: true,
+      next: true,
+      mates: true
+    }
+    localStorage.setItem('hints', JSON.stringify(hints))
     if (this.hints.welcome) {
       this.text = 'Добро пожаловать в Алайкер, приложение для поиска друзей. Чтобы порекомендовать тебе человека, Алайкеру нужно немного узнать про тебя. ' +
           'Можешь пока понажимать на любые кнопки, а он подскажет тебе, что тут происходит'
