@@ -21,27 +21,23 @@
     <footer class="footer">
       <div class="container">
         <div class="columns is-mobile">
-          <div class="column has-text-centered">
-            <b-button type="is-text">
-              <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="fact">
-                <use xlink:href="../../static/img/icons/sprite.svg#home"></use>
-              </svg>
-            </b-button>
-          </div>
-          <div class="column has-text-centered">
-            <b-button type="is-text">
-              <svg id="account-multiple" class="inline-svg-icon footer-icon"  @click="mates">
-                <use xlink:href="../../static/img/icons/sprite.svg#account-multiple"></use>
-              </svg>
-            </b-button>
-          </div>
-          <div class="column has-text-centered">
-            <b-button type="is-text">
-              <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="addFact">
-                <use xlink:href="../../static/img/icons/sprite.svg#plus-circle"></use>
-              </svg>
-            </b-button>
-          </div>
+          <button-component>
+            <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="fact">
+              <use xlink:href="../../static/img/icons/sprite.svg#home"></use>
+            </svg>
+          </button-component>
+
+          <button-component>
+            <svg id="account-multiple" class="inline-svg-icon footer-icon"  @click="mates">
+              <use xlink:href="../../static/img/icons/sprite.svg#account-multiple"></use>
+            </svg>
+          </button-component>
+
+          <button-component>
+            <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="addFact">
+              <use xlink:href="../../static/img/icons/sprite.svg#plus-circle"></use>
+            </svg>
+          </button-component>
         </div>
       </div>
     </footer>
