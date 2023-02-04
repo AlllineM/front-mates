@@ -35,7 +35,9 @@
     data () {
       return {
         url: localStorage.getItem('url'),
-        showModal: false
+        body: '',
+        showModal: false,
+        error: null
       }
     },
     methods: {
@@ -46,26 +48,13 @@
         this.axios
           .post(this.url + 'fact/add', str)
           .then((response) => {
-            console.log(response.data)
-            this.showModal = true
             this.body = ''
+            this.showModal = true
           })
           .catch((error) => {
-            this.$emit('upd', 23423)
             console.log(error)
           })
-      },
-      closeModalBack: function (ev) {
-        this.showModal = false
       }
-    },
-    mounted () {
-      let modalBack = this.$el.querySelector('.modal-background')
-      modalBack.addEventListener('click', this.closeModalBack)
-    },
-    beforeDestroy: function () {
-      let modalBack = this.$el.querySelector('.modal-background')
-      modalBack.removeEventListener('click', this.closeModalBack)
     }
   }
 </script>
