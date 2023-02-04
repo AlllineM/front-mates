@@ -15,12 +15,14 @@ import AlikerLayout from './layouts/Aliker'
 import EmptyLayout from './layouts/Empty.vue'
 
 import ModalComponent from './components/Modal'
+import ButtonComponent from './components/Button-component.vue'
 
 Vue.component('welcome-layout', WelcomeLayout)
 Vue.component('aliker-layout', AlikerLayout)
 Vue.component('empty-layout', EmptyLayout)
 
 Vue.component('modal', ModalComponent)
+Vue.component('button-component', ButtonComponent)
 
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)

@@ -5,28 +5,23 @@
     <br>
     <div class="container">
       <div class="columns is-mobile">
-        <div class="column has-text-centered">
-          <b-button type="is-text">
-            <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('skip')">
-              <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
-            </svg>
-          </b-button>
-        </div>
-        <div class="column has-text-centered">
-          <b-button type="is-text">
-            <span class="material-icons red" @click="rate('dislike')">thumb_down</span>
-          </b-button>
-        </div>
-        <div class="column has-text-centered">
-          <b-button type="is-text">
-            <span class="material-icons gold" @click="rate('same')">star</span>
-          </b-button>
-        </div>
-        <div class="column has-text-centered">
-          <b-button type="is-text">
-            <span class="material-icons green" @click="rate('like')">thumb_up</span>
-          </b-button>
-        </div>
+        <button-component>
+          <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('skip')">
+            <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
+          </svg>
+        </button-component>
+
+        <button-component>
+          <span class="material-icons red" @click="rate('dislike')">thumb_down</span>
+        </button-component>
+
+        <button-component>
+          <span class="material-icons gold" @click="rate('same')">star</span>
+        </button-component>
+
+        <button-component>
+          <span class="material-icons green" @click="rate('like')">thumb_up</span>
+        </button-component>
       </div>
     </div>
     <div class="box">
