@@ -109,7 +109,6 @@ const routes = [
       requiresAuth: true
     }
   }
-
 ]
 
 const router = new VueRouter({
@@ -120,13 +119,15 @@ const router = new VueRouter({
 
 router.beforeEach((to, from, next) => {
   if (to.matched.some(record => record.meta.requiresAuth)) {
+    console.log('нужна автр')
     if (store.getters['auth/isLoggedIn']) {
       next()
       return
     }
     next('/start')
   } else {
-    if (to.path === 'welcome') {
+    console.log('ну нужна автр')
+    if (to.path === '/welcome' || to.path === '/start') {
       if (store.getters['auth/isLoggedIn']) {
         next('/fact')
       }
