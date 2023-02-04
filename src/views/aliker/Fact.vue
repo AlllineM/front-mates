@@ -43,7 +43,9 @@
       </div>
     </modal>
 
-    <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
+    <modal v-bind:text="this.text" v-show="showHint" @close="showHint = false">
+      <div class="content">{{ this.text }}</div>
+    </modal>
   </div>
 </template>
 
