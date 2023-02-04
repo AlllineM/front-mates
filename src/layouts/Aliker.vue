@@ -8,7 +8,7 @@
               <span class="material-icons green">person</span>
             </b-navbar-item>
             <b-navbar-item tag="router-link" :to="{ path: '/mates' }">
-              <messagecount></messagecount>
+              <unread-message></unread-message>
             </b-navbar-item>
           </template>
         </b-navbar>
@@ -72,25 +72,6 @@
 </script>
 
 <style>
-  .nav-icon {
-    max-width: 20px;
-    max-height: 20px;
-    margin-right: 5px;
-  }
-  .footer-icon {
-    max-width: 25px;
-    max-height: 25px;
-  }
-  #star, #circle-multiple {
-    fill: #ffd800
-  }
-  #account-multiple {
-    fill: #23d160
-  }
-  #plus-circle, #home {
-    fill: #7957d5
-  }
-
   html, body, #aliker {
     height: 100%;
   }

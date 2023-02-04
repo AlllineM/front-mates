@@ -17,7 +17,8 @@ import AlikerLayout from './layouts/Aliker'
 import EmptyLayout from './layouts/Empty.vue'
 
 import ModalComponent from './components/Modal'
-import ButtonComponent from './components/Button-component.vue'
+import ButtonComponent from './components/ButtonComponent.vue'
+import UnreadMessage from './components/UnreadMessage.vue'
 
 Vue.component('welcome-layout', WelcomeLayout)
 Vue.component('aliker-layout', AlikerLayout)
@@ -25,41 +26,12 @@ Vue.component('empty-layout', EmptyLayout)
 
 Vue.component('modal', ModalComponent)
 Vue.component('button-component', ButtonComponent)
+Vue.component('unread-message', UnreadMessage)
 
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
 Vue.use(VueRouter)
 Vue.use(Vuelidate)
-
-Vue.component('messagecount', {
-  template: `
-    <div v-if="cnt != 0">
-      <span class="material-icons orange">chat</span>
-      <slot></slot>
-      {{ cnt }}
-    </div>
-  `,
-  data () {
-    return {
-      url: localStorage.getItem('url'),
-      cnt: null
-    }
-  },
-  methods: {
-    getUnreadCount () {
-      this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
-      this.axios.get(this.url + 'message/get-unread-general')
-        .then((response) => {
-          this.cnt = response.data.result.cnt
-        })
-    }
-  },
-  mounted () {
-    // setInterval(() => {
-    //   this.getUnreadCount()
-    // }, 5000)
-  }
-})
 
 Vue.config.productionTip = false
 

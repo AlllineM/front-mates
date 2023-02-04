@@ -60,21 +60,15 @@
       <div class="container">
         <div class="columns is-mobile">
           <button-component>
-            <svg id="plus-circle" class="inline-svg-icon footer-icon">
-              <use xlink:href="../../static/img/icons/sprite.svg#home"></use>
-            </svg>
+            <span class="material-icons blue">home</span>
           </button-component>
 
           <button-component>
-            <svg id="account-multiple" class="inline-svg-icon footer-icon"  @click="mates">
-              <use xlink:href="../../static/img/icons/sprite.svg#account-multiple"></use>
-            </svg>
+            <span class="material-icons green" @click="mates">group</span>
           </button-component>
 
           <button-component>
-            <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="addFact">
-              <use xlink:href="../../static/img/icons/sprite.svg#plus-circle"></use>
-            </svg>
+            <span class="material-icons blue" @click="addFact">add_circle</span>
           </button-component>
         </div>
       </div>
@@ -172,26 +166,6 @@ export default {
 
 
 <style>
-.nav-icon {
-  max-width: 20px;
-  max-height: 20px;
-  margin-right: 5px;
-}
-.footer-icon {
-  max-width: 25px;
-  max-height: 25px;
-}
-#star, #circle-multiple {
-  fill: #ffd800
-}
-#account-multiple {
-  fill: #23d160
-}
-#plus-circle, #home {
-  fill: #7957d5
-}
-
-
 html, body, #start-page, #empty-layout {
   height: 100%;
 }
