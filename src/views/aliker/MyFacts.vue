@@ -1,8 +1,8 @@
 <template>
   <div id="my-facts">
     <div class="box">
+      <div class="title">Мои факты:</div>
       <div class="container">
-        <h2> Мои факты: </h2>
         <div class="box" v-for="fact in facts">
           <div class="columns is-mobile">
             <div class="column">{{ fact.body }}</div>
@@ -47,3 +47,9 @@ export default {
 }
 </script>
 
+<style>
+.container {
+  max-height: 500px;
+  overflow-y: auto;
+}
+</style>
