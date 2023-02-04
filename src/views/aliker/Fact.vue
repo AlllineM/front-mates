@@ -43,7 +43,7 @@
       </div>
     </modal>
 
-    <modal v-bind:text="this.text" v-show="showHint" @close="showHint = false">
+    <modal v-show="showHint" @close="showHint = false">
       <div class="content">{{ this.text }}</div>
     </modal>
   </div>
@@ -119,7 +119,7 @@
         this.axios.post(this.url + 'reaction/add', str)
       },
       closeModalBack: function (ev) {
-        this.showModal = false
+        this.showHint = false
       }
     },
     mounted () {
