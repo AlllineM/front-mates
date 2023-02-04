@@ -27,18 +27,6 @@ Vue.use(VueAxios, axios)
 Vue.use(VueRouter)
 Vue.use(Vuelidate)
 
-Vue.component('hint', {
-  props: ['text'],
-  template: `
-    <div class="modal is-active">
-      <div class="modal-background"></div>
-      <div class="modal-content">
-        <div class="box"><slot></slot></div>
-      </div>
-      <button class="modal-close" @click="$emit('close')"></button>
-    </div>
-  `
-})
 Vue.component('messagecount', {
   template: `
     <div v-if="cnt != 0">

@@ -28,7 +28,7 @@
           </div>
         </form>
       </div>
-    <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
+    <modal v-bind:text="this.text" v-show="showModal" @close="showModal = false"></modal>
   </section>
 </template>
 
@@ -40,7 +40,7 @@
         email: null,
         password: null,
         error: null,
-        showHint: false,
+        showModal: false,
         text: null
       }
     },
@@ -58,7 +58,7 @@
           .then(() => this.$router.push('/fact'))
           .catch((error) => {
             this.text = error
-            this.showHint = true
+            this.showModal = true
           })
       }
     },

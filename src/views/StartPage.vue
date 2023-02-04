@@ -74,7 +74,7 @@
             </div>
           </modal>
 
-          <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
+          <modal v-bind:text="this.text" v-show="showHint" @close="showHint = false"></modal>
         </div>
       </div>
     </div>

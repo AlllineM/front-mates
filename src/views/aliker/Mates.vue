@@ -9,7 +9,7 @@
          <div class="columns is-mobile">
 	  <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">Пользователь №{{ mate.user_aliker_id }}</div>
           <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
-            {{ mate.rating }}   
+            {{ mate.rating }}
           </div>
           <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
             {{ mate.percent }}%
@@ -35,7 +35,7 @@
           </b-modal>
         </div>
     </div>
-    <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
+    <modal v-bind:text="this.text" v-show="showHint" @close="showHint = false"></modal>
   </div>
 </template>
 

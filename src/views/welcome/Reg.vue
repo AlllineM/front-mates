@@ -51,7 +51,7 @@
               <b-button type="is-text" native-type="button" @click="singIn">войти</b-button>
             </div>
         </form>
-        <hint v-bind:text="this.text" v-show="showHint" @close="showHint = false"></hint>
+        <modal v-bind:text="this.text" v-show="showModal" @close="showModal = false"></modal>
       </div>
 </template>
 
@@ -66,7 +66,7 @@
         confirmPassword: null,
         url: 'http://localhost:7777/api/v.0/user/add',
         error: null,
-        showHint: false,
+        showModal: false,
         text: null,
         placeholder: 'минимум 6 символов'
       }
@@ -99,7 +99,7 @@
           .then(() => this.$router.push('/fact'))
           .catch((error) => {
             this.text = error
-            this.showHint = true
+            this.showModal = true
           })
       }
     },
