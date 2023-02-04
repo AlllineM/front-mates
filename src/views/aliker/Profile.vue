@@ -2,17 +2,13 @@
   <section>
     <div class="box">
       <div class="container">
-        <div>
-          мой id: {{ id }}
-          email: {{ email }}
+        <div class="columns is-mobile">
+          <div class="column has-text-centered"><b>мой id:</b> {{ id }}</div>
+          <div class="column has-text-centered"><b>email:</b> {{ email }}</div>
+          <button-component><span class="material-icons blue" @click="logout()">logout</span></button-component>
         </div>
-        <div class="buttons">
-          <b-button type="is-text">
-            <span class="material-icons red" @click="myFacts()">thumb_down</span>
-          </b-button>
-          <b-button type="is-text">
-            <span class="material-icons blue" @click="logout()">logout</span>
-          </b-button>
+        <div class="columns is-mobile">
+          <button-component><span @click="myFacts()">мои факты</span></button-component>
         </div>
       </div>
     </div>
