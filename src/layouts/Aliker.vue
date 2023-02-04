@@ -22,21 +22,15 @@
       <div class="container">
         <div class="columns is-mobile">
           <button-component>
-            <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="fact">
-              <use xlink:href="../../static/img/icons/sprite.svg#home"></use>
-            </svg>
+            <span class="material-icons blue" @click="fact">home</span>
           </button-component>
 
           <button-component>
-            <svg id="account-multiple" class="inline-svg-icon footer-icon"  @click="mates">
-              <use xlink:href="../../static/img/icons/sprite.svg#account-multiple"></use>
-            </svg>
+            <span class="material-icons green" @click="mates">group</span>
           </button-component>
 
           <button-component>
-            <svg id="plus-circle" class="inline-svg-icon footer-icon" @click="addFact">
-              <use xlink:href="../../static/img/icons/sprite.svg#plus-circle"></use>
-            </svg>
+            <span class="material-icons blue" @click="addFact">add_circle</span>
           </button-component>
         </div>
       </div>
