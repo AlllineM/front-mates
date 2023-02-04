@@ -13,6 +13,7 @@ import AddFact from '../views/aliker/AddFact'
 import Welcome from '../views/welcome/Welcome'
 import Messages from '../views/aliker/Messages'
 import StartPage from '../views/StartPage.vue'
+import MyFacts from '../views/aliker/MyFacts.vue'
 
 Vue.use(VueRouter)
 
@@ -104,6 +105,14 @@ const routes = [
   {
     path: '/messages',
     component: Messages,
+    meta: {
+      layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/my-facts',
+    component: MyFacts,
     meta: {
       layout: 'aliker-layout',
       requiresAuth: true

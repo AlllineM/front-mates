@@ -60,6 +60,5 @@
     mounted () {
       this.getProfileInfo()
     }
-
   }
 </script>
