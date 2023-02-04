@@ -108,7 +108,8 @@
         welcome: true,
         like: true,
         same: true,
-        next: true,
+        dislike: true,
+        skip: true,
         mates: true
       }
       localStorage.setItem('hints', JSON.stringify(hints))

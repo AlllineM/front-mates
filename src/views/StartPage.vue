@@ -117,10 +117,6 @@ export default {
           status: 'LIKE',
           hintText: 'Лайк. Ставь эту оценку, если ты хотел бы общаться с человеком, который это написал'
         },
-        skip: {
-          status: 'SKIP',
-          hintText: 'Пропустить, не ставить оценку'
-        },
         same: {
           status: 'SAME',
           hintText: 'Ставь эту оценку, если ты можешь сказать про себя тоже самое. Старайся использовать эту кнопку, рекомендации будут точнее'
@@ -128,6 +124,10 @@ export default {
         dislike: {
           status: 'DISLIKE',
           hintText: 'Не нравится. Ты не хотел бы общаться с человеком, который это написал или лайкнул'
+        },
+        skip: {
+          status: 'SKIP',
+          hintText: 'Пропустить, не ставить оценку'
         }
       },
       showModal: false,
@@ -172,7 +172,8 @@ export default {
       welcome: true,
       like: true,
       same: true,
-      next: true,
+      dislike: true,
+      skip: true,
       mates: true
     }
     localStorage.setItem('hints', JSON.stringify(hints))
