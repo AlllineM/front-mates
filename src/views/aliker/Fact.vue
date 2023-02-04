@@ -6,12 +6,6 @@
     <div class="container">
       <div class="columns is-mobile">
         <button-component>
-          <svg id="arrow-left-bold" class="inline-svg-icon main-icon"  @click="rate('skip')">
-            <use xlink:href="../../static/img/icons/sprite.svg#arrow-left-bold"></use>
-          </svg>
-        </button-component>
-
-        <button-component>
           <span class="material-icons red" @click="rate('dislike')">thumb_down</span>
         </button-component>
 
@@ -21,6 +15,10 @@
 
         <button-component>
           <span class="material-icons green" @click="rate('like')">thumb_up</span>
+        </button-component>
+
+        <button-component>
+          <span class="material-icons blue" @click="rate('skip')">skip_next</span>
         </button-component>
       </div>
     </div>
@@ -128,16 +126,6 @@
 </script>
 
 <style>
-  .main-icon {
-    max-width: 30px;
-    max-height: 50px;
-  }
-  #arrow-left-bold {
-    fill: #7957d5;
-  }
-  #thumb-up-outline {
-    fill: #23d160;
-  }
   #exclamation-thick {
     fill: #ff3860;
   }
@@ -155,5 +143,8 @@
   }
   .material-icons.gold {
     color: #ffd700;
+  }
+  .material-icons.blue {
+    color: #7957d5;
   }
 </style>
