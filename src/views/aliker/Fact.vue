@@ -115,9 +115,14 @@
       sentReaction () {
         const str = JSON.stringify(this.postBody)
         this.axios.post(this.url + 'reaction/add', str)
+      },
+      closeModalBack: function (ev) {
+        this.showModal = false
       }
     },
     mounted () {
+      let modalBack = this.$el.querySelector('.modal-background')
+      modalBack.addEventListener('click', this.closeModalBack)
       if (this.hints.welcome) {
         this.text = 'Добро пожаловать в Алайкер, приложение для поиска друзей. Чтобы порекомендовать тебе человека, Алайкеру нужно немного узнать про тебя. ' +
           'Можешь пока понажимать на любые кнопки, а он подскажет тебе, что тут происходит'
@@ -126,6 +131,10 @@
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
       this.getRundomFact()
+    },
+    beforeDestroy: function () {
+      let modalBack = this.$el.querySelector('.modal-background')
+      modalBack.removeEventListener('click', this.closeModalBack)
     }
   }
 </script>

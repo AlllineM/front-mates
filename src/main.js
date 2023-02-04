@@ -20,7 +20,7 @@ Vue.component('welcome-layout', WelcomeLayout)
 Vue.component('aliker-layout', AlikerLayout)
 Vue.component('empty-layout', EmptyLayout)
 
-Vue.component('modal-component', ModalComponent)
+Vue.component('modal', ModalComponent)
 
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)

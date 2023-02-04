@@ -50,6 +50,22 @@
             </div>
           </div>
 
+          <br><br>
+          <div class="columns is-mobile">
+            <div class="column has-text-centered">
+              <span>
+                <a @click="singUp">регистрация</a>
+              </span>
+            </div>
+          </div>
+          <div class="columns is-mobile">
+            <div class="column has-text-centered">
+              <span>
+                <a @click="singIn">вход</a>
+              </span>
+            </div>
+          </div>
+
           <modal v-show="showModal" @close="showModal = false">
             <div class="content">
               Наябедничать модератору. Вы уверены?
@@ -151,6 +167,12 @@ export default {
     },
     sentReaction () {
       alert('Сенд реактион, но пусть будет)')
+    },
+    singIn () {
+      this.$router.push('login')
+    },
+    singUp () {
+      this.$router.push('reg')
     }
   },
   mounted () {
