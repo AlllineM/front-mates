@@ -1,6 +1,6 @@
 <template>
   <div id="unread-message">
-    <div v-if="cnt != 0">
+    <div v-if="cnt !== 0">
       <span class="material-icons orange">chat</span>
       <slot></slot>
       {{ cnt }}

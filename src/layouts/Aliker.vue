@@ -60,9 +60,6 @@
       },
       addFact () {
         this.$router.push('add-fact')
-      },
-      update (id) {
-        console.log('qq')
       }
     },
     created () {
