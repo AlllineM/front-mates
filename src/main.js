@@ -10,6 +10,8 @@ import VueAxios from 'vue-axios'
 import VueRouter from 'vue-router'
 import Vuelidate from 'vuelidate'
 
+import './assets/css/main.css'
+
 import WelcomeLayout from './layouts/Welcome'
 import AlikerLayout from './layouts/Aliker'
 import EmptyLayout from './layouts/Empty.vue'

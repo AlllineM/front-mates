@@ -124,27 +124,3 @@
     }
   }
 </script>
-
-<style>
-  #exclamation-thick {
-    fill: #ff3860;
-  }
-  #content-copy {
-    fill: #ffdd57;
-  }
-  .material-icons.orange {
-    color: #ff8200;
-  }
-  .material-icons.green {
-    color: #23d160;
-  }
-  .material-icons.red {
-    color: #ff4040;
-  }
-  .material-icons.gold {
-    color: #ffd700;
-  }
-  .material-icons.blue {
-    color: #7957d5;
-  }
-</style>

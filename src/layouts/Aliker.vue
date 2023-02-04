@@ -113,13 +113,6 @@
     background-color: #f5f5f5;
   }
 
-
-  .material-icons.orange {
-    color: #ff8200;
-  }
-  .material-icons.green {
-    color: #23d160;
-  }
   .navbar-burger {
     display: none;
   }

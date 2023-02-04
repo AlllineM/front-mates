@@ -208,48 +208,7 @@ html, body, #start-page, #empty-layout {
   background-color: #f5f5f5;
 }
 
-
-.material-icons.orange {
-  color: #ff8200;
-}
-.material-icons.green {
-  color: #23d160;
-}
 .navbar-burger {
   display: none;
-}
-
-
-
-
-
-
-.main-icon {
-  max-width: 30px;
-  max-height: 50px;
-}
-#arrow-left-bold {
-  fill: #7957d5;
-}
-#thumb-up-outline {
-  fill: #23d160;
-}
-#exclamation-thick {
-  fill: #ff3860;
-}
-#content-copy {
-  fill: #ffdd57;
-}
-.material-icons.orange {
-  color: #ff8200;
-}
-.material-icons.green {
-  color: #23d160;
-}
-.material-icons.red {
-  color: #ff4040;
-}
-.material-icons.gold {
-  color: #ffd700;
 }
 </style>

@@ -122,8 +122,3 @@
     }
   }
 </script>
-<style>
-  .material-icons.orange {
-    color: #ff8200;
-  }
-</style>
