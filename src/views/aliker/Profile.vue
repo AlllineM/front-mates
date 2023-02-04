@@ -1,15 +1,25 @@
 <template>
   <section>
     <div class="box">
+      <div class="title">Профиль</div>
       <div class="container">
-        <div class="columns is-mobile">
-          <div class="column has-text-centered"><b>мой id:</b> {{ id }}</div>
-          <div class="column has-text-centered"><b>email:</b> {{ email }}</div>
-          <button-component><span class="material-icons blue" @click="logout()">logout</span></button-component>
+        <div class="box">
+          <div class="columns is-mobile">
+            <div class="column is-half">id:</div>
+            <div class="column is-half">{{ id }}</div>
+          </div>
+          <div class="columns is-mobile">
+            <div class="column is-half">email:</div>
+            <div class="column is-half">{{ email }}</div>
+          </div>
         </div>
-        <div class="columns is-mobile">
+
+        <div class="box">
+          <button-component><span @click="mates()">рекомендации</span></button-component>
           <button-component><span @click="myFacts()">мои факты</span></button-component>
         </div>
+
+        <button-component><span class="material-icons blue" @click="logout()">logout</span></button-component>
       </div>
     </div>
   </section>
@@ -51,6 +61,9 @@
       },
       myFacts () {
         this.$router.push('my-facts')
+      },
+      mates () {
+        this.$router.push('mates')
       }
     },
     mounted () {
