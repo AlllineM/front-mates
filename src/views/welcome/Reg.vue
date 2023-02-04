@@ -102,17 +102,6 @@
             this.showModal = true
           })
       }
-    },
-    mounted () {
-      let hints = {
-        welcome: true,
-        like: true,
-        same: true,
-        dislike: true,
-        skip: true,
-        mates: true
-      }
-      localStorage.setItem('hints', JSON.stringify(hints))
     }
   }
 </script>
