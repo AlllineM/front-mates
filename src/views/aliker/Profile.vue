@@ -17,6 +17,7 @@
         <div class="box">
           <button-component><span @click="mates()">рекомендации</span></button-component>
           <button-component><span @click="myFacts()">мои факты</span></button-component>
+          <button-component><span @click="myReactions()">мои оценки</span></button-component>
         </div>
 
         <button-component><span class="material-icons blue" @click="logout()">logout</span></button-component>
@@ -58,6 +59,9 @@
       },
       chats () {
         this.$router.push('requests')
+      },
+      myReactions () {
+        this.$router.push('my-reactions')
       },
       myFacts () {
         this.$router.push('my-facts')
