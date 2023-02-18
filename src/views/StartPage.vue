@@ -39,7 +39,7 @@
           </div>
           <div class="box">
             <div class="container">
-              <h4 class="subtitle has-text-centered">Тут будут факты{{ fact }}</h4>
+              <h4 class="subtitle has-text-centered">{{ fact.body }}</h4>
             </div>
           </div>
 
@@ -141,25 +141,46 @@ export default {
     },
     singUp () {
       this.$router.push('reg')
+    },
+    setHints () {
+      let hints = {
+        welcome: true,
+        like: true,
+        same: true,
+        dislike: true,
+        skip: true,
+        mates: true
+      }
+      localStorage.setItem('hints', JSON.stringify(hints))
+      if (this.hints.welcome) {
+        this.text = 'Добро пожаловать в Алайкер, приложение для поиска друзей. Чтобы порекомендовать тебе человека, Алайкеру нужно немного узнать про тебя. ' +
+            'Можешь пока понажимать на любые кнопки, а он подскажет тебе, что тут происходит'
+        this.showHint = true
+        this.hints.welcome = false
+        localStorage.setItem('hints', JSON.stringify(this.hints))
+      }
+    },
+    getFirstFacts () {
+      this.axios.get(this.url + 'fact/get/first')
+        .then((response) => {
+          if (response.status === 200) {
+            if (response.data.status === 200) {
+              localStorage.setItem('facts', JSON.stringify(response.data.result))
+              this.fact = response.data.result[0]
+            } else {
+              if (response.data.status === 404) {
+                this.fact = 'Что-то пошло не так. Перезагрузите страницу'
+              }
+            }
+          } else {
+            this.fact = 'Что-то пошло не так. Перезагрузите страницу'
+          }
+        })
     }
   },
   mounted () {
-    let hints = {
-      welcome: true,
-      like: true,
-      same: true,
-      dislike: true,
-      skip: true,
-      mates: true
-    }
-    localStorage.setItem('hints', JSON.stringify(hints))
-    if (this.hints.welcome) {
-      this.text = 'Добро пожаловать в Алайкер, приложение для поиска друзей. Чтобы порекомендовать тебе человека, Алайкеру нужно немного узнать про тебя. ' +
-          'Можешь пока понажимать на любые кнопки, а он подскажет тебе, что тут происходит'
-      this.showHint = true
-      this.hints.welcome = false
-      localStorage.setItem('hints', JSON.stringify(this.hints))
-    }
+    this.setHints()
+    this.getFirstFacts()
     this.getRundomFact()
   }
 }
