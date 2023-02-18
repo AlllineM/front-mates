@@ -7,10 +7,10 @@
           <div class="columns is-mobile">
             <div class="column is-four-fifths">{{ fact.body }}</div>
             <div class="column is-one-fifth">
-              <span v-if="fact.status == 0" class="material-icons blue">skip_next</span>
-              <span v-else-if="fact.status == 1" class="material-icons green">thumb_up</span>
-              <span v-else-if="fact.status == 2" class="material-icons gold">star</span>
-              <span v-else-if="fact.status == 3" class="material-icons red">thumb_down</span>
+              <span v-if="fact.status == 'skip'" class="material-icons blue">skip_next</span>
+              <span v-else-if="fact.status == 'like'" class="material-icons green">thumb_up</span>
+              <span v-else-if="fact.status == 'same'" class="material-icons gold">star</span>
+              <span v-else-if="fact.status == 'dislike'" class="material-icons red">thumb_down</span>
             </div>
           </div>
         </div>

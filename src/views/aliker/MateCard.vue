@@ -8,7 +8,7 @@ esy
         </div>
       </div>
     </div>
-    
+
     <div class="box" v-if="'yours' in facts && facts.yours.length != 0">
       <div class="columns is-mobile">
         <div class="column has-text-centered"><b>факты, которые написал пользователь №{{ alikerId }}:</b></div>
@@ -22,8 +22,8 @@ esy
       <div class="columns is-mobile">
         <div class="column is-three-quarters">{{ fact.body }}</div>
         <div class="column has-text-centered is-one-quarter">
-          <span v-if="fact.status == 1" class="material-icons green">thumb_up</span>
-          <span v-else-if="fact.status == 2" class="material-icons gold">star</span>
+          <span v-if="fact.status == 'like'" class="material-icons green">thumb_up</span>
+          <span v-else-if="fact.status == 'same'" class="material-icons gold">star</span>
         </div>
       </div>
     </div>
@@ -41,8 +41,8 @@ esy
       <div class="columns is-mobile">
         <div class="column is-three-quarters">{{ fact.body }}</div>
         <div class="column has-text-centered is-one-quarter">
-	  <span v-if="fact.status == 1" class="material-icons green">thumb_up</span>
-          <span v-else-if="fact.status == 2" class="material-icons gold">star</span>
+	  <span v-if="fact.status == 'like'" class="material-icons green">thumb_up</span>
+          <span v-else-if="fact.status == 'same'" class="material-icons gold">star</span>
 	</div>
       </div>
     </div>
@@ -61,14 +61,14 @@ esy
       <div class="columns is-mobile">
         <div class="column is-three-fifths">{{ fact.body }}</div>
         <div class="column has-text-centered is-one-fifth">
-          <span v-if="fact.current_status == 1" class="material-icons green">thumb_up</span>
-          <span v-else-if="fact.current_status == 2" class="material-icons gold">star</span>
-          <span v-else-if="fact.current_status == 3" class="material-icons red">thumb_down</span>
+          <span v-if="fact.current_status == 'like'" class="material-icons green">thumb_up</span>
+          <span v-else-if="fact.current_status == 'same'" class="material-icons gold">star</span>
+          <span v-else-if="fact.current_status == 'dislike'" class="material-icons red">thumb_down</span>
         </div>
         <div class="column has-text-centered is-one-fifth">
-	  <span v-if="fact.aliker_status == 1" class="material-icons green">thumb_up</span>
-          <span v-else-if="fact.aliker_status == 2" class="material-icons gold">star</span>
-          <span v-else-if="fact.aliker_status == 3" class="material-icons red">thumb_down</span>
+	  <span v-if="fact.aliker_status == 'like'" class="material-icons green">thumb_up</span>
+          <span v-else-if="fact.aliker_status == 'same'" class="material-icons gold">star</span>
+          <span v-else-if="fact.aliker_status == 'dislike'" class="material-icons red">thumb_down</span>
         </div>
       </div>
     </div>
