@@ -93,7 +93,8 @@
         const data = JSON.stringify({
           email: this.email,
           plainPassword: this.password,
-          agreeTerms: 1
+          agreeTerms: 1,
+          firstFacts: JSON.parse(localStorage.getItem('firstFacts'))
         })
         this.$store.dispatch('auth/registration', data)
           .then(() => this.$router.push('/fact'))

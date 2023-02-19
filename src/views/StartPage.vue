@@ -84,10 +84,7 @@ export default {
     return {
       url: localStorage.getItem('url'),
       fact: null,
-      postBody: {
-        fact_id: null,
-        status: null
-      },
+      facts: null,
       rateData: {
         like: {
           status: 'LIKE',
@@ -117,24 +114,27 @@ export default {
       alert('Чтобы посмотреть список похожих на вас людей, нужно зарегистрироваться')
     },
     addFact () {
-      alert('Чобы добавить факт о себе, нужно зарегистрироваться')
+      this.text = 'Чобы добавить факт о себе, нужно зарегистрироваться'
+      this.showHint = true
     },
     rate (action) {
+      // this.doHint(action)
+      this.facts = JSON.parse(localStorage.getItem('firstFacts'))
+      this.facts[this.fact.id - 1].status = this.rateData[action].status
+      localStorage.setItem('firstFacts', JSON.stringify(this.facts))
+      if (this.facts[this.fact.id]) {
+        this.fact = this.facts[this.fact.id]
+      } else {
+        this.fact.body = 'Чтобы видеть больше фактов, зарегистрируйся'
+      }
+    },
+    doHint (action) {
       if (this.hints[action]) {
         this.text = this.rateData[action].hintText
         this.showHint = true
         this.hints[action] = false
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
-      this.postBody.status = this.rateData[action].status
-      this.sentReaction()
-      this.getRundomFact()
-    },
-    getRundomFact () {
-      console.log('new')
-    },
-    sentReaction () {
-      alert('Сенд реактион, но пусть будет)')
     },
     singIn () {
       this.$router.push('login')
@@ -165,8 +165,10 @@ export default {
         .then((response) => {
           if (response.status === 200) {
             if (response.data.status === 200) {
-              localStorage.setItem('facts', JSON.stringify(response.data.result))
-              this.fact = response.data.result[0]
+              localStorage.setItem('firstFacts', JSON.stringify(response.data.result))
+              if (!response.data.result[0].status) {
+                this.fact = response.data.result[0]
+              }
             } else {
               if (response.data.status === 404) {
                 this.fact = 'Что-то пошло не так. Перезагрузите страницу'
@@ -181,7 +183,6 @@ export default {
   mounted () {
     this.setHints()
     this.getFirstFacts()
-    this.getRundomFact()
   }
 }
 </script>
