@@ -16,7 +16,7 @@
           </b-field>
 
           <b-field label="пароль *">
-            <b-input type="password" v-model="password" maxlength="30"></b-input>
+            <b-input type="password" v-model="password" maxlength="20"></b-input>
           </b-field>
           <b-field>
             <b-input type="hidden" v-model="csrf_token"></b-input>
