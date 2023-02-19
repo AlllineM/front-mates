@@ -24,22 +24,7 @@
                   v-bind:placeholder=placeholder
               ></b-input>
               <div v-if="$v.password.$error" class="alert alert-danger">
-                <template v-if="!$v.password.minLength">
-                  Пароль должен состоять хотя бы из {{ $v.password.$params.minLength.min }} символов
-                </template>
-                <template v-else>
-                  Это поле обзятельно
-                </template>
-              </div>
-            </b-field>
-
-            <b-field label="пароль еще раз *">
-              <b-input type="password" v-model="confirmPassword" @blur="$v.confirmPassword.$touch()" maxlength="20"></b-input>
-              <div v-if="$v.confirmPassword.$error" class="alert alert-danger">
-                <template v-if="!$v.confirmPassword.sameAsPassword">
-                  Пароли не совпадают
-                </template>
-                <template v-else>
+                <template>
                   Это поле обзятельно
                 </template>
               </div>
@@ -56,19 +41,17 @@
 </template>
 
 <script>
-  import {required, minLength, sameAs, email} from 'vuelidate/lib/validators'
+  import {required, email} from 'vuelidate/lib/validators'
 
   export default {
     data () {
       return {
         email: null,
         password: null,
-        confirmPassword: null,
         url: 'http://localhost:7777/api/v.0/user/add',
         error: null,
         showModal: false,
-        text: null,
-        placeholder: 'минимум 6 символов'
+        text: null
       }
     },
     validations: {
@@ -77,12 +60,7 @@
         email
       },
       password: {
-        required,
-        minLength: minLength(6)
-      },
-      confirmPassword: {
-        required,
-        sameAsPassword: sameAs('password')
+        required
       }
     },
     methods: {
