@@ -133,7 +133,7 @@ const routes = [
     path: '/show',
     component: Show,
     meta: {
-      layout: 'empty-layout',
+      layout: 'aliker-layout',
       requiresAuth: true
     }
   }

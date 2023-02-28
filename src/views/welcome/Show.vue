@@ -6,14 +6,15 @@
         <div class="box" v-for="fact in facts">
           <div class="columns is-mobile">
             <div class="column is-four-fifths">{{ fact.body }}</div>
-            <div class="column is-one-fifth">
-              <span v-if="fact.status == 'skip'" class="material-icons blue">skip_next</span>
-              <span v-else-if="fact.status == 'like'" class="material-icons green">thumb_up</span>
-              <span v-else-if="fact.status == 'same'" class="material-icons gold">star</span>
-              <span v-else-if="fact.status == 'dislike'" class="material-icons red">thumb_down</span>
-            </div>
+            <div class="column is-one-fifth">{{ fact.status }}</div>
           </div>
-        </div>
+          <div class="columns is-mobile">
+            <div class="column is-one-quarter">Бан</div>
+            <div class="column is-one-quarter">Тень</div>
+            <div class="column is-one-quarter">Спорно</div>
+            <div class="column is-one-quarter">Одобрить</div>
+          </div>
+          </div>
       </div>
     </div>
     <modal v-show="showModal" @close="showModal = false">
@@ -51,6 +52,12 @@ export default {
     this.getAllMine()
   }
 }
+// <div className="column is-one-fifth">
+//   <span v-if="fact.status == 'skip'" className="material-icons blue">skip_next</span>
+//   <span v-else-if="fact.status == 'like'" className="material-icons green">thumb_up</span>
+//   <span v-else-if="fact.status == 'same'" className="material-icons gold">star</span>
+//   <span v-else-if="fact.status == 'dislike'" className="material-icons red">thumb_down</span>
+// </div>
 </script>
 
 <style>
