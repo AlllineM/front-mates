@@ -16,6 +16,8 @@ import StartPage from '../views/StartPage.vue'
 import MyFacts from '../views/aliker/MyFacts.vue'
 import MyReactions from '../views/aliker/MyReactions.vue'
 
+import Show from '../views/welcome/Show.vue'
+
 Vue.use(VueRouter)
 
 const routes = [
@@ -124,6 +126,14 @@ const routes = [
     component: MyReactions,
     meta: {
       layout: 'aliker-layout',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/show',
+    component: Show,
+    meta: {
+      layout: 'empty-layout',
       requiresAuth: true
     }
   }
