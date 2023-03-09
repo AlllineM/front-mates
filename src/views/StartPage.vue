@@ -52,7 +52,9 @@
              <span><a @click="singIn">вход</a></span>
           </button-component>
 
-          <modal v-show="showHint" @close="showHint = false"></modal>
+          <modal v-show="showHint" @close="showHint = false">
+            <div class="content">{{ this.text }}</div>
+          </modal>
         </div>
       </div>
     </div>
@@ -118,7 +120,7 @@ export default {
       this.showHint = true
     },
     rate (action) {
-      // this.doHint(action)
+      this.doHint(action)
       this.facts = JSON.parse(localStorage.getItem('firstFacts'))
       this.facts[this.fact.id - 1].status = this.rateData[action].status
       localStorage.setItem('firstFacts', JSON.stringify(this.facts))
@@ -143,7 +145,7 @@ export default {
       this.$router.push('reg')
     },
     setHints () {
-      let hints = {
+      this.hints = {
         welcome: true,
         like: true,
         same: true,
@@ -151,7 +153,7 @@ export default {
         skip: true,
         mates: true
       }
-      localStorage.setItem('hints', JSON.stringify(hints))
+      localStorage.setItem('hints', JSON.stringify(this.hints))
       if (this.hints.welcome) {
         this.text = 'Добро пожаловать в Алайкер, приложение для поиска друзей. Чтобы порекомендовать тебе человека, Алайкеру нужно немного узнать про тебя. ' +
             'Можешь пока понажимать на любые кнопки, а он подскажет тебе, что тут происходит'
