@@ -31,7 +31,9 @@
           </b-modal>
         </div>
     </div>
-    <modal v-bind:text="this.text" v-show="showHint" @close="showHint = false"></modal>
+    <modal v-bind:text="this.text" v-show="showHint" @close="showHint = false">
+      <div class="content">{{ this.text }}</div>
+    </modal>
   </div>
 </template>
 

@@ -11,8 +11,6 @@
         </b-navbar>
       </header>
       <div>
-
-
         <div id="fact" class="fact">
           <br>
           <br>
