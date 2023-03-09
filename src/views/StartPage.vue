@@ -4,7 +4,7 @@
       <header>
         <b-navbar type="is-light">
           <template slot="brand">
-            <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
+            <b-navbar-item @click=profile()>
               <span class="material-icons green">person</span>
             </b-navbar-item>
           </template>
@@ -113,10 +113,15 @@ export default {
   },
   methods: {
     mates () {
-      alert('Чтобы посмотреть список похожих на вас людей, нужно зарегистрироваться')
+      this.text = 'Чтобы посмотреть список похожих на вас людей, нужно зарегистрироваться'
+      this.showHint = true
     },
     addFact () {
       this.text = 'Чобы добавить факт о себе, нужно зарегистрироваться'
+      this.showHint = true
+    },
+    profile () {
+      this.text = 'Для просмотра профиля нужно зарегистрироваться'
       this.showHint = true
     },
     rate (action) {
