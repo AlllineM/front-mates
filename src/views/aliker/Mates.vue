@@ -6,7 +6,14 @@
     </div>
     <div class="box" v-for="mate in mates">
          <div class="columns is-mobile">
-	        <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">Пользователь №{{ mate.user_aliker_id }}</div>
+	        <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
+            <span v-if="mate.nick">
+              {{ mate.nick }}
+            </span>
+            <span v-else>
+              Пользователь №{{ mate.user_aliker_id }}
+            </span>
+          </div>
           <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
             {{ mate.rating }}
           </div>

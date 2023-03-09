@@ -3,6 +3,10 @@
           <form v-on:submit.prevent="reg" novalidate>
             <div v-if="error" class="alert alert-danger">{{error}}</div>
 
+            <b-field label="Ник">
+              <b-input type="login" v-model="login" @blur="$v.login.$touch()"></b-input>
+            </b-field>
+
             <b-field label="email *">
               <b-input type="email" v-model="email" @blur="$v.email.$touch()"></b-input>
               <div v-if="$v.email.$error" class="alert alert-danger">
@@ -48,6 +52,7 @@
       return {
         email: null,
         password: null,
+        login: null,
         url: 'http://localhost:7777/api/v.0/user/add',
         error: null,
         showModal: false,
@@ -70,6 +75,7 @@
       reg () {
         const data = JSON.stringify({
           email: this.email,
+          nick: this.login,
           plainPassword: this.password,
           agreeTerms: 1,
           firstFacts: JSON.parse(localStorage.getItem('firstFacts'))
