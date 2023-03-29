@@ -1,21 +1,21 @@
-FROM node:lts-alpine
+FROM node:8
 
-# устанавливаем простой HTTP-сервер для статики
-RUN npm install -g http-server
+# Папка приложения
+ARG APP_DIR=app
+RUN mkdir -p ${APP_DIR}
+WORKDIR ${APP_DIR}
 
-WORKDIR /app
-
-# копируем оба 'package.json' и 'package-lock.json' (если есть)
+# Установка зависимостей
 COPY package*.json ./
-
-# устанавливаем зависимости проекта
 RUN npm install
+# Для использования в продакшне
+# RUN npm install --production
 
-# копируем файлы и каталоги проекта в текущий рабочий каталог (т.е. в каталог 'app')
+# Копирование файлов проекта
 COPY . .
 
-# собираем приложение для production с минификацией
-RUN npm run build
+# Уведомление о порте, который будет прослушивать работающее приложение
+EXPOSE 3000
 
-EXPOSE 8080
-CMD [ "http-server", "dist" ]
+# Запуск проекта
+CMD ["npm", "start"]
