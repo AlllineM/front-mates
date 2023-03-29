@@ -46,4 +46,4 @@ const token = localStorage.getItem('token')
 if (token) {
   Vue.prototype.$axios.defaults.headers.common['Authorization'] = token
 }
-localStorage.setItem('url', 'http://localhost:7777/api/v.0/')
+localStorage.setItem('url', 'http://aliker.ru:7777/api/v.0/')
