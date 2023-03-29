@@ -1,21 +1,18 @@
-FROM node:8
+FROM node:lts-alpine
 
-# Папка приложения
-ARG APP_DIR=app
-RUN mkdir -p ${APP_DIR}
-WORKDIR ${APP_DIR}
+WORKDIR /app
 
-# Установка зависимостей
+# копируем оба 'package.json' и 'package-lock.json' (если есть)
 COPY package*.json ./
-RUN npm install
-# Для использования в продакшне
-# RUN npm install --production
 
-# Копирование файлов проекта
+# устанавливаем зависимости проекта
+RUN npm install
+
+# копируем файлы и каталоги проекта в текущий рабочий каталог (т.е. в каталог 'app')
 COPY . .
 
-# Уведомление о порте, который будет прослушивать работающее приложение
-EXPOSE 3000
+# собираем приложение для production с минификацией
+RUN npm run build
 
-# Запуск проекта
-CMD ["npm", "start"]
+EXPOSE 8080
+CMD [ "npm", "start" ]
