@@ -40,7 +40,9 @@
               <b-button type="is-text" native-type="button" @click="singIn">войти</b-button>
             </div>
         </form>
-        <modal v-bind:text="this.text" v-show="showModal" @close="showModal = false"></modal>
+        <modal v-show="showHint" @close="showHint = false">
+            <div class="content" v-html="this.text"></div>
+        </modal>
       </div>
 </template>
 
@@ -56,7 +58,9 @@
         url: 'https://aliker.ru/api/v.0/user/add',
         error: null,
         showModal: false,
-        text: null
+        text: null,
+        showHint: false,
+        hints: JSON.parse(localStorage.getItem('hints'))
       }
     },
     validations: {
@@ -86,6 +90,16 @@
             this.text = error
             this.showModal = true
           })
+      }
+    },
+    mounted () {
+      if (this.hints.reg) {
+        this.text = 'Если вам кто-то напишет, уведомление придет на почту. ' +
+            'Указывайте реальную почту при регистрации и проверяйте папку спам. ' +
+            'А еще лучше сразу переходите общаться в телегу или куда-нибудь еще) Нормальные уведомления будут, но позже.'
+        this.showHint = true
+        this.hints.reg = false
+        localStorage.setItem('hints', JSON.stringify(this.hints))
       }
     }
   }
