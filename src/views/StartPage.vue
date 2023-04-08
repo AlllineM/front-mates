@@ -51,7 +51,7 @@
           </button-component>
 
           <modal v-show="showHint" @close="showHint = false">
-            <div class="content">{{ this.text }}</div>
+            <div class="content" v-html="this.text"></div>
           </modal>
         </div>
       </div>
@@ -150,6 +150,7 @@ export default {
     setHints () {
       this.hints = {
         welcome: true,
+        reg: true,
         like: true,
         same: true,
         dislike: true,
@@ -158,8 +159,14 @@ export default {
       }
       localStorage.setItem('hints', JSON.stringify(this.hints))
       if (this.hints.welcome) {
-        this.text = 'Добро пожаловать в Алайкер, приложение для поиска друзей. Чтобы порекомендовать тебе человека, Алайкеру нужно немного узнать про тебя. ' +
-            'Можешь пока понажимать на любые кнопки, а он подскажет тебе, что тут происходит'
+        this.text = 'Привет. Это Алайкер, приложение для поиска своих, бета-версия.' + '<br>' +
+            'Приложение будет показывать тебе факты, которые написали о себе другие люди. Твоя задача ставить оценки. На их основе Алайкер порекомендует тебе максимально подходящих людей.' + '<br><br>' +
+            '<b>Что нужно от тебя, чтобы все работало:</b>' + '<br>' +
+            '1) Ставить оценки. Чем больше, тем лучше.' + '<br>' +
+            '2) Написать факты о себе (кнопка <span class="example material-icons blue">add_circle</span>) Чем больше, тем лучше.' + '<br>' +
+            '3) Посмотреть список подходящих тебе людей (эта кнопка <span class="example material-icons green">group</span>)' + '<br>' +
+            '4) Написать им.' + '<br>' +
+            '5) Можно сюда еще кого-нибудь позвать) Чем больше людей, тем больше вероятность, что среди них найдется именно твой человек' + '<br>'
         this.showHint = true
         this.hints.welcome = false
         localStorage.setItem('hints', JSON.stringify(this.hints))
@@ -212,5 +219,10 @@ html, body, #start-page, #empty-layout {
 
 .navbar-burger {
   display: none;
+}
+
+.example {
+    position: relative;
+    top: 5px;
 }
 </style>
