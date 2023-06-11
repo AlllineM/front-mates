@@ -14,8 +14,10 @@
                           </template>
                       </b-navbar>
                   </header>
-                  <div>
-                      <slot></slot>
+                  <div class="columns is-centered">
+                      <div class="column is-6-tablet is-6-desktop is-6-widescreen">
+                          <slot></slot>
+                      </div>
                   </div>
               </div>
 
