@@ -1,41 +1,43 @@
 <template>
-  <div id="aliker">
-    <div id="wrapper">
-      <header>
-        <b-navbar type="is-light">
-          <template slot="brand">
-            <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
-              <span class="material-icons green">person</span>
-            </b-navbar-item>
-            <b-navbar-item tag="router-link" :to="{ path: '/mates' }">
-              <unread-message></unread-message>
-            </b-navbar-item>
-          </template>
-        </b-navbar>
-      </header>
-      <div>
-        <slot></slot>
+  <div id="aliker" class="columns is-centered">
+          <div id="background" class="column is-6-tablet is-6-desktop is-6-widescreen">
+              <div id="wrapper">
+                  <header>
+                      <b-navbar type="is-light">
+                          <template slot="brand">
+                              <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
+                                  <span class="material-icons green">person</span>
+                              </b-navbar-item>
+                              <b-navbar-item tag="router-link" :to="{ path: '/mates' }">
+                                  <unread-message></unread-message>
+                              </b-navbar-item>
+                          </template>
+                      </b-navbar>
+                  </header>
+                  <div>
+                      <slot></slot>
+                  </div>
+              </div>
+
+              <footer class="footer">
+                  <div class="container">
+                      <div class="columns is-mobile">
+                          <button-component>
+                              <span class="material-icons blue" @click="fact">home</span>
+                          </button-component>
+
+                          <button-component>
+                              <span class="material-icons green" @click="mates">group</span>
+                          </button-component>
+
+                          <button-component>
+                              <span class="material-icons blue" @click="addFact">add_circle</span>
+                          </button-component>
+                      </div>
+                  </div>
+              </footer>
+          </div>
       </div>
-    </div>
-
-    <footer class="footer">
-      <div class="container">
-        <div class="columns is-mobile">
-          <button-component>
-            <span class="material-icons blue" @click="fact">home</span>
-          </button-component>
-
-          <button-component>
-            <span class="material-icons green" @click="mates">group</span>
-          </button-component>
-
-          <button-component>
-            <span class="material-icons blue" @click="addFact">add_circle</span>
-          </button-component>
-        </div>
-      </div>
-    </footer>
-  </div>
 </template>
 
 <script>
@@ -69,10 +71,10 @@
 </script>
 
 <style>
-  html, body, #aliker {
+  html, body, #aliker, #background {
     height: 100%;
   }
-  #aliker {
+  #background {
     display: flex;
     flex-direction: column;
   }

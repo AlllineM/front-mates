@@ -18,21 +18,29 @@
           <br>
           <div class="container">
             <div class="columns is-mobile">
-              <button-component>
-                <span class="material-icons red" @click="rate('dislike')">thumb_down</span>
-              </button-component>
+                <div class="column has-text-centered">
+                    <b-button type="is-text" @click="rate('dislike')">
+                        <span class="material-icons red">thumb_down</span>
+                    </b-button>
+                </div>
 
-              <button-component>
-                <span class="material-icons gold" @click="rate('same')">star</span>
-              </button-component>
+                <div class="column has-text-centered">
+                    <b-button type="is-text" @click="rate('same')">
+                        <span class="material-icons gold">star</span>
+                    </b-button>
+                </div>
 
-              <button-component>
-                  <span class="material-icons green" @click="rate('like')">thumb_up</span>
-              </button-component>
+                <div class="column has-text-centered">
+                    <b-button type="is-text" @click="rate('like')">
+                        <span class="material-icons green">thumb_up</span>
+                    </b-button>
+                </div>
 
-              <button-component>
-                <span class="material-icons blue" @click="rate('skip')">skip_next</span>
-              </button-component>
+                <div class="column has-text-centered">
+                    <b-button type="is-text" @click="rate('skip')">
+                        <span class="material-icons blue">skip_next</span>
+                    </b-button>
+                </div>
             </div>
           </div>
           <div class="box">
