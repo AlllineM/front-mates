@@ -32,7 +32,11 @@
             </div>
         </div>
 
-        <button-component><span class="material-icons blue" @click="logout()">logout</span></button-component>
+        <div class="column has-text-centered">
+          <b-button type="is-text" @click="logout()">
+              <span class="material-icons blue">logout</span>
+          </b-button>
+        </div>
       </div>
     </div>
   </section>
