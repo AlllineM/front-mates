@@ -6,7 +6,7 @@
                       <b-navbar type="is-light">
                           <template slot="brand">
                               <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
-                                  <span class="material-icons green">person</span>
+                                  <span class="material-icons green">профиль person</span>
                               </b-navbar-item>
                               <b-navbar-item tag="router-link" :to="{ path: '/mates' }">
                                   <unread-message></unread-message>
@@ -25,15 +25,24 @@
                   <div class="container">
                       <div class="columns is-mobile">
                           <button-component>
-                              <span class="material-icons blue" @click="fact">Домой home</span>
+                              <span class="material-icons blue" @click="fact">
+                                  home
+                                  <span class="is-family-primary has-text-dark is-size-5">домой</span>
+                              </span>
                           </button-component>
 
                           <button-component>
-                              <span class="material-icons green" @click="mates">Совпадения group</span>
+                              <span class="material-icons green" @click="mates">
+                                  group
+                                  <span class="is-family-primary has-text-dark is-size-5">совпадения</span>
+                              </span>
                           </button-component>
 
                           <button-component>
-                              <span class="material-icons blue" @click="addFact">Добавить факт add_circle</span>
+                              <span class="material-icons blue" @click="addFact">
+                                  add_circle
+                                  <span class="is-family-primary has-text-dark is-size-5">добавить факт</span>
+                              </span>
                           </button-component>
                       </div>
                   </div>
