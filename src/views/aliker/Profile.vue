@@ -15,9 +15,21 @@
         </div>
 
         <div class="box">
-          <button-component><span @click="mates()">рекомендации</span></button-component>
-          <button-component><span @click="myFacts()">мои факты</span></button-component>
-          <button-component><span @click="myReactions()">мои оценки</span></button-component>
+            <div class="column has-text-centered">
+                <b-button type="is-text" @click="mates()">
+                    <span>рекомендации</span>
+                </b-button>
+            </div>
+            <div class="column has-text-centered">
+                <b-button type="is-text" @click="myFacts">
+                    <span>мои факты</span>
+                </b-button>
+            </div>
+            <div class="column has-text-centered">
+                <b-button type="is-text" @click="myReactions">
+                    <span>мои оценки</span>
+                </b-button>
+            </div>
         </div>
 
         <button-component><span class="material-icons blue" @click="logout()">logout</span></button-component>

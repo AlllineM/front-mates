@@ -35,7 +35,7 @@
                         <div class="column has-text-centered">
                             <b-button type="is-text" @click="mates">
                                <span class="material-icons green">
-                                  group <button-component text="совпадения"></button-component>
+                                  group <button-component text="мэтчи"></button-component>
                               </span>
                             </b-button>
                         </div>
@@ -59,8 +59,7 @@
     name: 'Aliker',
     data () {
       return {
-        url: localStorage.getItem('url'),
-        notMobile: false
+        url: localStorage.getItem('url')
       }
     },
     computed: {
@@ -77,18 +76,10 @@
       },
       addFact () {
         this.$router.push('add-fact')
-      },
-      onResize () {
-        this.notMobile = window.innerWidth >= 768
       }
     },
     created () {
       this.$store.dispatch('auth/getBalance')
-      window.addEventListener('resize', this.onResize)
-      this.onResize()
-    },
-    destroyed () {
-      window.removeEventListener('resize', this.onResize)
     }
   }
 </script>
