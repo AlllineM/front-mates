@@ -1,6 +1,6 @@
 <template>
   <div id="aliker" class="columns is-centered">
-          <div id="background" class="column is-6-tablet is-6-desktop is-6-widescreen">
+          <div id="background" class="column is-7-tablet is-7-desktop is-7-widescreen">
               <div id="wrapper">
                   <header>
                       <b-navbar type="is-light">
@@ -74,7 +74,11 @@
   html, body, #aliker, #background {
     height: 100%;
   }
+  #aliker {
+    background-image: url("../../static/img/fon.png");
+  }
   #background {
+    background: white;
     display: flex;
     flex-direction: column;
   }
