@@ -1,6 +1,6 @@
 <template>
   <div id="aliker" class="columns is-centered">
-          <div id="background" class="column is-7-tablet is-7-desktop is-7-widescreen">
+          <div id="background" class="column is-10-tablet is-8-desktop is-7-widescreen">
               <div id="wrapper">
                   <header>
                       <b-navbar type="is-light">
@@ -25,15 +25,15 @@
                   <div class="container">
                       <div class="columns is-mobile">
                           <button-component>
-                              <span class="material-icons blue" @click="fact">home</span>
+                              <span class="material-icons blue" @click="fact">Домой home</span>
                           </button-component>
 
                           <button-component>
-                              <span class="material-icons green" @click="mates">group</span>
+                              <span class="material-icons green" @click="mates">Совпадения group</span>
                           </button-component>
 
                           <button-component>
-                              <span class="material-icons blue" @click="addFact">add_circle</span>
+                              <span class="material-icons blue" @click="addFact">Добавить факт add_circle</span>
                           </button-component>
                       </div>
                   </div>
@@ -92,7 +92,6 @@
     padding: 1.3rem;
     background-color: #f5f5f5;
   }
-
   .navbar-burger {
     display: none;
   }
