@@ -7,7 +7,7 @@
             <slot></slot>
           </div>
         </div>
-        <button class="modal-close" @click="$emit('close')"></button>
+        <button class="modal-close is-large" @click="$emit('close')"></button>
     </div>
   </div>
 </template>
