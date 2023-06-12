@@ -34,11 +34,23 @@
                 </div>
             </b-field>
 
-            <div class="buttons">
-                <b-button type="is-primary" native-type="submit" outlined :disabled="$v.$invalid">зарегистрироваться
-                </b-button>
-                уже есть аккаунт?
-                <b-button type="is-text" native-type="button" @click="singIn">войти</b-button>
+            <div class="columns">
+                <div class="column">
+                    <b-button type="is-primary" outlined native-type="submit" :disabled="$v.$invalid">
+                        зарегистрироваться
+                    </b-button>
+                </div>
+            </div>
+            <br>
+            <div class="columns">
+                <div class="column">
+                    уже есть аккаунт?
+                </div>
+            </div>
+            <div class="columns">
+                <div class="column">
+                    <b-button type="is-primary" outlined native-type="button" @click="singIn">войти</b-button>
+                </div>
             </div>
         </form>
         <modal v-show="showHint" @close="showHint = false">

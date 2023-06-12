@@ -3,12 +3,12 @@
         <br><br><br>
         <div class="columns is-mobile">
             <div class="column has-text-centered is-outlined">
-                <a @click="singUp">регистрация</a>
+                <b-button type="is-primary" class="is-medium" outlined @click="singUp">регистрация</b-button>
             </div>
         </div>
         <div class="columns is-mobile">
             <div class="column has-text-centered">
-                <a @click="singIn">вход</a>
+                <b-button type="is-primary" class="is-medium" outlined @click="singIn">вход</b-button>
             </div>
         </div>
     </div>
