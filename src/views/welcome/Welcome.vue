@@ -3,7 +3,7 @@
         <br><br><br>
         <div class="columns is-mobile">
             <div class="column has-text-centered is-outlined">
-                <a type="is-text is-size-4" @click="singUp()">регистрация</a>
+                <a @click="singUp">регистрация</a>
             </div>
         </div>
         <div class="columns is-mobile">
@@ -28,16 +28,16 @@ export default {
 </script>
 
 <style>
-b-button {
+a {
     color: #ff8200;
-    text-decoration: none;
+    font-size: 25px;
 }
 
-b-button:visited {
+a:visited {
     color: #ff8200;
 }
 
-b-button:active {
+a:active {
     color: #ff8200;
 }
 </style>
