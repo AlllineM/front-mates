@@ -11,8 +11,10 @@
                     <span id="name">Алайкер</span>
                 </div>
             </div>
-            <div class="custom-card">
-                <slot/>
+            <div class="custom-card columns is-centered">
+                <div class="column is-6-tablet is-4-desktop is-3-widescreen">
+                    <slot/>
+                </div>
             </div>
         </div>
         <footer class="footer"></footer>
