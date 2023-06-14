@@ -12,13 +12,13 @@
         <div id="list-mates">
             <div class="box" v-for="mate in mates">
                 <div class="columns is-mobile">
-                    <div class="column is-half has-text-left button is-text" @click="mateCard(mate.user_aliker_id)">
+                    <div class="column is-half has-text-left button is-text" @click="mateCard(mate.user_aliker_id, mate.nick)">
                         <span v-if="mate.nick">
                           {{ mate.nick }}
                         </span>
                         <span v-else>Пользователь №{{ mate.user_aliker_id }}</span>
                     </div>
-                    <div class="column is-one-quarter has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
+                    <div class="column is-one-quarter has-text-centered button is-text" @click="mateCard(mate.user_aliker_id, mate.nick)">
                         {{ mate.rating }}
                     </div>
                     <div class="column is-one-quarter has-text-centered button is-text" @click="showMessages(mate.user_aliker_id)">
@@ -96,11 +96,12 @@
             this.showHint = true
           })
       },
-      mateCard (mateId) {
+      mateCard (mateId, mateNick) {
         this.$router.push({
           path: '/mate-card',
           query: {
-            mateId: mateId
+            mateId: mateId,
+            mateNick: mateNick
           }
         })
       },

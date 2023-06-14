@@ -3,7 +3,7 @@
         <div class="box">
             <div class="columns is-mobile">
                 <div class="column has-text-centered buttons">
-                    <b-button type="is-primary" outlined="" @click="sendMessage(alikerId)">написать</b-button>
+                    <b-button type="is-primary" outlined="" @click="sendMessage(alikerId)">написать {{mateNick}}</b-button>
                 </div>
             </div>
         </div>
@@ -85,6 +85,7 @@
     data () {
       return {
         alikerId: this.$route.query.mateId,
+        mateNick: this.$route.query.mateNick,
         facts: null,
         url: localStorage.getItem('url'),
         postBody: {
