@@ -11,11 +11,14 @@
                         </template>
                     </b-navbar>
                 </header>
-                <div>
-                    <div id="fact" class="fact">
+                <div class="columns is-centered">
+                    <div id="fact" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
                         <br>
                         <br>
                         <br>
+                        <div class="column has-text-centered">
+                            <span>Это факт, который написал о себе другой человек. Поставь оценку</span>
+                        </div>
                         <br>
                         <div class="container">
                             <div class="columns is-mobile">
@@ -44,6 +47,7 @@
                                 </div>
                             </div>
                         </div>
+                        <br>
                         <div class="box">
                             <div class="container">
                                 <h4 class="subtitle has-text-centered">{{ fact.body }}</h4>
@@ -185,7 +189,7 @@ export default {
       localStorage.setItem('hints', JSON.stringify(this.hints))
       if (this.hints.welcome) {
         this.text = 'Привет) Это Алайкер, приложение для поиска своих, бета-версия.' + '<br>' +
-            'Можешь потыкать на все подряд кнопки, а Алайкер подскажет, что здесь происходит'
+            'Можешь понажимать на все подряд кнопки, а Алайкер подскажет, что здесь происходит'
         this.showHint = true
         this.hints.welcome = false
         localStorage.setItem('hints', JSON.stringify(this.hints))
@@ -219,7 +223,7 @@ export default {
 </script>
 
 <style>
-html, body, #start-page, #background {
+html, body, #start-page, #background, #empty-layout {
     height: 100%;
 }
 

@@ -125,7 +125,7 @@
     mounted () {
       if (this.hints.welcome) {
         this.text = 'Привет) Это Алайкер, приложение для поиска своих, бета-версия.' + '<br>' +
-            'Можешь потыкать на все подряд кнопки, а Алайкер подскажет, что здесь происходит'
+            'Можешь понажимать на все подряд кнопки, а Алайкер подскажет, что здесь происходит'
         this.showHint = true
         this.hints.welcome = false
         localStorage.setItem('hints', JSON.stringify(this.hints))
