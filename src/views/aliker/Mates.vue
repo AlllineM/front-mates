@@ -1,28 +1,29 @@
 <template>
     <div id="mates">
         <div class="box columns is-mobile">
-            <div class="column has-text-left"><b>DJ</b></div>
-            <div class="column has-text-centered"><b>ник</b></div>
-            <div class="column has-text-centered"><b>рейтинг сходства</b></div>
+            <div class="column has-text-centered is-one-third"><b>ник</b></div>
+            <div class="column has-text-right is-two-thirds">
+                <b>рейтинг сходства</b>
+                <b-button type="is-text" @click="doHint">
+                    <span class="material-icons grey">help</span>
+                </b-button>
+            </div>
         </div>
         <div id="list-mates">
             <div class="box" v-for="mate in mates">
                 <div class="columns is-mobile">
-                    <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
-            <span v-if="mate.nick">
-              {{ mate.nick }}
-            </span>
-                        <span v-else>
-              Пользователь №{{ mate.user_aliker_id }}
-            </span>
+                    <div class="column is-half has-text-left button is-text" @click="mateCard(mate.user_aliker_id)">
+                        <span v-if="mate.nick">
+                          {{ mate.nick }}
+                        </span>
+                        <span v-else>Пользователь №{{ mate.user_aliker_id }}</span>
                     </div>
-                    <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
+                    <div class="column is-one-quarter has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
                         {{ mate.rating }}
                     </div>
-                    <div v-if="mate.user_aliker_id in cnt" class="column has-text-centered button is-text"
-                         @click="showMessages(mate.user_aliker_id)">
+                    <div class="column is-one-quarter has-text-centered button is-text" @click="showMessages(mate.user_aliker_id)">
                         <span class="material-icons orange">chat</span>
-                        {{ cnt[mate.user_aliker_id] }}
+                        <span v-if="mate.user_aliker_id in cnt"> {{ cnt[mate.user_aliker_id] }}</span>
                     </div>
 
                     <b-modal :active.sync="isCardModalActive" :width="640" scroll="keep">
@@ -117,13 +118,16 @@
             alikerId: alikerId
           }
         })
+      },
+      doHint () {
+        this.text = 'Здесь люди, у которых наибольшее сходство с тобой. ' +
+          'Чтобы увидеть, в чем вы совпали, кликни на ник.'
+        this.showHint = true
       }
     },
     mounted () {
       if (this.hints.mates) {
-        this.text = 'Здесь люди, у которых наибольшее сходство с тобой. ' +
-          'Чтобы увидеть факты, которые вам обоим понравились, кликни на ник :)'
-        this.showHint = true
+        this.doHint()
         this.hints.mates = false
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }

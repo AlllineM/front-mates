@@ -3,10 +3,7 @@
         <div class="box">
             <div class="columns is-mobile">
                 <div class="column has-text-centered buttons">
-                    <b-button type="is-primary" @click="sendMessage(alikerId)">написать пользователю {{
-                            alikerId
-                        }}
-                    </b-button>
+                    <b-button type="is-primary" outlined="" @click="sendMessage(alikerId)">написать</b-button>
                 </div>
             </div>
         </div>
@@ -76,14 +73,6 @@
                         <span v-else-if="fact.aliker_status == 'same'" class="material-icons gold">star</span>
                         <span v-else-if="fact.aliker_status == 'dislike'" class="material-icons red">thumb_down</span>
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="box">
-            <div class="columns is-mobile">
-                <div class="column has-text-centered buttons">
-                    <b-button type="is-primary" @click="sendMessage(alikerId)" outlined>написать</b-button>
                 </div>
             </div>
         </div>
