@@ -16,3 +16,15 @@
 .material-icons.grey {
     color: grey;
 }
+
+.hint-icon {
+    font-size: 18px;
+}
+.hint-button {
+    height: 25px;
+    width: 25px;
+}
+.hint-button .material-icons {
+    font-size: 20px;
+    margin-top: 6px;
+}

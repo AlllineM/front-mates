@@ -57,25 +57,51 @@
                 <b-collapse :open="true" aria-id="contentIdForA11y1">
                     <template #trigger="props">
                         <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
-                            <span class="material-icons grey">
-                                <span v-if="props.open">close</span>
-                                <span v-else>help</span>
-                            </span>
+                                            <span class="material-icons grey">
+                                                <span v-if="props.open">close</span>
+                                                <span v-else>help</span>
+                                            </span>
                         </b-button>
                     </template>
                     <div class="notification">
                         <div class="content">
                             <b>Как пользоваться:</b> <br>
-                            <b>-</b> Ставь оценки<br>
+                            <b-button class="hint-button" type="is-text" @click="mates">
+                                <span class="material-icons green">group</span>
+                            </b-button>
+                            - это мэтчи. Т.е список похожих на тебя людей. Ты можешь им написать.<br><br>
+                            <b>Чтобы мэтчи были точнее:</b><br>
+                            <b>-</b> Ставь больше оценок<br>
                             <b>-</b> Пиши факты о себе
-                            <b-button type="is-text" @click="addFact">
-                                <span class="example material-icons blue">add_circle</span>
+                            <b-button class="hint-button" type="is-text" @click="addFact">
+                                <span class="material-icons blue">add_circle</span>
                             </b-button>
-                            <br>
-                            <b>-</b> Посмотри список похожих на тебя людей и напиши кому-нибудь
-                            <b-button type="is-text" @click="mates">
-                                <span class="example material-icons green">group</span>
-                            </b-button>
+                        </div>
+                    </div>
+                </b-collapse>
+            </div>
+        </div>
+        <div class="columns is-mobile is-centered">
+            <div class="column is-11-mobile">
+                <b-collapse :open="false" aria-id="contentIdForA11y1">
+                    <template #trigger="props">
+                        <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
+                                            <span class="material-icons grey">
+                                                <span v-if="props.open">close</span>
+                                                <span v-else>help</span>
+                                            </span>
+                        </b-button>
+                    </template>
+                    <div class="notification">
+                        <div class="content">
+                            <span class="hint-icon material-icons red">thumb_down</span>
+                            <span>{{ this.rateData.dislike.hintText }}</span><br>
+                            <span class="hint-icon material-icons gold">star</span>
+                            <span>{{ this.rateData.same.hintText }}</span><br>
+                            <span class="hint-icon material-icons green">thumb_up</span>
+                            <span>{{ this.rateData.like.hintText }}</span><br>
+                            <span class="hint-icon material-icons blue">skip_next</span>
+                            <span>{{ this.rateData.skip.hintText }}</span><br>
                         </div>
                     </div>
                 </b-collapse>

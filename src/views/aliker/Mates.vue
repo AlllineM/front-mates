@@ -127,3 +127,13 @@
     }
   }
 </script>
+<style>
+#fact {
+    overflow-y: scroll
+}
+.fact {
+    max-height: 500px;
+    overflow-y: auto;
+}
+</style>
+
