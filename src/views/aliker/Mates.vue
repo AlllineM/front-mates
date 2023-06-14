@@ -16,6 +16,11 @@
                 <b>рейтинг сходства</b>
             </div>
         </div>
+        <div v-if="!mates.length" class="box columns is-mobile">
+            <div class="column has-text-centered">
+                У тебя пока нет мэтчей. Чтобы они появились, ставь оценки(минимум 50) и напиши несколько фактов о себе
+            </div>
+        </div>
         <div id="list-mates">
             <div class="box" v-for="mate in mates">
                 <div class="columns is-mobile">
@@ -130,7 +135,7 @@
       },
       doHint () {
         this.text = 'Здесь люди, у которых наибольшее сходство с тобой. ' +
-          'Чтобы увидеть, в чем вы совпали, кликни на ник.'
+          'Чтобы увидеть, в чем вы совпали, кликни на ник. Для более точных рекомендаций ставь оценки (минимум 50)'
         this.showHint = true
       }
     },
