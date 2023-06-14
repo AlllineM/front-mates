@@ -6,7 +6,8 @@
                     <b-navbar type="is-light">
                         <template slot="brand">
                             <b-navbar-item @click=profile()>
-                                <span class="material-icons green">person <button-component text="профиль"></button-component></span>
+                                <span class="material-icons green">person <button-component
+                                    text="профиль"></button-component></span>
                             </b-navbar-item>
                         </template>
                     </b-navbar>
@@ -64,6 +65,21 @@
                         <div class="columns is-mobile">
                             <div class="column has-text-centered">
                                 <b-button type="is-primary" class="is-medium" outlined @click="singIn">вход</b-button>
+                            </div>
+                        </div>
+
+                        <div class="columns is-mobile is-centered">
+                            <div class="column is-10-mobile">
+                                <b>Как пользоваться:</b> <br>
+                                <b>-</b> Ставь оценки<br>
+                                <b>-</b> Пиши факты о себе
+                                <b-button type="is-text" @click="addFact">
+                                    <span class="example material-icons blue">add_circle</span>
+                                </b-button> <br>
+                                <b>-</b> Посмотри список мэтчей и напиши кому-нибудь
+                                <b-button type="is-text" @click="mates">
+                                    <span class="example material-icons green">group</span>
+                                </b-button>
                             </div>
                         </div>
 
