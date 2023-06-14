@@ -55,7 +55,6 @@
                             </div>
                         </div>
 
-                        <br><br>
                         <div class="columns is-mobile">
                             <div class="column has-text-centered is-outlined">
                                 <b-button type="is-primary" class="is-medium" outlined @click="singUp">регистрация
@@ -168,7 +167,9 @@ export default {
       this.showHint = true
     },
     rate (action) {
-      this.doHint(action)
+      if (this.doHint(action)) {
+        return
+      }
       this.facts = JSON.parse(localStorage.getItem('firstFacts'))
       this.facts[this.fact.id - 1].status = this.rateData[action].status
       localStorage.setItem('firstFacts', JSON.stringify(this.facts))
@@ -184,6 +185,9 @@ export default {
         this.showHint = true
         this.hints[action] = false
         localStorage.setItem('hints', JSON.stringify(this.hints))
+        return true
+      } else {
+        return false
       }
     },
     singIn () {

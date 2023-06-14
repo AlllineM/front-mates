@@ -88,12 +88,20 @@
       }
     },
     methods: {
-      rate (action) {
+      doHint (action) {
         if (this.hints[action]) {
           this.text = this.rateData[action].hintText
           this.showHint = true
           this.hints[action] = false
           localStorage.setItem('hints', JSON.stringify(this.hints))
+          return true
+        } else {
+          return false
+        }
+      },
+      rate (action) {
+        if (this.doHint(action)) {
+          return
         }
         this.postBody.status = this.rateData[action].status
         this.sentReaction()
