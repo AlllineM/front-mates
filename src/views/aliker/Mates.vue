@@ -1,12 +1,19 @@
 <template>
     <div id="mates">
         <div class="box columns is-mobile">
-            <div class="column has-text-centered is-one-third"><b>ник</b></div>
-            <div class="column has-text-right is-two-thirds">
-                <b>рейтинг сходства</b>
+            <div class="column has-text-centered is-three-quarters">
+                <div class="title">Мэтчи</div>
+            </div>
+            <div class="column has-text-right is-one-quarter">
                 <b-button type="is-text" @click="doHint">
                     <span class="material-icons grey">help</span>
                 </b-button>
+            </div>
+        </div>
+        <div class="box columns is-mobile">
+            <div class="column has-text-centered is-one-third"><b>ник</b></div>
+            <div class="column has-text-right is-two-thirds">
+                <b>рейтинг сходства</b>
             </div>
         </div>
         <div id="list-mates">
@@ -21,7 +28,7 @@
                     <div class="column is-one-quarter has-text-centered button is-text" @click="mateCard(mate.user_aliker_id, mate.nick)">
                         {{ mate.rating }}
                     </div>
-                    <div class="column is-one-quarter has-text-centered button is-text" @click="showMessages(mate.user_aliker_id)">
+                    <div class="column is-one-quarter has-text-centered button is-text" @click="showMessages(mate.user_aliker_id, mate.nick)">
                         <span class="material-icons orange">chat</span>
                         <span v-if="mate.user_aliker_id in cnt"> {{ cnt[mate.user_aliker_id] }}</span>
                     </div>
@@ -112,11 +119,12 @@
             this.cnt = response.data.result
           })
       },
-      showMessages (alikerId) {
+      showMessages (alikerId, mateNick) {
         this.$router.push({
           path: '/messages',
           query: {
-            alikerId: alikerId
+            alikerId: alikerId,
+            mateNick: mateNick
           }
         })
       },

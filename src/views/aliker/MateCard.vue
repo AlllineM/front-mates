@@ -3,7 +3,11 @@
         <div class="box">
             <div class="columns is-mobile">
                 <div class="column has-text-centered buttons">
-                    <b-button type="is-primary" outlined="" @click="sendMessage(alikerId)">написать {{mateNick}}</b-button>
+                    <b v-if="mateNick !== null">{{mateNick}}</b>
+                    <b v-else>пользователь №{{alikerId}}</b>
+                </div>
+                <div class="column has-text-centered buttons">
+                    <b-button type="is-primary" outlined="" @click="sendMessage(alikerId, mateNick)">написать</b-button>
                 </div>
             </div>
         </div>
@@ -104,11 +108,12 @@
             console.log(error)
           })
       },
-      sendMessage (alikerId) {
+      sendMessage (alikerId, mateNick) {
         this.$router.push({
           path: '/messages',
           query: {
-            alikerId: alikerId
+            alikerId: alikerId,
+            mateNick: mateNick
           }
         })
       }
