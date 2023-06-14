@@ -18,7 +18,10 @@
                             <b-collapse :open="true" aria-id="contentIdForA11y1">
                                 <template #trigger="props">
                                     <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
-                                        <span class="material-icons grey">help</span>
+                                        <span class="material-icons grey">
+                                            <span v-if="props.open">close</span>
+                                            <span v-else>help</span>
+                                        </span>
                                     </b-button>
                                 </template>
                                 <div class="notification">
@@ -77,7 +80,10 @@
                                 <b-collapse :open="true" aria-id="contentIdForA11y1">
                                     <template #trigger="props">
                                         <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
-                                            <span class="material-icons grey">help</span>
+                                            <span class="material-icons grey">
+                                                <span v-if="props.open">close</span>
+                                                <span v-else>help</span>
+                                            </span>
                                         </b-button>
                                     </template>
                                     <div class="notification">

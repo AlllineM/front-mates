@@ -4,7 +4,10 @@
             <b-collapse :open="true" aria-id="contentIdForA11y1">
                 <template #trigger="props">
                     <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
-                        <span class="material-icons grey">help</span>
+                        <span class="material-icons grey">
+                            <span v-if="props.open">close</span>
+                            <span v-else>help</span>
+                        </span>
                     </b-button>
                 </template>
                 <div class="notification">
@@ -54,7 +57,10 @@
                 <b-collapse :open="true" aria-id="contentIdForA11y1">
                     <template #trigger="props">
                         <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
-                            <span class="material-icons grey">help</span>
+                            <span class="material-icons grey">
+                                <span v-if="props.open">close</span>
+                                <span v-else>help</span>
+                            </span>
                         </b-button>
                     </template>
                     <div class="notification">
@@ -64,11 +70,13 @@
                             <b>-</b> Пиши факты о себе
                             <b-button type="is-text" @click="addFact">
                                 <span class="example material-icons blue">add_circle</span>
-                            </b-button> <br>
+                            </b-button>
+                            <br>
                             <b>-</b> Посмотри список похожих на тебя людей и напиши кому-нибудь
                             <b-button type="is-text" @click="mates">
                                 <span class="example material-icons green">group</span>
-                            </b-button>                                        </div>
+                            </b-button>
+                        </div>
                     </div>
                 </b-collapse>
             </div>
