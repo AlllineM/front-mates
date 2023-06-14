@@ -1,27 +1,27 @@
 <template>
-  <div id="my-reactions">
-    <div class="box">
-      <div class="title">Мои оценки:</div>
-      <div class="container my-reactions">
-        <div class="box" v-for="fact in facts">
-          <div class="columns is-mobile">
-            <div class="column is-four-fifths">{{ fact.body }}</div>
-            <div class="column is-one-fifth">
-              <span v-if="fact.status == 'skip'" class="material-icons blue">skip_next</span>
-              <span v-else-if="fact.status == 'like'" class="material-icons green">thumb_up</span>
-              <span v-else-if="fact.status == 'same'" class="material-icons gold">star</span>
-              <span v-else-if="fact.status == 'dislike'" class="material-icons red">thumb_down</span>
+    <div id="my-reactions">
+        <div class="box">
+            <div class="title">Мои оценки:</div>
+            <div class="container my-reactions">
+                <div class="box" v-for="fact in facts">
+                    <div class="columns is-mobile">
+                        <div class="column is-four-fifths">{{ fact.body }}</div>
+                        <div class="column is-one-fifth">
+                            <span v-if="fact.status == 'skip'" class="material-icons blue">skip_next</span>
+                            <span v-else-if="fact.status == 'like'" class="material-icons green">thumb_up</span>
+                            <span v-else-if="fact.status == 'same'" class="material-icons gold">star</span>
+                            <span v-else-if="fact.status == 'dislike'" class="material-icons red">thumb_down</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
+        <modal v-show="showModal" @close="showModal = false">
+            <div class="content">
+                Факт добавлен
+            </div>
+        </modal>
     </div>
-    <modal v-show="showModal" @close="showModal = false">
-      <div class="content">
-        Факт добавлен
-      </div>
-    </modal>
-  </div>
 </template>
 
 
