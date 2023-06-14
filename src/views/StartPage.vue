@@ -14,13 +14,20 @@
                 </header>
                 <div class="columns is-centered">
                     <div id="fact" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                        <br>
-                        <br>
-                        <br>
-                        <div class="column has-text-centered">
-                            <span>Это факт, который написал о себе другой человек. Поставь оценку</span>
+                        <div class="column has-text-right">
+                            <b-collapse :open="true" aria-id="contentIdForA11y1">
+                                <template #trigger="props">
+                                    <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
+                                        <span class="material-icons grey">help</span>
+                                    </b-button>
+                                </template>
+                                <div class="notification">
+                                    <div class="content">
+                                        <span>Это факт, который написал о себе другой человек. Поставь оценку</span>
+                                    </div>
+                                </div>
+                            </b-collapse>
                         </div>
-                        <br>
                         <div class="container">
                             <div class="columns is-mobile">
                                 <div class="column has-text-centered">
@@ -48,7 +55,6 @@
                                 </div>
                             </div>
                         </div>
-                        <br>
                         <div class="box">
                             <div class="container">
                                 <h4 class="subtitle has-text-centered">{{ fact.body }}</h4>
@@ -57,8 +63,7 @@
 
                         <div class="columns is-mobile">
                             <div class="column has-text-centered is-outlined">
-                                <b-button type="is-primary" class="is-medium" outlined @click="singUp">регистрация
-                                </b-button>
+                                <b-button type="is-primary" class="is-medium" outlined @click="singUp">регистрация</b-button>
                             </div>
                         </div>
                         <div class="columns is-mobile">
@@ -68,17 +73,27 @@
                         </div>
 
                         <div class="columns is-mobile is-centered">
-                            <div class="column is-10-mobile">
-                                <b>Как пользоваться:</b> <br>
-                                <b>-</b> Ставь оценки<br>
-                                <b>-</b> Пиши факты о себе
-                                <b-button type="is-text" @click="addFact">
-                                    <span class="example material-icons blue">add_circle</span>
-                                </b-button> <br>
-                                <b>-</b> Посмотри список мэтчей и напиши кому-нибудь
-                                <b-button type="is-text" @click="mates">
-                                    <span class="example material-icons green">group</span>
-                                </b-button>
+                            <div class="column is-11-mobile">
+                                <b-collapse :open="true" aria-id="contentIdForA11y1">
+                                    <template #trigger="props">
+                                        <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
+                                            <span class="material-icons grey">help</span>
+                                        </b-button>
+                                    </template>
+                                    <div class="notification">
+                                        <div class="content">
+                                            <b>Как пользоваться:</b> <br>
+                                            <b>-</b> Ставь оценки<br>
+                                            <b>-</b> Пиши факты о себе
+                                            <b-button type="is-text" @click="addFact">
+                                                <span class="example material-icons blue">add_circle</span>
+                                            </b-button> <br>
+                                            <b>-</b> Посмотри список похожих на тебя людей и напиши кому-нибудь
+                                            <b-button type="is-text" @click="mates">
+                                                <span class="example material-icons green">group</span>
+                                            </b-button>                                        </div>
+                                    </div>
+                                </b-collapse>
                             </div>
                         </div>
 
@@ -155,7 +170,7 @@ export default {
   },
   methods: {
     mates () {
-      this.text = 'Чтобы посмотреть список похожих на вас людей, нужно зарегистрироваться'
+      this.text = 'Чтобы посмотреть мэтчи, нужно зарегистрироваться'
       this.showHint = true
     },
     addFact () {

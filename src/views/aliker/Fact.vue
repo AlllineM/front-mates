@@ -1,55 +1,91 @@
 <template>
-  <div id="fact" class="fact">
-    <br>
-    <br>
-    <br>
-    <br>
-    <div class="container">
-      <div class="columns is-mobile">
-        <div class="column has-text-centered">
-          <b-button type="is-text" @click="rate('dislike')">
-            <span class="material-icons red">thumb_down</span>
-          </b-button>
+    <div id="fact" class="fact">
+        <div class="column has-text-right">
+            <b-collapse :open="true" aria-id="contentIdForA11y1">
+                <template #trigger="props">
+                    <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
+                        <span class="material-icons grey">help</span>
+                    </b-button>
+                </template>
+                <div class="notification">
+                    <div class="content">
+                        <span>Это факт, который написал о себе другой человек. Поставь оценку</span>
+                    </div>
+                </div>
+            </b-collapse>
+        </div>
+        <div class="container">
+            <div class="columns is-mobile">
+                <div class="column has-text-centered">
+                    <b-button type="is-text" @click="rate('dislike')">
+                        <span class="material-icons red">thumb_down</span>
+                    </b-button>
+                </div>
+
+                <div class="column has-text-centered">
+                    <b-button type="is-text" @click="rate('same')">
+                        <span class="material-icons gold">star</span>
+                    </b-button>
+                </div>
+
+                <div class="column has-text-centered">
+                    <b-button type="is-text" @click="rate('like')">
+                        <span class="material-icons green">thumb_up</span>
+                    </b-button>
+                </div>
+
+                <div class="column has-text-centered">
+                    <b-button type="is-text" @click="rate('skip')">
+                        <span class="material-icons blue">skip_next</span>
+                    </b-button>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="box">
+            <div class="container">
+                <h4 class="subtitle has-text-centered">{{ fact }}</h4>
+            </div>
+        </div>
+        <br>
+
+        <div class="columns is-mobile is-centered">
+            <div class="column is-11-mobile">
+                <b-collapse :open="true" aria-id="contentIdForA11y1">
+                    <template #trigger="props">
+                        <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
+                            <span class="material-icons grey">help</span>
+                        </b-button>
+                    </template>
+                    <div class="notification">
+                        <div class="content">
+                            <b>Как пользоваться:</b> <br>
+                            <b>-</b> Ставь оценки<br>
+                            <b>-</b> Пиши факты о себе
+                            <b-button type="is-text" @click="addFact">
+                                <span class="example material-icons blue">add_circle</span>
+                            </b-button> <br>
+                            <b>-</b> Посмотри список похожих на тебя людей и напиши кому-нибудь
+                            <b-button type="is-text" @click="mates">
+                                <span class="example material-icons green">group</span>
+                            </b-button>                                        </div>
+                    </div>
+                </b-collapse>
+            </div>
         </div>
 
-        <div class="column has-text-centered">
-          <b-button type="is-text" @click="rate('same')">
-            <span class="material-icons gold">star</span>
-          </b-button>
-        </div>
+        <modal v-show="showModal" @close="showModal = false">
+            <div class="content">
+                Наябедничать модератору. Вы уверены?
+                <button class="is-success">Да</button>
+                <button class="is-danger">Нет</button>
+            </div>
+        </modal>
 
-        <div class="column has-text-centered">
-          <b-button type="is-text" @click="rate('like')">
-            <span class="material-icons green">thumb_up</span>
-          </b-button>
-        </div>
-
-        <div class="column has-text-centered">
-          <b-button type="is-text" @click="rate('skip')">
-            <span class="material-icons blue">skip_next</span>
-          </b-button>
-        </div>
-      </div>
+        <modal v-show="showHint" @close="showHint = false">
+            <div class="content">{{ this.text }}</div>
+        </modal>
     </div>
-    <br>
-    <div class="box">
-      <div class="container">
-        <h4 class="subtitle has-text-centered">{{ fact }}</h4>
-      </div>
-    </div>
-
-    <modal v-show="showModal" @close="showModal = false">
-      <div class="content">
-        Наябедничать модератору. Вы уверены?
-        <button class="is-success">Да</button>
-        <button class="is-danger" >Нет</button>
-      </div>
-    </modal>
-
-    <modal v-show="showHint" @close="showHint = false">
-      <div class="content">{{ this.text }}</div>
-    </modal>
-  </div>
 </template>
 
 <script>
@@ -128,6 +164,15 @@
       sentReaction () {
         const str = JSON.stringify(this.postBody)
         this.axios.post(this.url + 'reaction/add', str)
+      },
+      mates () {
+        this.$router.push('mates')
+      },
+      fact () {
+        this.$router.push('fact')
+      },
+      addFact () {
+        this.$router.push('add-fact')
       }
     },
     mounted () {
