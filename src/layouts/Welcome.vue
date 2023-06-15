@@ -1,22 +1,24 @@
 <template>
-  <div id="welcome">
-    <div id="wrapper">
-      <br>
-<br>
-<br>
-<br>
-<br>
-      <div class="columns is-mobile">
-        <div class="column has-text-centered">
-          <span id="name">Aliker</span>
+    <div id="welcome">
+        <div id="wrapper">
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <div class="columns is-mobile">
+                <div class="column has-text-centered">
+                    <span id="name">Алайкер</span>
+                </div>
+            </div>
+            <div class="custom-card columns is-centered">
+                <div class="column is-6-tablet is-4-desktop is-3-widescreen">
+                    <slot/>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="custom-card">
-        <slot/>
-      </div>
+        <footer class="footer"></footer>
     </div>
-    <footer class="footer"></footer>
-  </div>
 </template>
 
 <script>
@@ -26,41 +28,38 @@
 </script>
 
 <style>
-  #logo {
+#logo {
     max-width: 60px;
     height: auto;
     margin-top: 70px;
-  }
-  #name {
+}
+
+#name {
     color: #ff8200;
     font-size: 40px;
-  }
-  html, body, #welcome {
+}
+
+html, body, #welcome {
     height: 100%;
-  }
-  #welcome {
+}
+
+#welcome {
     display: flex;
     flex-direction: column;
     background-image: url("../../static/img/fon.png");
     background-size: cover;
-  }
-  #wrapper {
+}
+
+#wrapper {
     flex: 1 0 auto;
-  }
-  .footer {
+}
+
+.footer {
     flex-shrink: 0;
     padding: 0;
-  }
-  a {
-    color: #ff8200;
-  }
-  a:visited {
-    color: #ff8200;
-  }
-  a:active {
-    color: #ff8200;
-  }
-  .custom-card {
+}
+
+.custom-card {
     padding: 20px;
-  }
+}
 </style>

@@ -1,47 +1,65 @@
 <template>
-  <div id="mates" class="mates">
-    <div class="box columns is-mobile">
-      <div class="column has-text-centered"><b>ник</b></div>
-      <div class="column has-text-centered"><b>рейтинг сходства</b></div>
-    </div>
-    <div class="box" v-for="mate in mates">
-         <div class="columns is-mobile">
-	        <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
-            <span v-if="mate.nick">
-              {{ mate.nick }}
-            </span>
-            <span v-else>
-              Пользователь №{{ mate.user_aliker_id }}
-            </span>
-          </div>
-          <div class="column has-text-centered button is-text" @click="mateCard(mate.user_aliker_id)">
-            {{ mate.rating }}
-          </div>
-          <div v-if="mate.user_aliker_id in cnt" class="column has-text-centered button is-text" @click="showMessages(mate.user_aliker_id)">
-            <span class="material-icons orange">chat</span>
-            {{ cnt[mate.user_aliker_id] }}
-          </div>
-
-          <b-modal :active.sync="isCardModalActive" :width="640" scroll="keep">
-            <div class="modal-card" style="width: auto">
-              <header class="modal-card-head">
-                <p class="modal-card-title">заявка</p>
-              </header>
-              <section class="modal-card-body">
-                Отправить заявку пользователю {{ mateNick }} за 900 монет?
-              </section>
-              <footer class="modal-card-foot">
-                <button class="button" type="button" @click="sendRequest(mateId)">отправить заявку</button>
-                <button class="button" type="button" @click="$parent.close()">отмена</button>
-              </footer>
+    <div id="mates">
+        <div class="box columns is-mobile">
+            <div class="column has-text-centered is-three-quarters">
+                <div class="title">Мэтчи</div>
             </div>
-          </b-modal>
+            <div class="column has-text-right is-one-quarter">
+                <b-button type="is-text" @click="doHint">
+                    <span class="material-icons grey">help</span>
+                </b-button>
+            </div>
         </div>
+        <div class="box columns is-mobile">
+            <div class="column has-text-centered is-one-third"><b>ник</b></div>
+            <div class="column has-text-right is-two-thirds">
+                <b>рейтинг сходства</b>
+            </div>
+        </div>
+        <div v-if="!mates.length" class="box columns is-mobile">
+            <div class="column has-text-centered">
+                У тебя пока нет мэтчей. Чтобы они появились, ставь оценки(минимум 50) и напиши несколько фактов о себе
+            </div>
+        </div>
+        <div id="list-mates">
+            <div class="box" v-for="mate in mates">
+                <div class="columns is-mobile">
+                    <div class="column is-half has-text-left button is-text" @click="mateCard(mate.user_aliker_id, mate.nick)">
+                        <span v-if="mate.nick">
+                          {{ mate.nick }}
+                        </span>
+                        <span v-else>Пользователь №{{ mate.user_aliker_id }}</span>
+                    </div>
+                    <div class="column is-one-quarter has-text-centered button is-text" @click="mateCard(mate.user_aliker_id, mate.nick)">
+                        {{ mate.rating }}
+                    </div>
+                    <div class="column is-one-quarter has-text-centered button is-text" @click="showMessages(mate.user_aliker_id, mate.nick)">
+                        <span class="material-icons orange">chat</span>
+                        <span v-if="mate.user_aliker_id in cnt"> {{ cnt[mate.user_aliker_id] }}</span>
+                    </div>
+
+                    <b-modal :active.sync="isCardModalActive" :width="640" scroll="keep">
+                        <div class="modal-card" style="width: auto">
+                            <header class="modal-card-head">
+                                <p class="modal-card-title">заявка</p>
+                            </header>
+                            <section class="modal-card-body">
+                                Отправить заявку пользователю {{ mateNick }} за 900 монет?
+                            </section>
+                            <footer class="modal-card-foot">
+                                <button class="button" type="button" @click="sendRequest(mateId)">отправить заявку
+                                </button>
+                                <button class="button" type="button" @click="$parent.close()">отмена</button>
+                            </footer>
+                        </div>
+                    </b-modal>
+                </div>
+            </div>
+        </div>
+        <modal v-bind:text="this.text" v-show="showHint" @close="showHint = false">
+            <div class="content">{{ this.text }}</div>
+        </modal>
     </div>
-    <modal v-bind:text="this.text" v-show="showHint" @close="showHint = false">
-      <div class="content">{{ this.text }}</div>
-    </modal>
-  </div>
 </template>
 
 
@@ -90,11 +108,12 @@
             this.showHint = true
           })
       },
-      mateCard (mateId) {
+      mateCard (mateId, mateNick) {
         this.$router.push({
           path: '/mate-card',
           query: {
-            mateId: mateId
+            mateId: mateId,
+            mateNick: mateNick
           }
         })
       },
@@ -105,20 +124,24 @@
             this.cnt = response.data.result
           })
       },
-      showMessages (alikerId) {
+      showMessages (alikerId, mateNick) {
         this.$router.push({
           path: '/messages',
           query: {
-            alikerId: alikerId
+            alikerId: alikerId,
+            mateNick: mateNick
           }
         })
+      },
+      doHint () {
+        this.text = 'Здесь люди, у которых наибольшее сходство с тобой. ' +
+          'Чтобы увидеть, в чем вы совпали, кликни на ник. Для более точных рекомендаций ставь оценки (минимум 50)'
+        this.showHint = true
       }
     },
     mounted () {
       if (this.hints.mates) {
-        this.text = 'Здесь люди, у которых наибольшее сходство с тобой. ' +
-          'Чтобы увидеть факты, которые вам обоим понравились, кликни на ник :)'
-        this.showHint = true
+        this.doHint()
         this.hints.mates = false
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
@@ -127,3 +150,12 @@
     }
   }
 </script>
+<style>
+#mates {
+    overflow-y: scroll
+}
+#list-mates {
+    max-height: 500px;
+    overflow-y: auto;
+}
+</style>

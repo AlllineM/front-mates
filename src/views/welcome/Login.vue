@@ -1,35 +1,46 @@
 <template>
-  <section>
-      <div class="container">
-        <form v-on:submit.prevent="reg" novalidate>
-          <div v-if="error" class="alert alert-danger">{{error}}</div>
-          <b-field label="email *">
-              <b-input type="email" v-model="email" @blur="$v.email.$touch()"></b-input>
-              <div v-if="$v.email.$error" class="alert alert-danger">
-                <template v-if="!$v.email.email">
-                  Введите валидный email
-                </template>
-                <template v-else>
-                  Это поле обзятельно
-                </template>
-              </div>
-          </b-field>
+    <section>
+        <div class="container">
+            <form v-on:submit.prevent="reg" novalidate>
+                <div v-if="error" class="alert alert-danger">{{ error }}</div>
+                <b-field label="email *">
+                    <b-input type="email" v-model="email" @blur="$v.email.$touch()"></b-input>
+                    <div v-if="$v.email.$error" class="alert alert-danger">
+                        <template v-if="!$v.email.email">
+                            Введите валидный email
+                        </template>
+                        <template v-else>
+                            Это поле обзятельно
+                        </template>
+                    </div>
+                </b-field>
 
-          <b-field label="пароль *">
-            <b-input type="password" v-model="password" maxlength="20"></b-input>
-          </b-field>
-          <b-field>
-            <b-input type="hidden" v-model="csrf_token"></b-input>
-          </b-field>
-          <div class="buttons">
-            <b-button type="is-primary" outlined @click="singIn" :disabled="$v.$invalid">войти</b-button>
-            <span>нет аккаунта?</span>
-            <b-button type="is-text" @click="reg">зарегистрироваться</b-button>
-          </div>
-        </form>
-      </div>
-    <modal v-bind:text="this.text" v-show="showModal" @close="showModal = false"></modal>
-  </section>
+                <b-field label="пароль *">
+                    <b-input type="password" v-model="password" maxlength="20"></b-input>
+                </b-field>
+                <b-field>
+                    <b-input type="hidden" v-model="csrf_token"></b-input>
+                </b-field>
+                <div class="columns">
+                    <div class="column">
+                        <b-button type="is-primary" outlined @click="singIn" :disabled="$v.$invalid">войти</b-button>
+                    </div>
+                </div>
+                <br>
+                <div class="columns">
+                    <div class="column">
+                        <span>нет аккаунта?</span>
+                    </div>
+                </div>
+                <div class="columns">
+                    <div class="column">
+                        <b-button type="is-primary" outlined @click="reg">зарегистрироваться</b-button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <modal v-bind:text="this.text" v-show="showModal" @close="showModal = false"></modal>
+    </section>
 </template>
 
 <script>

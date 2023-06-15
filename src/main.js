@@ -20,6 +20,8 @@ import ModalComponent from './components/Modal'
 import ButtonComponent from './components/ButtonComponent.vue'
 import UnreadMessage from './components/UnreadMessage.vue'
 
+localStorage.setItem('url', 'http://localhost:7777/api/v.0/')
+
 Vue.component('welcome-layout', WelcomeLayout)
 Vue.component('aliker-layout', AlikerLayout)
 Vue.component('empty-layout', EmptyLayout)
@@ -46,4 +48,3 @@ const token = localStorage.getItem('token')
 if (token) {
   Vue.prototype.$axios.defaults.headers.common['Authorization'] = token
 }
-localStorage.setItem('url', 'https://aliker.ru/api/v.0/')

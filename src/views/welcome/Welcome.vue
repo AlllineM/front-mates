@@ -1,21 +1,17 @@
 <template>
-  <div class="container">
-    <br><br><br>
-    <div class="columns is-mobile">
-      <div class="column has-text-centered">
-        <span>
-          <a @click="singUp">регистрация</a>
-        </span>
-      </div>
+    <div class="container">
+        <br><br><br>
+        <div class="columns is-mobile">
+            <div class="column has-text-centered is-outlined">
+                <b-button type="is-primary" class="is-medium" outlined @click="singUp">регистрация</b-button>
+            </div>
+        </div>
+        <div class="columns is-mobile">
+            <div class="column has-text-centered">
+                <b-button type="is-primary" class="is-medium" outlined @click="singIn">вход</b-button>
+            </div>
+        </div>
     </div>
-    <div class="columns is-mobile">
-      <div class="column has-text-centered">
-          <span>
-            <a @click="singIn">вход</a>
-          </span>
-      </div>
-    </div>
-  </div>
 </template>
 
 <script>
@@ -31,3 +27,17 @@ export default {
 }
 </script>
 
+<style>
+a {
+    color: #ff8200;
+    font-size: 25px;
+}
+
+a:visited {
+    color: #ff8200;
+}
+
+a:active {
+    color: #ff8200;
+}
+</style>

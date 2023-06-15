@@ -1,29 +1,45 @@
 <template>
-  <section>
-    <div class="box">
-      <div class="title">Профиль</div>
-      <div class="container">
+    <section>
         <div class="box">
-          <div class="columns is-mobile">
-            <div class="column is-half">id:</div>
-            <div class="column is-half">{{ id }}</div>
-          </div>
-          <div class="columns is-mobile">
-            <div class="column is-half">email:</div>
-            <div class="column is-half">{{ email }}</div>
-          </div>
-        </div>
+            <div class="title">Профиль</div>
+            <div class="container">
+                <div class="box">
+                    <div class="columns is-mobile">
+                        <div class="column is-half">id:</div>
+                        <div class="column is-half">{{ id }}</div>
+                    </div>
+                    <div class="columns is-mobile">
+                        <div class="column is-half">email:</div>
+                        <div class="column is-half">{{ email }}</div>
+                    </div>
+                </div>
 
-        <div class="box">
-          <button-component><span @click="mates()">рекомендации</span></button-component>
-          <button-component><span @click="myFacts()">мои факты</span></button-component>
-          <button-component><span @click="myReactions()">мои оценки</span></button-component>
-        </div>
+                <div class="box">
+                    <div class="column has-text-centered">
+                        <b-button type="is-text" @click="mates()">
+                            <span>рекомендации</span>
+                        </b-button>
+                    </div>
+                    <div class="column has-text-centered">
+                        <b-button type="is-text" @click="myFacts">
+                            <span>мои факты</span>
+                        </b-button>
+                    </div>
+                    <div class="column has-text-centered">
+                        <b-button type="is-text" @click="myReactions">
+                            <span>мои оценки</span>
+                        </b-button>
+                    </div>
+                </div>
 
-        <button-component><span class="material-icons blue" @click="logout()">logout</span></button-component>
-      </div>
-    </div>
-  </section>
+                <div class="column has-text-centered">
+                    <b-button type="is-text" @click="logout()">
+                        <span class="material-icons blue">logout</span>
+                    </b-button>
+                </div>
+            </div>
+        </div>
+    </section>
 </template>
 
 <script>
