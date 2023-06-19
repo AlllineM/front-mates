@@ -285,11 +285,22 @@ export default {
             this.fact = 'Что-то пошло не так. Перезагрузите страницу'
           }
         })
+    },
+    onTelegramAuth (user) {
+      alert('Logged in as ' + user.first_name + ' ' + user.last_name + ' (' + user.id + (user.username ? ', @' + user.username : '') + ')')
     }
   },
   mounted () {
     this.setHints()
     this.getFirstFacts()
+    let recaptchaScript = document.createElement('script')
+    recaptchaScript.setAttribute('src', 'https://telegram.org/js/telegram-widget.js?22')
+    recaptchaScript.setAttribute('data-telegram-login', 'AlikerRu_bot')
+    recaptchaScript.setAttribute('data-size', 'medium')
+    recaptchaScript.setAttribute('data-onauth', 'onTelegramAuth(user)')
+    recaptchaScript.setAttribute('data-request-access', 'write')
+    document.head.appendChild(recaptchaScript)
+    console.log(recaptchaScript)
   }
 }
 </script>
