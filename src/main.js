@@ -19,6 +19,7 @@ import EmptyLayout from './layouts/Empty.vue'
 import ModalComponent from './components/Modal'
 import ButtonComponent from './components/ButtonComponent.vue'
 import UnreadMessage from './components/UnreadMessage.vue'
+import TelegramLoginComponent from './components/TelegramLoginComponent.vue'
 
 localStorage.setItem('url', 'https://aliker.ru/api/v.0/')
 
@@ -28,6 +29,7 @@ Vue.component('empty-layout', EmptyLayout)
 
 Vue.component('modal', ModalComponent)
 Vue.component('button-component', ButtonComponent)
+Vue.component('telegram-login', TelegramLoginComponent)
 Vue.component('unread-message', UnreadMessage)
 
 Vue.use(Buefy)
