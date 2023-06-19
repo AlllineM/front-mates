@@ -38,7 +38,7 @@ export default {
   },
   methods: {
     getAllMine () {
-      this.axios.get('http://localhost:7777/api/v.1/crm/fact/get/new')
+      this.axios.get('https://aliker.ru/api/v.1/crm/fact/get/new')
         .then((response) => {
           this.facts = response.data.result
           console.log(this.facts)
