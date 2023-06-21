@@ -284,6 +284,10 @@ export default {
 </script>
 
 <style>
+html, body, #start-page, #background{
+    height: 100%;
+}
+
 #start-page {
     background-image: url("../../static/img/fon.png");
 }

@@ -86,6 +86,10 @@
 </script>
 
 <style>
+html, body, #aliker, #background{
+    height: 100%;
+}
+
 #aliker {
     background-image: url("../../static/img/fon.png");
 }
