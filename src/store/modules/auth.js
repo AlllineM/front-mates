@@ -5,11 +5,11 @@ const state = {
   balance: 0,
   status: '',
   token: localStorage.getItem('token') || '',
-  telegramToken: cookie.get('MOCKSESSID') || ''
+  telegramToken: cookie.get('stel_token') || ''
 }
 
 const getters = {
-  isLoggedIn: state => !!state.token || !!state.telegramToken,
+  isLoggedIn: state => !!state.token,
   authStatus: state => state.status
 }
 
@@ -33,10 +33,6 @@ const mutations = {
   LOGOUT (state) {
     state.status = ''
     state.token = ''
-  },
-  LOGOUT_TELEGRAM (state) {
-    state.status = ''
-    state.telegramToken = ''
   }
 }
 
@@ -105,18 +101,10 @@ const actions = {
   },
   logout ({commit}) {
     return new Promise((resolve, reject) => {
-      if (state.token) {
-        commit('LOGOUT')
-        localStorage.removeItem('token')
-        delete axios.defaults.headers.common['Authorization']
-        resolve()
-      }
-      if (state.telegramToken) {
-        commit('LOGOUT_TELEGRAM')
-        cookie.remove('MOCKSESSID', {path: '/', domain: '.localhost'})
-        delete axios.defaults.headers.common['Authorization']
-        resolve()
-      }
+      commit('LOGOUT')
+      localStorage.removeItem('token')
+      delete axios.defaults.headers.common['Authorization']
+      resolve()
     })
   }
 }
