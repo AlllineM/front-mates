@@ -72,7 +72,6 @@
                             <div class="column has-text-left">
                                 <b-button type="is-primary" class="is-medium" outlined @click="singIn">вход</b-button>
                             </div>
-                            <div class="column has-text-left"><telegram-login></telegram-login></div>
                         </div>
 
                         <div class="columns is-mobile is-centered">
