@@ -1,5 +1,4 @@
 import axios from 'axios'
-import store from '../index'
 import cookie from 'vue-cookies'
 
 const state = {
@@ -10,7 +9,7 @@ const state = {
 }
 
 const getters = {
-  isLoggedIn: state => !!state.token,
+  isLoggedIn: state => !!state.token || !!state.telegramToken,
   authStatus: state => state.status
 }
 
@@ -25,17 +24,19 @@ const mutations = {
     state.status = 'loading'
   },
   AUTH_SUCCESS (state, token) {
-    console.log('qq')
     state.status = 'success'
     state.token = token
-    console.log(store.getters.isLoggedIn)
   },
   auth_error (state) {
     state.status = 'error'
   },
-  logout (state) {
+  LOGOUT (state) {
     state.status = ''
     state.token = ''
+  },
+  LOGOUT_TELEGRAM (state) {
+    state.status = ''
+    state.telegramToken = ''
   }
 }
 
@@ -86,10 +87,18 @@ const actions = {
   },
   logout ({commit}) {
     return new Promise((resolve, reject) => {
-      commit('logout')
-      localStorage.removeItem('token')
-      delete axios.defaults.headers.common['Authorization']
-      resolve()
+      if (state.token) {
+        commit('LOGOUT')
+        localStorage.removeItem('token')
+        delete axios.defaults.headers.common['Authorization']
+        resolve()
+      }
+      if (state.telegramToken) {
+        commit('LOGOUT_TELEGRAM')
+        cookie.remove('MOCKSESSID', {path: '/', domain: '.localhost'})
+        delete axios.defaults.headers.common['Authorization']
+        resolve()
+      }
     })
   }
 }
