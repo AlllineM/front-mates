@@ -85,6 +85,24 @@ const actions = {
         })
     })
   },
+  loginFromTelegram ({commit}, data) {
+    return new Promise((resolve, reject) => {
+      axios
+        .post(localStorage.getItem('url') + 'user/telegram-login', data)
+        .then(response => {
+          const token = response.data.result.token
+          localStorage.setItem('token', token)
+          axios.defaults.headers.common['Authorization'] = token
+          commit('AUTH_SUCCESS', token)
+          resolve(response)
+        })
+        .catch(err => {
+          commit('AUTH_ERROR', err)
+          localStorage.removeItem('token')
+          reject(err)
+        })
+    })
+  },
   logout ({commit}) {
     return new Promise((resolve, reject) => {
       if (state.token) {
