@@ -27,7 +27,7 @@ const mutations = {
     state.status = 'success'
     state.token = token
   },
-  auth_error (state) {
+  AUTH_ERROR (state) {
     state.status = 'error'
   },
   LOGOUT (state) {
@@ -61,7 +61,7 @@ const actions = {
           resolve(response)
         })
         .catch(err => {
-          commit('auth_error', err)
+          commit('AUTH_ERROR', err)
           localStorage.removeItem('token')
           reject(err)
         })
@@ -79,7 +79,7 @@ const actions = {
           resolve(response)
         })
         .catch(err => {
-          commit('auth_error', err)
+          commit('AUTH_ERROR', err)
           localStorage.removeItem('token')
           reject(err)
         })
