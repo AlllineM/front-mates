@@ -1,19 +1,93 @@
 <template>
     <div id="start-page" class="columns is-centered">
         <div id="background" class="column is-10-tablet is-8-desktop is-7-widescreen">
-            <div id="wrapper">
-                <header>
-                    <b-navbar type="is-light">
-                        <template slot="brand">
-                            <b-navbar-item @click=profile()>
-                                <span class="material-icons green">person <button-component text="профиль"></button-component></span>
-                            </b-navbar-item>
-                        </template>
-                    </b-navbar>
-                </header>
-                <div class="columns is-centered">
-                    <div id="fact" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                        <div class="column has-text-right">
+            <header id="header">
+                <b-navbar type="is-dark" class="is-centered">
+                    <template slot="brand">
+                        <b-navbar-item @click="fact">
+                            <span class="material-icons">home <button-component text="домой"></button-component></span>
+                        </b-navbar-item>
+                        <b-navbar-item @click="mates">
+                            <span class="material-icons green">group <button-component text="мэтчи"></button-component></span>
+                        </b-navbar-item>
+                        <b-navbar-item @click="addFact">
+                            <span class="material-icons">add_circle <button-component text="добавить факт"></button-component></span>
+                        </b-navbar-item>
+
+                        <b-navbar-item tag="router-link" :to="{ path: '/mates' }">
+                            <span class="material-icons">chat  <button-component text="сообщения"></button-component></span>
+                        </b-navbar-item>
+                        <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
+                            <span class="material-icons">person <button-component text="профиль"></button-component></span>
+                        </b-navbar-item>
+                    </template>
+                </b-navbar>
+            </header>
+            <div id="main-content" class="columns is-centered">
+                <div id="fact" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
+                    <div class="column has-text-right">
+                        <b-collapse :open="true" aria-id="contentIdForA11y1">
+                            <template #trigger="props">
+                                <b-button type="is-text" aria-controls="contentIdForA11y1"
+                                          :aria-expanded="props.open">
+                                    <span class="material-icons grey">
+                                        <span v-if="props.open">close</span>
+                                        <span v-else>help</span>
+                                    </span>
+                                </b-button>
+                            </template>
+                            <div class="notification">
+                                <div class="content">
+                                    <span>Это факт, который написал о себе другой человек. Поставь оценку</span>
+                                </div>
+                            </div>
+                        </b-collapse>
+                    </div>
+                    <div class="container">
+                        <div class="columns is-mobile">
+                            <div class="column has-text-centered">
+                                <b-button type="is-text" @click="rate('dislike')">
+                                    <span class="material-icons red">thumb_down</span>
+                                </b-button>
+                            </div>
+
+                            <div class="column has-text-centered">
+                                <b-button type="is-text" @click="rate('same')">
+                                    <span class="material-icons gold">star</span>
+                                </b-button>
+                            </div>
+
+                            <div class="column has-text-centered">
+                                <b-button type="is-text" @click="rate('like')">
+                                    <span class="material-icons green">thumb_up</span>
+                                </b-button>
+                            </div>
+
+                            <div class="column has-text-centered">
+                                <b-button type="is-text" @click="rate('skip')">
+                                    <span class="material-icons blue">skip_next</span>
+                                </b-button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="container">
+                            <h4 class="subtitle has-text-centered">{{ fact.body }}</h4>
+                        </div>
+                    </div>
+
+                    <div class="columns is-mobile">
+                        <div class="column has-text-right is-outlined">
+                            <b-button type="is-success" class="is-medium" outlined @click="singUp">регистрация
+                            </b-button>
+                        </div>
+                        <div class="column has-text-left">
+                            <b-button type="is-success" class="is-medium" outlined @click="singIn">вход</b-button>
+                        </div>
+                    </div>
+
+                    <div class="columns is-mobile is-centered">
+                        <div class="column is-11-mobile">
                             <b-collapse :open="true" aria-id="contentIdForA11y1">
                                 <template #trigger="props">
                                     <b-button type="is-text" aria-controls="contentIdForA11y1"
@@ -26,148 +100,56 @@
                                 </template>
                                 <div class="notification">
                                     <div class="content">
-                                        <span>Это факт, который написал о себе другой человек. Поставь оценку</span>
+                                        <b>Как пользоваться:</b> <br>
+                                        <b-button class="hint-button" type="is-text" @click="mates">
+                                            <span class="material-icons green">group</span>
+                                        </b-button>
+                                        - это мэтчи. Т.е список похожих на тебя людей. Ты можешь им
+                                        написать.<br><br>
+                                        <b>Чтобы мэтчи были точнее:</b><br>
+                                        <b>-</b> Ставь больше оценок<br>
+                                        <b>-</b> Пиши факты о себе
+                                        <b-button class="hint-button" type="is-text" @click="addFact">
+                                            <span class="material-icons">add_circle</span>
+                                        </b-button>
                                     </div>
                                 </div>
                             </b-collapse>
                         </div>
-                        <div class="container">
-                            <div class="columns is-mobile">
-                                <div class="column has-text-centered">
-                                    <b-button type="is-text" @click="rate('dislike')">
-                                        <span class="material-icons red">thumb_down</span>
-                                    </b-button>
-                                </div>
-
-                                <div class="column has-text-centered">
-                                    <b-button type="is-text" @click="rate('same')">
-                                        <span class="material-icons gold">star</span>
-                                    </b-button>
-                                </div>
-
-                                <div class="column has-text-centered">
-                                    <b-button type="is-text" @click="rate('like')">
-                                        <span class="material-icons green">thumb_up</span>
-                                    </b-button>
-                                </div>
-
-                                <div class="column has-text-centered">
-                                    <b-button type="is-text" @click="rate('skip')">
-                                        <span class="material-icons blue">skip_next</span>
-                                    </b-button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box">
-                            <div class="container">
-                                <h4 class="subtitle has-text-centered">{{ fact.body }}</h4>
-                            </div>
-                        </div>
-
-                        <div class="columns is-mobile">
-                            <div class="column has-text-right is-outlined">
-                                <b-button type="is-primary" class="is-medium" outlined @click="singUp">регистрация
-                                </b-button>
-                            </div>
-                            <div class="column has-text-left">
-                                <b-button type="is-primary" class="is-medium" outlined @click="singIn">вход</b-button>
-                            </div>
-                        </div>
-
-                        <div class="columns is-mobile is-centered">
-                            <div class="column is-11-mobile">
-                                <b-collapse :open="true" aria-id="contentIdForA11y1">
-                                    <template #trigger="props">
-                                        <b-button type="is-text" aria-controls="contentIdForA11y1"
-                                                  :aria-expanded="props.open">
-                                            <span class="material-icons grey">
-                                                <span v-if="props.open">close</span>
-                                                <span v-else>help</span>
-                                            </span>
-                                        </b-button>
-                                    </template>
-                                    <div class="notification">
-                                        <div class="content">
-                                            <b>Как пользоваться:</b> <br>
-                                            <b-button class="hint-button" type="is-text" @click="mates">
-                                                <span class="material-icons green">group</span>
-                                            </b-button>
-                                            - это мэтчи. Т.е список похожих на тебя людей. Ты можешь им
-                                            написать.<br><br>
-                                            <b>Чтобы мэтчи были точнее:</b><br>
-                                            <b>-</b> Ставь больше оценок<br>
-                                            <b>-</b> Пиши факты о себе
-                                            <b-button class="hint-button" type="is-text" @click="addFact">
-                                                <span class="material-icons">add_circle</span>
-                                            </b-button>
-                                        </div>
-                                    </div>
-                                </b-collapse>
-                            </div>
-                        </div>
-                        <div class="columns is-mobile is-centered">
-                            <div class="column is-11-mobile">
-                                <b-collapse :open="false" aria-id="contentIdForA11y1">
-                                    <template #trigger="props">
-                                        <b-button type="is-text" aria-controls="contentIdForA11y1"
-                                                  :aria-expanded="props.open">
-                                            <span class="material-icons grey">
-                                                <span v-if="props.open">close</span>
-                                                <span v-else>help</span>
-                                            </span>
-                                        </b-button>
-                                    </template>
-                                    <div class="notification">
-                                        <div class="content">
-                                            <span class="hint-icon material-icons red">thumb_down</span>
-                                            <span>{{ this.rateData.dislike.hintText }}</span><br>
-                                            <span class="hint-icon material-icons gold">star</span>
-                                            <span>{{ this.rateData.same.hintText }}</span><br>
-                                            <span class="hint-icon material-icons green">thumb_up</span>
-                                            <span>{{ this.rateData.like.hintText }}</span><br>
-                                            <span class="hint-icon material-icons blue">skip_next</span>
-                                            <span>{{ this.rateData.skip.hintText }}</span><br>
-                                        </div>
-                                    </div>
-                                </b-collapse>
-                            </div>
-                        </div>
-
-                        <modal v-show="showHint" @close="showHint = false">
-                            <div class="content" v-html="this.text"></div>
-                        </modal>
                     </div>
+                    <div class="columns is-mobile is-centered">
+                        <div class="column is-11-mobile">
+                            <b-collapse :open="false" aria-id="contentIdForA11y1">
+                                <template #trigger="props">
+                                    <b-button type="is-text" aria-controls="contentIdForA11y1"
+                                              :aria-expanded="props.open">
+                                        <span class="material-icons grey">
+                                            <span v-if="props.open">close</span>
+                                            <span v-else>help</span>
+                                        </span>
+                                    </b-button>
+                                </template>
+                                <div class="notification">
+                                    <div class="content">
+                                        <span class="hint-icon material-icons red">thumb_down</span>
+                                        <span>{{ this.rateData.dislike.hintText }}</span><br>
+                                        <span class="hint-icon material-icons gold">star</span>
+                                        <span>{{ this.rateData.same.hintText }}</span><br>
+                                        <span class="hint-icon material-icons green">thumb_up</span>
+                                        <span>{{ this.rateData.like.hintText }}</span><br>
+                                        <span class="hint-icon material-icons blue">skip_next</span>
+                                        <span>{{ this.rateData.skip.hintText }}</span><br>
+                                    </div>
+                                </div>
+                            </b-collapse>
+                        </div>
+                    </div>
+
+                    <modal v-show="showHint" @close="showHint = false">
+                        <div class="content" v-html="this.text"></div>
+                    </modal>
                 </div>
             </div>
-            <footer class="footer">
-                <div class="container">
-                    <div class="columns is-mobile">
-                        <div class="column has-text-centered">
-                            <b-button type="is-text" @click="fact">
-                              <span class="material-icons blue">
-                                  home <button-component text="домой"></button-component>
-                            </span>
-                            </b-button>
-                        </div>
-
-                        <div class="column has-text-centered">
-                            <b-button type="is-text" @click="mates">
-                               <span class="material-icons green">
-                                  group <button-component text="мэтчи"></button-component>
-                              </span>
-                            </b-button>
-                        </div>
-
-                        <div class="column has-text-centered">
-                            <b-button type="is-text" @click="addFact">
-                                <span class="material-icons blue">
-                                    add_circle <button-component text="добавить факт"></button-component>
-                                </span>
-                            </b-button>
-                        </div>
-                    </div>
-                </div>
-            </footer>
         </div>
     </div>
 </template>
@@ -284,38 +266,30 @@ export default {
             this.fact = 'Что-то пошло не так. Перезагрузите страницу'
           }
         })
+    },
+    calculateScreenHeight () {
+      let mainContent = document.getElementById('main-content')
+      let screenHeight = window.innerHeight
+      let headerHeight = document.getElementById('header').offsetHeight
+      mainContent.style['max-height'] = (screenHeight - headerHeight) + 'px'
+      mainContent.style['overflow-y'] = 'auto'
     }
   },
   mounted () {
     this.setHints()
     this.getFirstFacts()
+    this.calculateScreenHeight()
   }
 }
 </script>
 
 <style>
-html, body, #start-page, #background, #empty-layout {
-    height: 100%;
-}
-
 #start-page {
     background-image: url("../../static/img/fon.png");
 }
 
 #background {
     background: white;
-    display: flex;
-    flex-direction: column;
-}
-
-#wrapper {
-    flex: 1 0 auto;
-}
-
-.footer {
-    flex-shrink: 0;
-    padding: 1.3rem;
-    background-color: #f5f5f5;
 }
 
 .navbar-burger {

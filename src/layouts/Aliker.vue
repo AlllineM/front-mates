@@ -86,11 +86,6 @@
 </script>
 
 <style>
-#main-content {
-    max-height: 500px;
-    overflow-y: auto;
-}
-
 #aliker {
     background-image: url("../../static/img/fon.png");
 }
