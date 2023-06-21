@@ -5,20 +5,20 @@
                 <b-navbar type="is-light" class="is-centered">
                     <template slot="brand">
                         <b-navbar-item @click="fact">
-                            <span class="material-icons blue">home <button-component text="домой"></button-component></span>
+                            <span class="material-icons">home <button-component text="домой"></button-component></span>
                         </b-navbar-item>
                         <b-navbar-item @click="mates">
                             <span class="material-icons green">group <button-component text="мэтчи"></button-component></span>
                         </b-navbar-item>
                         <b-navbar-item @click="addFact">
-                            <span class="material-icons blue">add_circle <button-component text="добавить факт"></button-component></span>
+                            <span class="material-icons">add_circle <button-component text="добавить факт"></button-component></span>
                         </b-navbar-item>
 
                         <b-navbar-item tag="router-link" :to="{ path: '/mates' }">
-                            <unread-message></unread-message>  <button-component text="сообщения"></button-component></span>
+                            <span class="material-icons">chat  <button-component text="сообщения"></button-component></span>
                         </b-navbar-item>
                         <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
-                            <span class="material-icons green">person <button-component text="профиль"></button-component></span>
+                            <span class="material-icons">person <button-component text="профиль"></button-component></span>
                         </b-navbar-item>
                     </template>
                 </b-navbar>

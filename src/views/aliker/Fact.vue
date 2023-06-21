@@ -57,7 +57,7 @@
                             <b>-</b> Ставь больше оценок<br>
                             <b>-</b> Пиши факты о себе
                             <b-button class="hint-button" type="is-text" @click="addFact">
-                                <span class="material-icons blue">add_circle</span>
+                                <span class="material-icons">add_circle</span>
                             </b-button>
                         </div>
                     </div>
