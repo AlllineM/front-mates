@@ -1,5 +1,5 @@
 <template>
-    <span v-if="notMobile" class="is-family-primary has-text-dark is-size-5">{{text}}</span>
+    <span v-if="notMobile" class="is-family-primary is-size-5">{{text}}</span>
 </template>
 
 

@@ -2,7 +2,7 @@
     <div id="aliker" class="columns is-centered">
         <div id="background" class="column is-10-tablet is-8-desktop is-7-widescreen">
             <header>
-                <b-navbar type="is-light" class="is-centered">
+                <b-navbar type="is-dark" class="is-centered">
                     <template slot="brand">
                         <b-navbar-item @click="fact">
                             <span class="material-icons">home <button-component text="домой"></button-component></span>
@@ -23,7 +23,7 @@
                     </template>
                 </b-navbar>
             </header>
-            <div class="columns is-centered">
+            <div id="main-content" class="columns is-centered">
                 <div class="column is-6-tablet is-6-desktop is-6-widescreen">
                     <div id="telegram-push-hint" class="has-background-danger-light box has-text-centered">
                         <span>
@@ -33,9 +33,7 @@
                             <a class="button is-link" href="https://t.me/AlikerRu_bot?start">подключить уведомления</a>
                         </span>
                     </div>
-                    <div id="main-content">
-                        <slot></slot>
-                    </div>
+                    <slot></slot>
                 </div>
             </div>
         </div>
@@ -83,6 +81,11 @@
 </script>
 
 <style>
+#main-content {
+    max-height: 700px;
+    overflow-y: auto;
+}
+
 #aliker {
     background-image: url("../../static/img/fon.png");
 }
