@@ -1,10 +1,12 @@
 import axios from 'axios'
 import store from '../index'
+import cookie from 'vue-cookies'
 
 const state = {
   balance: 0,
   status: '',
-  token: localStorage.getItem('token') || ''
+  token: localStorage.getItem('token') || '',
+  telegramToken: cookie.get('MOCKSESSID') || ''
 }
 
 const getters = {
