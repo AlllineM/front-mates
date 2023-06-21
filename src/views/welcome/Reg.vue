@@ -104,15 +104,6 @@
             this.showModal = true
           })
       }
-    },
-    mounted () {
-      if (this.hints.reg) {
-        this.text = 'Если вам кто-то напишет, уведомление придет на почту. ' +
-            'Указывайте реальный email'
-        this.showHint = true
-        this.hints.reg = false
-        localStorage.setItem('hints', JSON.stringify(this.hints))
-      }
     }
   }
 </script>

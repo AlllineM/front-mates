@@ -16,6 +16,14 @@
                 </header>
                 <div class="columns is-centered">
                     <div class="column is-6-tablet is-6-desktop is-6-widescreen">
+                        <div class="has-background-danger-light box has-text-centered">
+                            <span>
+                                Если тебе кто-то напишет, уведомление придет в телеграм.
+                                (Пока они работают только через телегу)
+                                <br>
+                                <a class="button is-link" href="https://t.me/AlikerRu_bot?start">подключить уведомления</a>
+                            </span>
+                        </div>
                         <slot></slot>
                     </div>
                 </div>
@@ -79,6 +87,12 @@
     },
     created () {
       this.$store.dispatch('auth/getBalance')
+    },
+    mounted () {
+      console.log('------------------')
+      let screenHeight = window.innerHeight
+      console.log(screenHeight)
+      console.log('------------------')
     }
   }
 </script>

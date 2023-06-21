@@ -1,22 +1,5 @@
 <template>
     <div id="fact" class="fact">
-        <div class="column has-text-right">
-            <b-collapse :open="true" aria-id="contentIdForA11y1">
-                <template #trigger="props">
-                    <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
-                        <span class="material-icons grey">
-                            <span v-if="props.open">close</span>
-                            <span v-else>help</span>
-                        </span>
-                    </b-button>
-                </template>
-                <div class="notification">
-                    <div class="content">
-                        <span>Это факт, который написал о себе другой человек. Поставь оценку</span>
-                    </div>
-                </div>
-            </b-collapse>
-        </div>
         <div class="container">
             <div class="columns is-mobile">
                 <div class="column has-text-centered">
