@@ -1,7 +1,7 @@
 <template>
     <div id="aliker" class="columns is-centered">
         <div id="background" class="column is-10-tablet is-8-desktop is-7-widescreen">
-            <header>
+            <header id="header">
                 <b-navbar type="is-dark" class="is-centered">
                     <template slot="brand">
                         <b-navbar-item @click="fact">
@@ -23,9 +23,9 @@
                     </template>
                 </b-navbar>
             </header>
-            <div id="main-content" class="columns is-centered">
+            <div id="telegram-push-hint" class="columns is-centered">
                 <div class="column is-6-tablet is-6-desktop is-6-widescreen">
-                    <div id="telegram-push-hint" class="has-background-danger-light box has-text-centered">
+                    <div class="has-background-danger-light box has-text-centered">
                         <span>
                             Если тебе кто-то напишет, уведомление придет в телеграм.
                             (Пока они работают только через телегу)
@@ -33,6 +33,10 @@
                             <a class="button is-link" href="https://t.me/AlikerRu_bot?start">подключить уведомления</a>
                         </span>
                     </div>
+                </div>
+            </div>
+            <div id="main-content" class="columns is-centered">
+                <div class="column is-6-tablet is-6-desktop is-6-widescreen">
                     <slot></slot>
                 </div>
             </div>
@@ -64,25 +68,26 @@
         this.$router.push('add-fact')
       },
       calculateScreenHeight () {
-        let screenHeight = window.innerHeight
         let mainContent = document.getElementById('main-content')
-        let footerHeight = document.getElementById('footer').offsetHeight
+        let screenHeight = window.innerHeight
+        let headerHeight = document.getElementById('header').offsetHeight
         let telegramPushHintHeight = document.getElementById('telegram-push-hint').offsetHeight
-        console.log(screenHeight - footerHeight - telegramPushHintHeight)
-        mainContent.style['max-height'] = (screenHeight - footerHeight - telegramPushHintHeight) + 'px'
+        mainContent.style['max-height'] = (screenHeight - headerHeight - telegramPushHintHeight) + 'px'
         mainContent.style['overflow-y'] = 'auto'
-        console.log(screenHeight)
       }
     },
     created () {
       this.$store.dispatch('auth/getBalance')
+    },
+    mounted () {
+      this.calculateScreenHeight()
     }
   }
 </script>
 
 <style>
 #main-content {
-    max-height: 700px;
+    max-height: 500px;
     overflow-y: auto;
 }
 
