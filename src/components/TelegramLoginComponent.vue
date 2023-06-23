@@ -24,7 +24,7 @@ export default {
     recaptchaScript.setAttribute('src', 'https://telegram.org/js/telegram-widget.js?22')
     recaptchaScript.setAttribute('data-telegram-login', 'AlikerRu_bot')
     recaptchaScript.setAttribute('data-size', 'medium')
-    recaptchaScript.setAttribute('data-onauth', 'onTelegramAuth(user)')
+    recaptchaScript.setAttribute('data-auth-url', 'https://aliker.ru/api/v.0/user/telegram/login')
     recaptchaScript.setAttribute('data-request-access', 'write')
     telegram.appendChild(recaptchaScript)
   }

@@ -77,13 +77,15 @@
                     </div>
 
                     <div class="columns is-mobile">
-                        <div class="column is-one-third has-text-right is-outlined">
+                        <div class="column has-text-centered is-outlined">
                             <telegram-login></telegram-login>
                         </div>
-                        <div class="column is-one-third has-text-right is-outlined">
+                    </div>
+                    <div class="columns is-mobile">
+                        <div class="column has-text-right is-outlined">
                             <b-button type="is-success" outlined @click="singUp">регистрация</b-button>
                         </div>
-                        <div class="column is-one-third has-text-left">
+                        <div class="column has-text-left">
                             <b-button type="is-success" outlined @click="singIn">вход</b-button>
                         </div>
                     </div>
