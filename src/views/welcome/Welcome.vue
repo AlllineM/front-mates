@@ -3,6 +3,16 @@
         <br><br><br>
         <div class="columns is-mobile">
             <div class="column has-text-centered is-outlined">
+                <telegram-login></telegram-login>
+            </div>
+        </div>
+        <div class="columns is-mobile">
+            <div class="column has-text-centered is-outlined">
+                <span>Уведомления о личных сообщениях пока работают только через телеграм, так что лучше регаться через него :)</span>
+            </div>
+        </div>
+        <div class="columns is-mobile">
+            <div class="column has-text-centered is-outlined">
                 <b-button type="is-primary" class="is-medium" outlined @click="singUp">регистрация</b-button>
             </div>
         </div>

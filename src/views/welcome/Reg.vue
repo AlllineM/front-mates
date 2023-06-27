@@ -1,5 +1,12 @@
 <template>
     <div class="container">
+        <div class="has-text-centered">
+            <span>(Уведомления о личных сообщениях пока работают только через телеграм, так что лучше регаться через него :) )</span>
+            <telegram-login></telegram-login>
+        </div>
+        <br>
+        <br>
+
         <form v-on:submit.prevent="reg" novalidate>
             <div v-if="error" class="alert alert-danger">{{ error }}</div>
 
@@ -53,6 +60,7 @@
                 </div>
             </div>
         </form>
+
         <modal v-show="showHint" @close="showHint = false">
             <div class="content" v-html="this.text"></div>
         </modal>

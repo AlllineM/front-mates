@@ -23,18 +23,6 @@
                     </template>
                 </b-navbar>
             </header>
-            <div id="telegram-push-hint" class="columns is-centered">
-                <div class="column is-6-tablet is-6-desktop is-6-widescreen">
-                    <div class="has-background-danger-light box has-text-centered">
-                        <span>
-                            Если тебе кто-то напишет, уведомление придет в телеграм.
-                            (Пока они работают только через телегу)
-                            <br>
-                            <a class="button is-link" href="https://t.me/AlikerRu_bot?start">подключить уведомления</a>
-                        </span>
-                    </div>
-                </div>
-            </div>
             <div id="main-content" class="columns is-centered">
                 <div class="column is-6-tablet is-6-desktop is-6-widescreen">
                     <slot></slot>
