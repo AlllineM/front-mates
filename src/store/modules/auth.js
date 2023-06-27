@@ -81,22 +81,20 @@ const actions = {
         })
     })
   },
-  loginFromTelegram ({commit}, data) {
+  telegramLogin ({commit}, data) {
     return new Promise((resolve, reject) => {
-      axios
-        .post(localStorage.getItem('url') + 'user/telegram-login', data)
-        .then(response => {
-          const token = response.data.result.token
-          localStorage.setItem('token', token)
-          axios.defaults.headers.common['Authorization'] = token
-          commit('AUTH_SUCCESS', token)
-          resolve(response)
-        })
-        .catch(err => {
-          commit('AUTH_ERROR', err)
-          localStorage.removeItem('token')
-          reject(err)
-        })
+      let telegramToken = cookie.get('telegram_token')
+      if (telegramToken) {
+        localStorage.setItem('token', telegramToken)
+        axios.defaults.headers.common['Authorization'] = telegramToken
+        commit('AUTH_SUCCESS', telegramToken)
+        resolve()
+      } else {
+        let err = 'ошибка, авторизация через телеграм не пройдена'
+        console.log(err)
+        commit('AUTH_ERROR', err)
+        reject(err)
+      }
     })
   },
   logout ({commit}) {

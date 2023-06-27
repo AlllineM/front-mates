@@ -15,6 +15,7 @@ import Messages from '../views/aliker/Messages'
 import StartPage from '../views/StartPage.vue'
 import MyFacts from '../views/aliker/MyFacts.vue'
 import MyReactions from '../views/aliker/MyReactions.vue'
+import TelegramLogin from '../views/welcome/TelegramLogin.vue'
 
 import Show from '../views/welcome/Show.vue'
 
@@ -45,6 +46,13 @@ const routes = [
   {
     path: '/login',
     component: Login,
+    meta: {
+      layout: 'welcome-layout'
+    }
+  },
+  {
+    path: '/telegram-login',
+    component: TelegramLogin,
     meta: {
       layout: 'welcome-layout'
     }
