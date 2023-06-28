@@ -21,7 +21,7 @@ import ButtonComponent from './components/ButtonComponent.vue'
 import UnreadMessage from './components/UnreadMessage.vue'
 import TelegramLoginComponent from './components/TelegramLoginComponent.vue'
 
-localStorage.setItem('url', 'https://aliker.ru/api/v.0/')
+localStorage.setItem('url', 'http://localhost:7777/api/v.0/')
 
 Vue.component('welcome-layout', WelcomeLayout)
 Vue.component('aliker-layout', AlikerLayout)
