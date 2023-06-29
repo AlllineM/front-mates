@@ -93,8 +93,8 @@
                         <div class="column has-text-centered squashed legal">
                             <span>
                                 продолжая пользоваться сайтом вы соглашаетесь с
-                                <a href="https://aliker.ru/agreement">пользовательским соглашением</a> и
-                                <a href="https://aliker.ru/privacy">политикой конфиденциальности</a>
+                                <a @click="showAgreement">пользовательским соглашением</a> и
+                                <a @click="showPrivacy">политикой конфиденциальности</a>
                             </span>
                         </div>
                     </div>
@@ -161,6 +161,12 @@
                     <modal v-show="showHint" @close="showHint = false">
                         <div class="content" v-html="this.text"></div>
                     </modal>
+                    <modal v-show="showAgreementModal" @close="showAgreementModal = false">
+                        <agreement-component></agreement-component>
+                    </modal>
+                    <modal v-show="showPrivacyModal" @close="showPrivacyModal = false">
+                        <privacy-component></privacy-component>
+                    </modal>
                 </div>
             </div>
         </div>
@@ -195,6 +201,8 @@ export default {
       },
       showModal: false,
       showHint: false,
+      showAgreementModal: false,
+      showPrivacyModal: false,
       text: '',
       hints: true
     }
@@ -252,7 +260,7 @@ export default {
       }
       localStorage.setItem('hints', JSON.stringify(this.hints))
       if (this.hints.welcome) {
-        this.text = 'Привет) Это Алайкер, приложение для поиска своих, бета-версия.' + '<br>' +
+        this.text = 'Привет) Это Алайкер, приложение для поиска друзей и знакомств. Бета-версия.' + '<br>' +
             'Можешь понажимать на все подряд кнопки, а Алайкер подскажет, что здесь происходит'
         this.showHint = true
         this.hints.welcome = false
@@ -284,6 +292,12 @@ export default {
       let headerHeight = document.getElementById('header').offsetHeight
       mainContent.style['max-height'] = (screenHeight - headerHeight) + 'px'
       mainContent.style['overflow-y'] = 'auto'
+    },
+    showAgreement () {
+      this.showAgreementModal = true
+    },
+    showPrivacy () {
+      this.showPrivacyModal = true
     }
   },
   mounted () {
