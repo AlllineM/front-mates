@@ -20,6 +20,8 @@ import ModalComponent from './components/Modal'
 import ButtonComponent from './components/ButtonComponent.vue'
 import UnreadMessage from './components/UnreadMessage.vue'
 import TelegramLoginComponent from './components/TelegramLoginComponent.vue'
+import AgreementComponent from './components/AgreementComponent.vue'
+import PrivacyComponent from './components/PrivacyComponent.vue'
 
 localStorage.setItem('url', 'http://localhost:7777/api/v.0/')
 
@@ -31,6 +33,8 @@ Vue.component('modal', ModalComponent)
 Vue.component('button-component', ButtonComponent)
 Vue.component('telegram-login', TelegramLoginComponent)
 Vue.component('unread-message', UnreadMessage)
+Vue.component('agreement-component', AgreementComponent)
+Vue.component('privacy-component', PrivacyComponent)
 
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
