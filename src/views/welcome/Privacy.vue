@@ -1,7 +1,7 @@
 <template>
     <div class="container">
         <br><br><br>
-        <div class="columns is-mobile">
+      <b>  <div class="columns is-mobile">
             <div class="column has-text-centered is-outlined">
                 <telegram-login></telegram-login>
             </div>
