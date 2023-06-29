@@ -82,11 +82,20 @@
                         </div>
                     </div>
                     <div class="columns is-mobile">
-                        <div class="column has-text-right is-outlined">
+                        <div class="column has-text-right is-outlined squashed">
                             <b-button type="is-success" outlined @click="singUp">регистрация</b-button>
                         </div>
-                        <div class="column has-text-left">
+                        <div class="column has-text-left squashed">
                             <b-button type="is-success" outlined @click="singIn">вход</b-button>
+                        </div>
+                    </div>
+                    <div class="columns is-mobile">
+                        <div class="column has-text-centered squashed">
+                            <span>
+                                продолжая пользоваться сайтом вы соглашаетесь с
+                                <a href="https://aliker.ru/agreement">пользовательским соглашением</a> и
+                                <a href="https://aliker.ru/privacy">политикой конфиденциальности</a>
+                            </span>
                         </div>
                     </div>
 
@@ -300,5 +309,11 @@ html, body, #start-page, #background{
 
 .navbar-burger {
     display: none;
+}
+
+.squashed {
+    padding-bottom: 0px;
+    padding-top: 0px;
+    font-size: small;
 }
 </style>
