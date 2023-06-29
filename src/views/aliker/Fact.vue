@@ -47,8 +47,18 @@
         </div>
         <br>
         <div class="box">
-            <div class="container">
-                <h4 class="subtitle has-text-centered">{{ fact }}</h4>
+            <div class="container columns is-mobile">
+                <div class="column has-text-centered is-four-fifths">
+                    <h4 class="subtitle has-text-centered">{{ fact }}</h4>
+                </div>
+                <div class="column has-text-centered is-one-fifth-desktop">
+                    <b-button v-if="this.hints.report" type="is-text" @click="report">
+                        <span class="material-icons">report</span>
+                    </b-button>
+                    <a v-if="!this.hints.report" href="https://t.me/AlikerRu_bot" target="_blank">
+                        <span class="material-icons grey">report</span>
+                    </a>
+                </div>
             </div>
         </div>
         <br>
@@ -76,7 +86,7 @@
                             <b>-</b> Пиши факты о себе
                             <b-button class="hint-button" type="is-text" @click="addFact">
                                 <span class="material-icons">add_circle</span>
-                            </b-button>
+                            </b-button><br>
                         </div>
                     </div>
                 </b-collapse>
@@ -206,6 +216,14 @@
       },
       addFact () {
         this.$router.push('add-fact')
+      },
+      report () {
+        if (this.hints.report) {
+          this.text = 'пожаловаться или задать вопрос'
+          this.showHint = true
+          this.hints.report = false
+          localStorage.setItem('hints', JSON.stringify(this.hints))
+        }
       }
     },
     mounted () {

@@ -256,7 +256,8 @@ export default {
         same: true,
         dislike: true,
         skip: true,
-        mates: true
+        mates: true,
+        report: true
       }
       localStorage.setItem('hints', JSON.stringify(this.hints))
       if (this.hints.welcome) {
