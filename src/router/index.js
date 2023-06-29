@@ -18,6 +18,8 @@ import MyReactions from '../views/aliker/MyReactions.vue'
 import TelegramLogin from '../views/welcome/TelegramLogin.vue'
 
 import Show from '../views/welcome/Show.vue'
+import Agreement from '../views/welcome/Agreement.vue'
+import Privacy from '../views/welcome/Privacy.vue'
 
 Vue.use(VueRouter)
 
@@ -53,6 +55,20 @@ const routes = [
   {
     path: '/telegram-login',
     component: TelegramLogin,
+    meta: {
+      layout: 'welcome-layout'
+    }
+  },
+  {
+    path: '/agreement',
+    component: Agreement,
+    meta: {
+      layout: 'welcome-layout'
+    }
+  },
+  {
+    path: '/privacy',
+    component: Privacy,
     meta: {
       layout: 'welcome-layout'
     }
@@ -161,6 +177,10 @@ router.beforeEach((to, from, next) => {
     }
     next('/start')
   } else {
+    if (['/agreement', '/agreement/', '/privacy', '/privacy/'].includes(to.path)) {
+      next()
+      return
+    }
     if (store.getters['auth/isLoggedIn']) {
       next('/fact')
       return
