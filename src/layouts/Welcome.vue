@@ -3,9 +3,6 @@
         <div id="wrapper">
             <br>
             <br>
-            <br>
-            <br>
-            <br>
             <div class="columns is-mobile">
                 <div class="column has-text-centered">
                     <span id="name">Алайкер</span>
