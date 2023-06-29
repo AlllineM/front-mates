@@ -24,7 +24,7 @@ import AgreementComponent from './components/AgreementComponent.vue'
 import PrivacyComponent from './components/PrivacyComponent.vue'
 import LegalComponent from './components/LegalComponent.vue'
 
-localStorage.setItem('url', 'http://localhost:7777/api/v.0/')
+localStorage.setItem('url', 'https://aliker.ru/api/v.0/')
 
 Vue.component('welcome-layout', WelcomeLayout)
 Vue.component('aliker-layout', AlikerLayout)
