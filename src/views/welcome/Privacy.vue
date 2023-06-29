@@ -1,11 +1,3 @@
 <template>
-    <div id="privacy-component">
-
-    </div>
+    <privacy-component></privacy-component>
 </template>
-<style>
-#privacy-component {
-    max-height: 500px;
-    overflow-y: auto;
-}
-</style>
