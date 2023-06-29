@@ -90,7 +90,7 @@
                         </div>
                     </div>
                     <div class="columns is-mobile">
-                        <div class="column has-text-centered squashed">
+                        <div class="column has-text-centered squashed legal">
                             <span>
                                 продолжая пользоваться сайтом вы соглашаетесь с
                                 <a href="https://aliker.ru/agreement">пользовательским соглашением</a> и
@@ -315,5 +315,10 @@ html, body, #start-page, #background{
     padding-bottom: 0px;
     padding-top: 0px;
     font-size: small;
+}
+
+.legal {
+    margin-right: 5px;
+    margin-left: 5px;
 }
 </style>
