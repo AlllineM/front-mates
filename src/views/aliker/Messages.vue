@@ -4,6 +4,7 @@
             <b>чат с </b>
             <b v-if="mateNick !== null"> {{mateNick}}</b>
             <b v-else> пользователем №{{alikerId}}</b>
+            <a class="is-text" @click="showMateCard(alikerId, mateNick)"> &nbsp;посмотреть сходство</a>
         </div>
         <div class="box">
             <div class="container">
@@ -79,6 +80,15 @@
           .catch((error) => {
             console.log(error)
           })
+      },
+      showMateCard (mateId, mateNick) {
+        this.$router.push({
+          path: '/mate-card',
+          query: {
+            mateId: mateId,
+            mateNick: mateNick
+          }
+        })
       }
     },
     mounted () {
