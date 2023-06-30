@@ -12,7 +12,9 @@ docker run -p 8000:8080 -d --name aliker-front front
 Подтянуть изменения на сервак.
 
 И, как и при любом изменении фронтового кода:
+
 docker stop aliker-front
 docker rm aliker-front
 docker rmi front:latest
-И повторить вышеописанный билд и ран. Пока так)
+docker build -t front .
+docker run -p 8000:8080 -d --name aliker-front front
