@@ -54,13 +54,11 @@
     methods: {
       logout: function () {
         this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')
-        this.axios.get(this.url + 'user/get/loguot')
+        this.$store.dispatch('auth/logout')
           .then(() => {
-            this.$store.dispatch('auth/logout')
-              .then(() => {
-                this.$router.push('/welcome')
-              })
+            this.$router.push('/welcome')
           })
+        this.axios.get(this.url + 'user/get/loguot')
       },
       getProfileInfo () {
         this.axios.defaults.headers.common['Authorization'] = localStorage.getItem('token')

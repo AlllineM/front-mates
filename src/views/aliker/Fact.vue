@@ -224,6 +224,14 @@
           this.hints.report = false
           localStorage.setItem('hints', JSON.stringify(this.hints))
         }
+      },
+      pixelReg () {
+        let _myTmr = window._tmr || (window._tmr = [])
+        _myTmr.push({
+          type: 'reachGoal',
+          id: 3366564,
+          goal: 'reg'
+        })
       }
     },
     mounted () {
@@ -235,6 +243,7 @@
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
       this.getRundomFact()
+      this.pixelReg()
     }
   }
 </script>
