@@ -75,7 +75,7 @@
         email: null,
         password: null,
         login: null,
-        url: 'https://aliker.ru/api/v.0/user/add',
+        url: 'http://localhost:7777/api/v.0/user/add',
         error: null,
         showModal: false,
         text: null,
