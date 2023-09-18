@@ -187,10 +187,8 @@ router.beforeEach((to, from, next) => {
       utmContent: query.utm_content,
       temporaryUserId: (+new Date()).toString(36)
     }
-    console.log(utmData)
     localStorage.setItem('temporaryUserId', utmData.temporaryUserId)
-    const str = JSON.stringify(utmData)
-    Vue.prototype.axios.post(localStorage.getItem('url') + 'utmUser/create', str)
+    Vue.prototype.axios.post(localStorage.getItem('url') + 'utmUser/create', JSON.stringify(utmData))
   }
   if (to.matched.some(record => record.meta.requiresAuth)) {
     if (store.getters['auth/isLoggedIn']) {

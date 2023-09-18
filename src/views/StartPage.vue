@@ -14,10 +14,10 @@
                             <span class="material-icons">add_circle <button-component text="добавить факт"></button-component></span>
                         </b-navbar-item>
 
-                        <b-navbar-item tag="router-link" :to="{ path: '/mates' }">
+                        <b-navbar-item @click="messages">
                             <span class="material-icons">chat  <button-component text="сообщения"></button-component></span>
                         </b-navbar-item>
-                        <b-navbar-item tag="router-link" :to="{ path: '/profile' }">
+                        <b-navbar-item @click="profile">
                             <span class="material-icons">person <button-component text="профиль"></button-component></span>
                         </b-navbar-item>
                     </template>
@@ -174,11 +174,14 @@
 </template>
 
 <script>
+import Vue from "vue";
+
 export default {
   name: 'start',
   data () {
     return {
       url: localStorage.getItem('url'),
+      temporaryUserId: localStorage.getItem('temporaryUserId'),
       fact: null,
       facts: null,
       rateData: {
@@ -211,14 +214,22 @@ export default {
     mates () {
       this.text = 'Чтобы посмотреть мэтчи, нужно зарегистрироваться'
       this.showHint = true
+      this.sendLog('start/mates')
     },
     addFact () {
       this.text = 'Чобы добавить факт о себе, нужно зарегистрироваться'
       this.showHint = true
+      this.sendLog('start/addFact')
+    },
+    messages () {
+      this.text = 'Чтобы писать личные сообщения, нужно зарегистрироваться'
+      this.showHint = true
+      this.sendLog('start/messages')
     },
     profile () {
       this.text = 'Для просмотра профиля нужно зарегистрироваться'
       this.showHint = true
+      this.sendLog('start/profile')
     },
     rate (action) {
       this.doHint(action)
@@ -230,6 +241,7 @@ export default {
       } else {
         this.fact.body = 'Чтобы видеть больше фактов, зарегистрируйся'
       }
+      this.sendLog('start/' + action)
     },
     doHint (action) {
       if (this.hints[action]) {
@@ -244,9 +256,11 @@ export default {
     },
     singIn () {
       this.$router.push('login')
+      this.sendLog('start/login')
     },
     singUp () {
       this.$router.push('reg')
+      this.sendLog('start/reg')
     },
     setHints () {
       this.hints = {
@@ -299,12 +313,20 @@ export default {
     },
     showPrivacy () {
       this.showPrivacyModal = true
+    },
+    sendLog (action) {
+      let logData = {
+        temporaryUserId: this.temporaryUserId,
+        action: action
+      }
+      this.axios.post(localStorage.getItem('url') + 'log/create', JSON.stringify(logData))
     }
   },
   mounted () {
     this.setHints()
     this.getFirstFacts()
     this.calculateScreenHeight()
+    this.sendLog('start')
   }
 }
 </script>
