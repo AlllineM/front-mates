@@ -32,6 +32,13 @@ const routes = [
     }
   },
   {
+    path: '/adv-start/:utm',
+    component: StartPage,
+    meta: {
+      layout: 'empty-layout'
+    }
+  },
+  {
     path: '/welcome',
     component: Welcome,
     meta: {
@@ -170,6 +177,19 @@ const router = new VueRouter({
 })
 
 router.beforeEach((to, from, next) => {
+  if (to.query.utm_source) {
+    let query = to.query
+    let utmData = {
+      utm_source: query.utm_source,
+      utm_medium: query.utm_medium,
+      utm_campaign: query.utm_campaign,
+      utm_term: query.utm_term,
+      utm_content: query.utm_content,
+      temporaryUserId: (+new Date()).toString(36)
+    }
+    console.log(utmData)
+    localStorage.setItem('temporaryUserId', utmData.temporaryUserId)
+  }
   if (to.matched.some(record => record.meta.requiresAuth)) {
     if (store.getters['auth/isLoggedIn']) {
       next()
