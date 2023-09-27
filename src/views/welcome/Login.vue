@@ -63,6 +63,14 @@
     methods: {
       reg () {
         this.$router.push('reg')
+        this.sendLog('login/reg')
+      },
+      sendLog (action) {
+        let logData = {
+          temporaryUserId: localStorage.getItem('temporaryUserId'),
+          action: action
+        }
+        this.axios.post(localStorage.getItem('url') + 'log/create', JSON.stringify(logData))
       },
       singIn: function () {
         const data = JSON.stringify({
@@ -76,6 +84,7 @@
             this.text = error
             this.showModal = true
           })
+        this.sendLog('login/login')
       }
     },
     validations: {

@@ -80,7 +80,8 @@
         showModal: false,
         text: null,
         showHint: false,
-        hints: JSON.parse(localStorage.getItem('hints'))
+        hints: JSON.parse(localStorage.getItem('hints')),
+        temporaryUserId: localStorage.getItem('temporaryUserId')
       }
     },
     validations: {
@@ -95,6 +96,7 @@
     methods: {
       singIn () {
         this.$router.push('login')
+        this.sendLog('reg/login')
       },
       reg () {
         const data = JSON.stringify({
@@ -102,7 +104,8 @@
           nick: this.login,
           plainPassword: this.password,
           agreeTerms: 1,
-          firstFacts: JSON.parse(localStorage.getItem('firstFacts'))
+          firstFacts: JSON.parse(localStorage.getItem('firstFacts')),
+          utmUser: this.temporaryUserId
         })
         this.$store.dispatch('auth/registration', data)
           .then(() => this.$router.push('/fact'))
@@ -110,6 +113,14 @@
             this.text = error
             this.showModal = true
           })
+        this.sendLog('reg/reg')
+      },
+      sendLog (action) {
+        let logData = {
+          temporaryUserId: this.temporaryUserId,
+          action: action
+        }
+        this.axios.post(localStorage.getItem('url') + 'log/create', JSON.stringify(logData))
       }
     }
   }

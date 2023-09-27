@@ -13,6 +13,15 @@
         token: null
       }
     },
+    methods: {
+      sendLog (action) {
+        let logData = {
+          temporaryUserId: localStorage.getItem('temporaryUserId'),
+          action: action
+        }
+        this.axios.post(localStorage.getItem('url') + 'log/create', JSON.stringify(logData))
+      }
+    },
     mounted () {
       this.$store.dispatch('auth/telegramLogin')
         .then(() => this.$router.push('/fact'))
@@ -21,6 +30,7 @@
           this.showModal = true
           this.$router.push('fact')
         })
+      this.sendLog('telegramLogin/login')
     }
   }
 </script>

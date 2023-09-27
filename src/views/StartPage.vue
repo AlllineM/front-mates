@@ -314,7 +314,7 @@ export default {
     },
     sendLog (action) {
       let logData = {
-        temporaryUserId: this.temporaryUserId,
+        ,
         action: action
       }
       this.axios.post(localStorage.getItem('url') + 'log/create', JSON.stringify(logData))
