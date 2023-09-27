@@ -17,7 +17,6 @@ import MyFacts from '../views/aliker/MyFacts.vue'
 import MyReactions from '../views/aliker/MyReactions.vue'
 import TelegramLogin from '../views/welcome/TelegramLogin.vue'
 
-import Show from '../views/welcome/Show.vue'
 import Agreement from '../views/welcome/Agreement.vue'
 import Privacy from '../views/welcome/Privacy.vue'
 
@@ -155,14 +154,6 @@ const routes = [
   {
     path: '/my-reactions',
     component: MyReactions,
-    meta: {
-      layout: 'aliker-layout',
-      requiresAuth: true
-    }
-  },
-  {
-    path: '/show',
-    component: Show,
     meta: {
       layout: 'aliker-layout',
       requiresAuth: true
