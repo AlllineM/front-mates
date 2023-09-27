@@ -42,7 +42,7 @@
       return {
         requestsIn: null,
         requestsOut: null,
-        url: 'http://localhost:7777/api/v.0/'
+        url: 'https://aliker.ru/api/v.0/'
       }
     },
     methods: {
