@@ -75,7 +75,10 @@
                             <h4 class="subtitle has-text-centered">{{ fact.body }}</h4>
                         </div>
                     </div>
-
+                </div>
+            </div>
+            <div id="registration" class="columns is-centered">
+                <div class="fact column is-6-tablet is-6-desktop is-6-widescreen">
                     <div class="columns is-mobile">
                         <div class="column has-text-centered is-outlined">
                             <telegram-login></telegram-login>
@@ -355,6 +358,11 @@ html, body, #start-page, #background{
 .legal {
     margin-right: 5px;
     margin-left: 5px;
+}
+
+#fact {
+    background: white;
+    z-index: 3;
 }
 
 #start-page:after {
