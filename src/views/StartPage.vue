@@ -365,26 +365,5 @@ html, body, #start-page, #background{
     z-index: 3;
 }
 
-#start-page:after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: black;
-    z-index: 2;
-    opacity: 0.7;
-}
-nav:after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: black;
-    z-index: 2;
-    opacity: 0.7;
-}
+
 </style>
