@@ -23,25 +23,17 @@
                     </template>
                 </b-navbar>
             </header>
+            <br>
+            <br>
+            <br>
             <div id="main-content" class="columns is-centered">
                 <div id="fact" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                    <div class="column has-text-right">
-                        <b-collapse :open="true" aria-id="contentIdForA11y1">
-                            <template #trigger="props">
-                                <b-button type="is-text" aria-controls="contentIdForA11y1"
-                                          :aria-expanded="props.open">
-                                    <span class="material-icons grey">
-                                        <span v-if="props.open">close</span>
-                                        <span v-else>help</span>
-                                    </span>
-                                </b-button>
-                            </template>
-                            <div class="notification">
-                                <div class="content">
-                                    <span>Это факт, который написал о себе другой человек. Поставь оценку</span>
-                                </div>
+                    <div class="column">
+                        <div class="notification">
+                            <div class="content">
+                                <span>Это факт, который написал о себе другой человек. Поставь любую оценку</span>
                             </div>
-                        </b-collapse>
+                        </div>
                     </div>
                     <div class="container">
                         <div class="columns is-mobile">
@@ -102,65 +94,20 @@
                         </div>
                     </div>
 
-                    <div class="columns is-mobile is-centered">
-                        <div class="column is-11-mobile">
-                            <b-collapse :open="true" aria-id="contentIdForA11y1">
-                                <template #trigger="props">
-                                    <b-button type="is-text" aria-controls="contentIdForA11y1"
-                                              :aria-expanded="props.open">
-                                        <span class="material-icons grey">
-                                            <span v-if="props.open">close</span>
-                                            <span v-else>help</span>
-                                        </span>
-                                    </b-button>
-                                </template>
-                                <div class="notification">
-                                    <div class="content">
-                                        <b>Как пользоваться:</b> <br>
-                                        <b-button class="hint-button" type="is-text" @click="mates">
-                                            <span class="material-icons green">group</span>
-                                        </b-button>
-                                        - это мэтчи. Т.е список похожих на тебя людей. Ты можешь им
-                                        написать.<br><br>
-                                        <b>Чтобы мэтчи были точнее:</b><br>
-                                        <b>-</b> Ставь больше оценок<br>
-                                        <b>-</b> Пиши факты о себе
-                                        <b-button class="hint-button" type="is-text" @click="addFact">
-                                            <span class="material-icons">add_circle</span>
-                                        </b-button>
-                                    </div>
+                    <modal v-show="showWelcomeModal" @close="showWelcomeModal = false">
+                        <div class="content">
+                            <div class="columns is-mobile">
+                                <div class="column">
+                                    <span>Привет) Это Алайкер, приложение для поиска друзей и знакомств. Бета-версия</span>
                                 </div>
-                            </b-collapse>
-                        </div>
-                    </div>
-                    <div class="columns is-mobile is-centered">
-                        <div class="column is-11-mobile">
-                            <b-collapse :open="false" aria-id="contentIdForA11y1">
-                                <template #trigger="props">
-                                    <b-button type="is-text" aria-controls="contentIdForA11y1"
-                                              :aria-expanded="props.open">
-                                        <span class="material-icons grey">
-                                            <span v-if="props.open">close</span>
-                                            <span v-else>help</span>
-                                        </span>
-                                    </b-button>
-                                </template>
-                                <div class="notification">
-                                    <div class="content">
-                                        <span class="hint-icon material-icons red">thumb_down</span>
-                                        <span>{{ this.rateData.dislike.hintText }}</span><br>
-                                        <span class="hint-icon material-icons gold">star</span>
-                                        <span>{{ this.rateData.same.hintText }}</span><br>
-                                        <span class="hint-icon material-icons green">thumb_up</span>
-                                        <span>{{ this.rateData.like.hintText }}</span><br>
-                                        <span class="hint-icon material-icons blue">skip_next</span>
-                                        <span>{{ this.rateData.skip.hintText }}</span><br>
-                                    </div>
+                            </div>
+                            <div class="columns is-mobile">
+                                <div class="column has-text-centered is-outlined">
+                                    <b-button type="is-success" outlined @click="showWelcomeModal = false">Начать</b-button>
                                 </div>
-                            </b-collapse>
+                            </div>
                         </div>
-                    </div>
-
+                    </modal>
                     <modal v-show="showHint" @close="showHint = false">
                         <div class="content" v-html="this.text"></div>
                     </modal>
@@ -205,6 +152,7 @@ export default {
       },
       showModal: false,
       showHint: false,
+      showWelcomeModal: false,
       showAgreementModal: false,
       showPrivacyModal: false,
       text: '',
@@ -276,9 +224,7 @@ export default {
       }
       localStorage.setItem('hints', JSON.stringify(this.hints))
       if (this.hints.welcome) {
-        this.text = 'Привет) Это Алайкер, приложение для поиска друзей и знакомств. Бета-версия.' + '<br>' +
-            'Можешь понажимать на все подряд кнопки, а Алайкер подскажет, что здесь происходит'
-        this.showHint = true
+        this.showWelcomeModal = true
         this.hints.welcome = false
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
