@@ -212,8 +212,9 @@ export default {
     },
     rate (action) {
       this.doHint(action)
-      console.log(this.guide)
-      this.nextGuideStep()
+      if (this.guide.currentStep <= 1) {
+        this.nextGuideStep()
+      }
       this.facts = JSON.parse(localStorage.getItem('firstFacts'))
       this.facts[this.fact.id - 1].status = this.rateData[action].status
       localStorage.setItem('firstFacts', JSON.stringify(this.facts))
