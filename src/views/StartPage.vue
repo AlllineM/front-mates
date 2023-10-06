@@ -29,14 +29,9 @@
             <div id="main-content" class="columns is-centered">
                 <div id="fact" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
                     <div class="column">
-                        <div class="notification">
+                        <div id="guideHint" class="notification">
                             <div class="content">
-                                <span>
-                                    Это — факт, который написал о себе другой человек.
-                                    Ты можешь оценить факт. На основе оценок Алайкер порекомендует тебе подходящих людей.
-                                    <br><br>
-                                    <b>Поставь любую оценку</b>
-                                </span>
+                                <span v-html="this.guide.steps[0].text"></span>
                             </div>
                         </div>
                     </div>
@@ -155,6 +150,21 @@ export default {
           hintText: 'Пропустить, не ставить оценку'
         }
       },
+      guide: {
+        steps: [
+          {
+            text: 'Это — факт, который написал о себе другой человек. ' +
+                'Ты можешь оценить факт. На основе оценок Алайкер порекомендует тебе подходящих людей ' +
+                '<br><br>' +
+                '<b>Поставь любую оценку</b>'
+          },
+          {
+            text: 'Отлично' +
+                '<br><br>' +
+                '<b>Оцени еще 5 фактов</b>'
+          }
+        ]
+      },
       showModal: false,
       showHint: false,
       showWelcomeModal: false,
@@ -185,8 +195,12 @@ export default {
       this.showHint = true
       this.sendLog('start/profile')
     },
+    doGuide () {
+
+    },
     rate (action) {
       this.doHint(action)
+      this.doGuide()
       this.facts = JSON.parse(localStorage.getItem('firstFacts'))
       this.facts[this.fact.id - 1].status = this.rateData[action].status
       localStorage.setItem('firstFacts', JSON.stringify(this.facts))
@@ -234,6 +248,9 @@ export default {
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
     },
+    setGuide () {
+      console.log(this.guide)
+    },
     getFirstFacts () {
       this.axios.get(this.url + 'fact/get/first')
         .then((response) => {
@@ -276,6 +293,7 @@ export default {
   },
   mounted () {
     this.setHints()
+    this.setGuide()
     this.getFirstFacts()
     this.calculateScreenHeight()
     this.sendLog('start')
