@@ -195,10 +195,23 @@ export default {
       this.sendLog('start/profile')
     },
     nextGuideStep () {
-      this.guide.currentStep++
+      console.log(this.guide.currentStep)
+      switch (this.guide.currentStep) {
+        case 0:
+          this.guide.currentStep++
+          break
+        case 1:
+          if (this.guide.steps[1].progress < 4) {
+            this.guide.steps[1].progress++
+          } else {
+            this.guide.currentStep++
+          }
+          break
+      }
     },
     rate (action) {
       this.doHint(action)
+      console.log(this.guide)
       this.nextGuideStep()
       this.facts = JSON.parse(localStorage.getItem('firstFacts'))
       this.facts[this.fact.id - 1].status = this.rateData[action].status
