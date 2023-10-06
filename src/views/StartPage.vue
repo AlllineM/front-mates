@@ -31,7 +31,7 @@
                     <div class="column">
                         <div id="guideHint" class="notification">
                             <div class="content">
-                                <span v-html="this.guide.steps[0].text"></span>
+                                <span v-html="this.guide.steps[this.guide.currentStep].text"></span>
                             </div>
                         </div>
                     </div>
@@ -151,6 +151,7 @@ export default {
         }
       },
       guide: {
+        currentStep: 0,
         steps: [
           {
             text: 'Это — факт, который написал о себе другой человек. ' +
@@ -195,12 +196,12 @@ export default {
       this.showHint = true
       this.sendLog('start/profile')
     },
-    doGuide () {
-
+    nextGuideStep () {
+      this.guide.currentStep++
     },
     rate (action) {
       this.doHint(action)
-      this.doGuide()
+      this.nextGuideStep()
       this.facts = JSON.parse(localStorage.getItem('firstFacts'))
       this.facts[this.fact.id - 1].status = this.rateData[action].status
       localStorage.setItem('firstFacts', JSON.stringify(this.facts))
@@ -248,9 +249,6 @@ export default {
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
     },
-    setGuide () {
-      console.log(this.guide)
-    },
     getFirstFacts () {
       this.axios.get(this.url + 'fact/get/first')
         .then((response) => {
@@ -293,7 +291,6 @@ export default {
   },
   mounted () {
     this.setHints()
-    this.setGuide()
     this.getFirstFacts()
     this.calculateScreenHeight()
     this.sendLog('start')
