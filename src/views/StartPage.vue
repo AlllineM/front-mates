@@ -154,11 +154,14 @@ export default {
         currentStep: 0,
         steps: [
           {
-            text: ''
+            text: 'Это — факт, который написал о себе другой человек. ' +
+                'Ты можешь оценить факт. На основе оценок Алайкер порекомендует тебе подходящих людей ' +
+                '<br><br>' +
+                '<b>Поставь любую оценку</b>'
           },
           {
             progress: 5,
-            text: ''
+            text: 'Отлично, <b>oцени еще 5 фактов</b>'
           }
         ]
       },
@@ -201,6 +204,7 @@ export default {
         case 1:
           if (this.guide.steps[1].progress > 0) {
             this.guide.steps[1].progress--
+            this.guide.steps[1].text = 'Отлично, <b>oцени еще ' + this.guide.steps[1].progress + ' фактов</b>'
           } else {
             this.guide.currentStep++
           }
@@ -259,13 +263,6 @@ export default {
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
     },
-    setGuide () {
-      this.guide.steps[0].text = 'Это — факт, который написал о себе другой человек. ' +
-          'Ты можешь оценить факт. На основе оценок Алайкер порекомендует тебе подходящих людей ' +
-          '<br><br>' +
-          '<b>Поставь любую оценку</b>'
-      this.guide.steps[1].text = 'Отлично, <b>oцени еще ' + this.guide.steps[1].progress + ' фактов</b>'
-    },
     getFirstFacts () {
       this.axios.get(this.url + 'fact/get/first')
         .then((response) => {
@@ -309,9 +306,8 @@ export default {
   mounted () {
     this.setHints()
     this.getFirstFacts()
-    this.setGuide()
-    this.sendLog('start')
     this.calculateScreenHeight()
+    this.sendLog('start')
   }
 }
 </script>
