@@ -31,7 +31,7 @@
                     <div class="column">
                         <div id="guideHint" class="notification">
                             <div class="content">
-                                <span v-html="this.guide.steps[this.guide.currentStep].text"></span>
+                                <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
                             </div>
                         </div>
                     </div>
@@ -151,7 +151,7 @@ export default {
         }
       },
       guide: {
-        currentStep: 0,
+        currentStepNumber: 0,
         steps: [
           {
             text: 'Это — факт, который написал о себе другой человек. ' +
@@ -196,24 +196,26 @@ export default {
       this.sendLog('start/profile')
     },
     nextGuideStep () {
-      console.log(this.guide.currentStep)
-      switch (this.guide.currentStep) {
+      let currentStep = this.guide.steps[this.guide.currentStepNumber]
+      console.log(this.guide.currentStepNumber)
+      switch (this.guide.currentStepNumber) {
         case 0:
-          this.guide.currentStep++
+          this.guide.currentStepNumber++
           break
         case 1:
-          if (this.guide.steps[1].progress > 0) {
-            this.guide.steps[1].progress--
-            this.guide.steps[1].text = 'Отлично, <b>oцени еще ' + this.guide.steps[1].progress + ' фактов</b>'
+          if (currentStep.progress > 0) {
+            currentStep.progress--
+            currentStep.text = 'Отлично, <b>oцени еще ' + currentStep.progress + ' фактов</b>'
+            this.guide.steps[this.guide.currentStepNumber] = currentStep
           } else {
-            this.guide.currentStep++
+            this.guide.currentStepNumber++
           }
           break
       }
     },
     rate (action) {
       this.doHint(action)
-      if (this.guide.currentStep <= 1) {
+      if (this.guide.currentStepNumber <= 1) {
         this.nextGuideStep()
       }
       this.facts = JSON.parse(localStorage.getItem('firstFacts'))
