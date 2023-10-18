@@ -15,7 +15,7 @@
         <div class="facts">
             <div class="box" v-if="'yours' in facts && facts.yours.length != 0">
                 <div class="columns is-mobile">
-                    <div class="column has-text-centered"><b>факты, которые написал пользователь №{{ alikerId }}:</b>
+                    <div class="column has-text-centered"><b>Тебе в пользователе №{{ alikerId }} нравится:</b>
                     </div>
                 </div>
                 <div class="columns is-mobile">
@@ -35,9 +35,9 @@
 
             <div class="box" v-if="'mine' in facts && facts.mine.length != 0">
                 <div class="columns is-mobile">
-                    <div class="column has-text-centered"><b>твои факты, которые понравились пользователю №{{
+                    <div class="column has-text-centered"><b>пользователю №{{
                             alikerId
-                        }}:</b></div>
+                        }} в тебе нравится:</b></div>
                 </div>
                 <div class="columns is-mobile">
                     <div class="column has-text-centered is-three-quarters">факт</div>
@@ -56,7 +56,7 @@
 
             <div class="box" v-if="'common' in facts && facts.common.length != 0">
                 <div class="columns is-mobile">
-                    <div class="column has-text-centered"><b>совпадающие оценки</b></div>
+                    <div class="column has-text-centered"><b>совпадения</b></div>
                 </div>
                 <div class="columns is-mobile">
                     <div class="column has-text-centered is-three-fifths">факт</div>
