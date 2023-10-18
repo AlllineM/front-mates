@@ -27,8 +27,8 @@
             <br>
             <br>
             <div id="main-content" class="columns is-centered">
-                <div id="fact" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                    <div v-if="this.guide.currentStepNumber >= 0" class="column">
+                <div id="fact" v-bind:style="{ zIndex: guideHintZindex }" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
+                    <div v-if="this.guide.currentStepNumber >= 0 && this.guide.currentStepNumber <= 1" class="column">
                         <div id="guideHint" class="notification">
                             <div class="content">
                                 <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
@@ -69,7 +69,7 @@
                     </div>
                 </div>
             </div>
-            <div id="registration" class="columns is-centered">
+            <div id="registration" v-bind:style="{ zIndex: guideRegHintZindex }" class="columns is-centered">
                 <div class="fact column is-6-tablet is-6-desktop is-6-widescreen">
                     <div class="columns is-mobile">
                         <div class="column has-text-centered is-outlined">
@@ -164,7 +164,8 @@ export default {
             text: 'Отлично, <b>oцени еще 7 фактов</b>'
           },
           {
-            text: 'Чтобы рекомендации были точнее, напиши любой факт о себе. Он будет анонимно показываться другим пользователям'
+            text: 'Теперь можно посмотреть мэтчи - список похожих на тебя людей. ' +
+                'Или написать о себе. Для этого нужно зарегистрироваться. '
           }
         ]
       },
@@ -205,7 +206,7 @@ export default {
           this.guide.currentStepNumber++
           break
         case 1:
-          if (currentStep.progress > 0) {
+          if (currentStep.progress > 1) {
             currentStep.progress--
             currentStep.text = 'Отлично, <b>oцени еще ' + currentStep.progress + ' фактов</b>'
             this.guide.steps[this.guide.currentStepNumber] = currentStep
@@ -311,6 +312,22 @@ export default {
       this.axios.post(localStorage.getItem('url') + 'log/create', JSON.stringify(logData))
     }
   },
+  computed: {
+    guideHintZindex: function () {
+      if (this.guide.currentStepNumber >= 0 && this.guide.currentStepNumber <= 1) {
+        return 3
+      } else {
+        return 2
+      }
+    },
+    guideRegHintZindex: function () {
+      if (this.guide.currentStepNumber >= 2) {
+        return 3
+      } else {
+        return 2
+      }
+    }
+  },
   mounted () {
     this.setHints()
     this.getFirstFacts()
@@ -350,7 +367,6 @@ html, body, #start-page, #background{
 
 #fact {
     background: white;
-    z-index: 3;
 }
 
 #start-page:after {
