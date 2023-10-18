@@ -10,7 +10,7 @@
                         <b-navbar-item @click="mates">
                             <span class="material-icons green">group <button-component text="мэтчи"></button-component></span>
                         </b-navbar-item>
-                        <b-navbar-item @click="addFact">
+                        <b-navbar-item id="addFactButton" @click="addFact">
                             <span class="material-icons">add_circle <button-component text="добавить факт"></button-component></span>
                         </b-navbar-item>
 
@@ -23,6 +23,17 @@
                     </template>
                 </b-navbar>
             </header>
+            <div id="main-content" class="columns is-centered">
+                <div id="guideHeaderHint" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
+                    <div v-if="this.guide.currentStepNumber >= 0" class="column">
+                        <div id="guideHint" class="notification">
+                            <div class="content">
+                                <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <br>
             <br>
             <br>
@@ -350,7 +361,7 @@ html, body, #start-page, #background{
 
 #fact {
     background: white;
-    z-index: 3;
+    z-index: 2;
 }
 
 #start-page:after {
@@ -374,5 +385,11 @@ nav:after {
     background: black;
     z-index: 2;
     opacity: 0.7;
+}
+#addFactButton {
+    z-index: 3;
+}
+#guideHeaderHint {
+    z-index: 3;
 }
 </style>
