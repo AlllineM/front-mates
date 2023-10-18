@@ -29,7 +29,7 @@
             <div id="main-content" class="columns is-centered">
                 <div id="fact" v-bind:style="{ zIndex: guideHintZindex }" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
                     <div v-if="this.guide.currentStepNumber >= 0 && this.guide.currentStepNumber <= 1" class="column">
-                        <div id="guideHint" class="notification">
+                        <div class="notification">
                             <div class="content">
                                 <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
                             </div>
@@ -71,6 +71,13 @@
             </div>
             <div class="columns is-centered">
                 <div id="registration" v-bind:style="{ zIndex: guideRegHintZindex }" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
+                    <div v-if="this.guide.currentStepNumber >= 2" class="column">
+                        <div class="notification">
+                            <div class="content">
+                                <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                            </div>
+                        </div>
+                    </div>
                     <div class="columns is-mobile">
                         <div class="column has-text-centered is-outlined">
                             <telegram-login></telegram-login>
