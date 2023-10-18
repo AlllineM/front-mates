@@ -28,7 +28,7 @@
             <br>
             <div id="main-content" class="columns is-centered">
                 <div id="fact" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                    <div class="column">
+                    <div v-if="this.guide.currentStepNumber >= 0" class="column">
                         <div id="guideHint" class="notification">
                             <div class="content">
                                 <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
@@ -208,8 +208,12 @@ export default {
             currentStep.text = 'Отлично, <b>oцени еще ' + currentStep.progress + ' фактов</b>'
             this.guide.steps[this.guide.currentStepNumber] = currentStep
           } else {
-            this.guide.currentStepNumber++
+            // this.guide.currentStepNumber++
+            this.guide.currentStepNumber = -1
           }
+          break
+        case 2:
+          console.log('qq')
           break
       }
     },
