@@ -162,6 +162,9 @@ export default {
           {
             progress: 7,
             text: 'Отлично, <b>oцени еще 7 фактов</b>'
+          },
+          {
+            text: 'Чтобы рекомендации были точнее, напиши любой факт о себе. Он будет анонимно показываться другим пользователям'
           }
         ]
       },
@@ -197,7 +200,6 @@ export default {
     },
     nextGuideStep () {
       let currentStep = this.guide.steps[this.guide.currentStepNumber]
-      console.log(this.guide.currentStepNumber)
       switch (this.guide.currentStepNumber) {
         case 0:
           this.guide.currentStepNumber++
@@ -208,12 +210,11 @@ export default {
             currentStep.text = 'Отлично, <b>oцени еще ' + currentStep.progress + ' фактов</b>'
             this.guide.steps[this.guide.currentStepNumber] = currentStep
           } else {
-            // this.guide.currentStepNumber++
-            this.guide.currentStepNumber = -1
+            this.guide.currentStepNumber++
           }
           break
         case 2:
-          console.log('qq')
+          this.guide.currentStepNumber = -1
           break
       }
     },
@@ -221,6 +222,7 @@ export default {
       this.doHint(action)
       if (this.guide.currentStepNumber <= 1) {
         this.nextGuideStep()
+        this.sendLog('start/guide/step_' + this.guide.currentStepNumber)
       }
       this.facts = JSON.parse(localStorage.getItem('firstFacts'))
       this.facts[this.fact.id - 1].status = this.rateData[action].status
