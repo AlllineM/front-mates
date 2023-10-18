@@ -71,7 +71,7 @@
             </div>
             <div class="columns is-centered">
                 <div id="registration" v-bind:style="{ zIndex: guideRegHintZindex }" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                    <div v-if="this.guide.currentStepNumber >= 2" class="column">
+                    <div v-if="this.guide.currentStepNumber === 2" class="column">
                         <div class="notification">
                             <div class="content">
                                 <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
@@ -172,6 +172,9 @@ export default {
           {
             text: 'Теперь можно посмотреть мэтчи - список похожих на тебя людей. ' +
                 'Или написать о себе. Для этого нужно зарегистрироваться. '
+          },
+          {
+            text: 'Отлично. Чтобы рекомендации были точнее, напиши любой факт о себе. Он будет анонимно показываться другим пользователям'
           }
         ]
       },
@@ -221,7 +224,8 @@ export default {
           }
           break
         case 2:
-          this.guide.currentStepNumber = -1
+          this.guide.currentStepNumber++
+          localStorage.setItem('guide', JSON.stringify(this.guide))
           break
       }
     },

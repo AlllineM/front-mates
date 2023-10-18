@@ -10,7 +10,7 @@
                         <b-navbar-item @click="mates">
                             <span class="material-icons green">group <button-component text="мэтчи"></button-component></span>
                         </b-navbar-item>
-                        <b-navbar-item @click="addFact">
+                        <b-navbar-item id="addFactButton" @click="addFact">
                             <span class="material-icons">add_circle <button-component text="добавить факт"></button-component></span>
                         </b-navbar-item>
 
@@ -88,6 +88,10 @@ html, body, #aliker, #background{
 
 .navbar-burger {
     display: none;
+}
+
+#addFactButton {
+    z-index: 3;
 }
 </style>
 

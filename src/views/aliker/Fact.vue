@@ -1,5 +1,12 @@
 <template>
     <div id="fact" class="fact">
+        <div v-if="this.guide.currentStepNumber == 2" class="column">
+            <div class="notification">
+                <div class="content">
+                    <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                </div>
+            </div>
+        </div>
         <br>
         <br>
         <div class="column has-text-right">
@@ -167,7 +174,8 @@
         showModal: false,
         showHint: false,
         text: '',
-        hints: JSON.parse(localStorage.getItem('hints'))
+        hints: JSON.parse(localStorage.getItem('hints')),
+        guide: JSON.parse(localStorage.getItem('guide'))
       }
     },
     methods: {
