@@ -226,6 +226,7 @@ export default {
         case 2:
           this.guide.currentStepNumber++
           localStorage.setItem('guide', JSON.stringify(this.guide))
+          console.log(this.guide)
           break
       }
     },

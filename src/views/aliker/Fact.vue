@@ -234,14 +234,6 @@
           this.hints.report = false
           localStorage.setItem('hints', JSON.stringify(this.hints))
         }
-      },
-      pixelReg () {
-        let _myTmr = window._tmr || (window._tmr = [])
-        _myTmr.push({
-          type: 'reachGoal',
-          id: 3366564,
-          goal: 'reg'
-        })
       }
     },
     mounted () {
@@ -253,7 +245,6 @@
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
       this.getRundomFact()
-      this.pixelReg()
     }
   }
 </script>
@@ -270,15 +261,5 @@
     z-index: 2;
     opacity: 0.7;
 }
-nav:after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: black;
-    z-index: 2;
-    opacity: 0.7;
-}
+
 </style>
