@@ -225,14 +225,13 @@ export default {
           break
         case 2:
           this.guide.currentStepNumber++
-          localStorage.setItem('guide', JSON.stringify(this.guide))
-          console.log(this.guide)
           break
       }
     },
     rate (action) {
       this.doHint(action)
-      if (this.guide.currentStepNumber <= 1) {
+      console.log(this.guide.currentStepNumber)
+      if (this.guide.currentStepNumber <= 2) {
         this.nextGuideStep()
         this.sendLog('start/guide/step_' + this.guide.currentStepNumber)
       }
