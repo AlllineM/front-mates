@@ -69,8 +69,8 @@
                     </div>
                 </div>
             </div>
-            <div id="registration" v-bind:style="{ zIndex: guideRegHintZindex }" class="columns is-centered">
-                <div class="fact column is-6-tablet is-6-desktop is-6-widescreen">
+            <div class="columns is-centered">
+                <div id="registration" v-bind:style="{ zIndex: guideRegHintZindex }" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
                     <div class="columns is-mobile">
                         <div class="column has-text-centered is-outlined">
                             <telegram-login></telegram-login>
@@ -93,33 +93,32 @@
                             </span>
                         </div>
                     </div>
-
-                    <modal v-show="showWelcomeModal" @close="showWelcomeModal = false">
-                        <div class="content">
-                            <div class="columns is-mobile">
-                                <div class="column">
-                                    <span>Привет. Это Алайкер — приложение для поиска друзей и знакомств. Бета версия </span>
-                                </div>
-                            </div>
-                            <div class="columns is-mobile">
-                                <div class="column has-text-centered is-outlined">
-                                    <b-button type="is-success" outlined @click="showWelcomeModal = false">Начать</b-button>
-                                </div>
-                            </div>
-                        </div>
-                    </modal>
-                    <modal v-show="showHint" @close="showHint = false">
-                        <div class="content" v-html="this.text"></div>
-                    </modal>
-                    <modal v-show="showAgreementModal" @close="showAgreementModal = false">
-                        <agreement-component></agreement-component>
-                    </modal>
-                    <modal v-show="showPrivacyModal" @close="showPrivacyModal = false">
-                        <privacy-component></privacy-component>
-                    </modal>
                 </div>
             </div>
         </div>
+        <modal v-show="showWelcomeModal" @close="showWelcomeModal = false">
+            <div class="content">
+                <div class="columns is-mobile">
+                    <div class="column">
+                        <span>Привет. Это Алайкер — приложение для поиска друзей и знакомств. Бета версия </span>
+                    </div>
+                </div>
+                <div class="columns is-mobile">
+                    <div class="column has-text-centered is-outlined">
+                        <b-button type="is-success" outlined @click="showWelcomeModal = false">Начать</b-button>
+                    </div>
+                </div>
+            </div>
+        </modal>
+        <modal v-show="showHint" @close="showHint = false">
+            <div class="content" v-html="this.text"></div>
+        </modal>
+        <modal v-show="showAgreementModal" @close="showAgreementModal = false">
+            <agreement-component></agreement-component>
+        </modal>
+        <modal v-show="showPrivacyModal" @close="showPrivacyModal = false">
+            <privacy-component></privacy-component>
+        </modal>
     </div>
 </template>
 
@@ -368,6 +367,9 @@ html, body, #start-page, #background{
 #fact {
     background: white;
 }
+#registration {
+    background: white;
+}
 
 #start-page:after {
     content: '';
@@ -390,8 +392,5 @@ nav:after {
     background: black;
     z-index: 2;
     opacity: 0.7;
-}
-#guideHeaderHint {
-    z-index: 3;
 }
 </style>
