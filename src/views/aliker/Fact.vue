@@ -1,7 +1,7 @@
 <template>
     <div id="fact" class="fact">
         <div v-if="this.guide.currentStepNumber == 3" class="column">
-            <div class="notification">
+            <div v-bind:style="{ zIndex: guideHeaderHintZindex }" class="notification">
                 <div class="content">
                     <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
                 </div>
@@ -266,6 +266,15 @@
         localStorage.setItem('hints', JSON.stringify(this.hints))
       }
       this.getRundomFact()
+    },
+    computed: {
+      guideHeaderHintZindex: function () {
+        if (this.guide.currentStepNumber === 3) {
+          return 3
+        } else {
+          return 2
+        }
+      }
     }
   }
 </script>
