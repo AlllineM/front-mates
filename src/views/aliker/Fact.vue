@@ -1,6 +1,6 @@
 <template>
     <div id="fact" class="fact">
-        <div v-if="this.guide.currentStepNumber == 2" class="column">
+        <div v-if="this.guide.currentStepNumber == 3" class="column">
             <div class="notification">
                 <div class="content">
                     <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
@@ -196,7 +196,7 @@
               text: 'Отлично. Чтобы рекомендации были точнее, напиши любой факт о себе. Он будет анонимно показываться другим пользователям'
             }
           ]
-        },
+        }
       }
     },
     methods: {
@@ -282,5 +282,15 @@
     z-index: 2;
     opacity: 0.7;
 }
-
+nav:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: black;
+    z-index: 2;
+    opacity: 0.7;
+}
 </style>
