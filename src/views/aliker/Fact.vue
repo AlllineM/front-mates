@@ -2,8 +2,6 @@
     <div id="fact" class="fact">
         <br>
         <br>
-        <br>
-        <br>
         <div class="column has-text-right">
             <b-collapse :open="false" aria-id="contentIdForA11y1">
                 <template #trigger="props">
