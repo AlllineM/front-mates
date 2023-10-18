@@ -1,7 +1,11 @@
 <template>
     <div id="fact" class="fact">
+        <br>
+        <br>
+        <br>
+        <br>
         <div class="column has-text-right">
-            <b-collapse :open="true" aria-id="contentIdForA11y1">
+            <b-collapse :open="false" aria-id="contentIdForA11y1">
                 <template #trigger="props">
                     <b-button type="is-text" aria-controls="contentIdForA11y1"
                               :aria-expanded="props.open">
@@ -65,7 +69,7 @@
 
         <div class="columns is-mobile is-centered">
             <div class="column is-11-mobile">
-                <b-collapse :open="true" aria-id="contentIdForA11y1">
+                <b-collapse :open="false" aria-id="contentIdForA11y1">
                     <template #trigger="props">
                         <b-button type="is-text" aria-controls="contentIdForA11y1" :aria-expanded="props.open">
                                             <span class="material-icons grey">
