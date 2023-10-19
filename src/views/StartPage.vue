@@ -170,6 +170,7 @@ export default {
             text: 'Отлично, <b>oцени еще 7 фактов</b>'
           },
           {
+            progress: 2,
             text: 'Теперь можно написать о себе или получить мэтчи - список похожих на тебя людей. Для этого нужно зарегистрироваться. '
           },
           {
@@ -229,7 +230,12 @@ export default {
           }
           break
         case 2:
-          this.nextStep()
+          if (currentStep.progress > 1) {
+            currentStep.progress--
+            this.guide.steps[this.guide.currentStepNumber] = currentStep
+          } else {
+            this.nextStep()
+          }
           break
       }
       console.log(this.guide.currentStepNumber)
@@ -351,8 +357,9 @@ export default {
   mounted () {
     this.setHints()
     this.getFirstFacts()
-    this.calculateScreenHeight()
     this.sendLog('start')
+    localStorage.setItem('guide', JSON.stringify(this.guide))
+    this.calculateScreenHeight()
   }
 }
 </script>
