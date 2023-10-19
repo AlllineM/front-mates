@@ -178,7 +178,7 @@ export default {
           }
         ]
       },
-      showModal: false,
+      showModal: false,hints
       showHint: false,
       showWelcomeModal: false,
       showAgreementModal: false,
