@@ -1,16 +1,16 @@
 <template>
     <div id="guide">
-        <div v-if="this.guide.currentStepNumber >= 0 && this.guide.currentStepNumber <= 1" class="column">
+        <div v-if="this.guideData.currentStepNumber >= 0 && this.guideData.currentStepNumber <= 1" class="column">
             <div class="notification">
                 <div class="content">
-                    <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                    <span v-html="this.guideData.steps[this.guideData.currentStepNumber].text"></span>
                 </div>
             </div>
         </div>
-        <div v-if="this.guide.currentStepNumber === 2" class="column">
+        <div v-if="this.guideData.currentStepNumber === 2" class="column">
             <div class="notification">
                 <div class="content">
-                    <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                    <span v-html="this.guideData.steps[this.guideData.currentStepNumber].text"></span>
                 </div>
             </div>
         </div>
@@ -21,7 +21,7 @@
 export default {
   data () {
     return {
-      guide: {
+      guideData: {
         currentStepNumber: 0,
         steps: [
           {
@@ -46,14 +46,14 @@ export default {
   },
   methods: {
     nextStep () {
-      this.guide.currentStepNumber++
-      localStorage.setItem('guide', JSON.stringify(this.guide))
-      this.sendLog('start/guide/step_' + this.guide.currentStepNumber)
+      this.guideData.currentStepNumber++
+      localStorage.setItem('guide', JSON.stringify(this.guideData))
+      this.sendLog('start/guide/step_' + this.guideData.currentStepNumber)
     },
     processGuide () {
-      console.log(this.guide.currentStepNumber)
-      let currentStep = this.guide.steps[this.guide.currentStepNumber]
-      switch (this.guide.currentStepNumber) {
+      console.log(this.guideData.currentStepNumber)
+      let currentStep = this.guideData.steps[this.guideData.currentStepNumber]
+      switch (this.guideData.currentStepNumber) {
         case 0:
           this.nextStep()
           break
@@ -61,7 +61,7 @@ export default {
           if (currentStep.progress > 1) {
             currentStep.progress--
             currentStep.text = 'Отлично, <b>oцени еще ' + currentStep.progress + ' фактов</b>'
-            this.guide.steps[this.guide.currentStepNumber] = currentStep
+            this.guideData.steps[this.guideData.currentStepNumber] = currentStep
           } else {
             this.nextStep()
           }
@@ -70,19 +70,19 @@ export default {
           this.nextStep()
           break
       }
-      console.log(this.guide.currentStepNumber)
+      console.log(this.guideData.currentStepNumber)
     }
   },
   computed: {
     guideHintZindex: function () {
-      if (this.guide.currentStepNumber >= 0 && this.guide.currentStepNumber <= 1) {
+      if (this.guideData.currentStepNumber >= 0 && this.guideData.currentStepNumber <= 1) {
         return 3
       } else {
         return 2
       }
     },
     guideRegHintZindex: function () {
-      if (this.guide.currentStepNumber >= 2) {
+      if (this.guideData.currentStepNumber >= 2) {
         return 3
       } else {
         return 2
@@ -90,6 +90,7 @@ export default {
     }
   },
   mounted () {
+    console.log(this.guideData.currentStepNumber)
   }
 }
 </script>
