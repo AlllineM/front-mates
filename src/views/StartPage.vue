@@ -207,11 +207,17 @@ export default {
       this.showHint = true
       this.sendLog('start/profile')
     },
-    nextGuideStep () {
+    nextStep () {
+      this.guide.currentStepNumber++
+      localStorage.setItem('guide', JSON.stringify(this.guide))
+      this.sendLog('start/guide/step_' + this.guide.currentStepNumber)
+    },
+    processGuide () {
+      console.log(this.guide.currentStepNumber)
       let currentStep = this.guide.steps[this.guide.currentStepNumber]
       switch (this.guide.currentStepNumber) {
         case 0:
-          this.guide.currentStepNumber++
+          this.nextStep()
           break
         case 1:
           if (currentStep.progress > 1) {
@@ -219,22 +225,19 @@ export default {
             currentStep.text = 'Отлично, <b>oцени еще ' + currentStep.progress + ' фактов</b>'
             this.guide.steps[this.guide.currentStepNumber] = currentStep
           } else {
-            this.guide.currentStepNumber++
-            localStorage.setItem('guide', JSON.stringify(this.guide))
+            this.nextStep()
           }
           break
         case 2:
-          this.guide.currentStepNumber++
-          localStorage.setItem('guide', JSON.stringify(this.guide))
+          this.nextStep()
           break
       }
-      this.sendLog('start/guide/step_' + this.guide.currentStepNumber)
+      console.log(this.guide.currentStepNumber)
     },
     rate (action) {
       this.doHint(action)
-      console.log(this.guide.currentStepNumber)
       if (this.guide.currentStepNumber <= 2) {
-        this.nextGuideStep()
+        this.processGuide()
       }
       this.facts = JSON.parse(localStorage.getItem('firstFacts'))
       this.facts[this.fact.id - 1].status = this.rateData[action].status
@@ -261,14 +264,14 @@ export default {
       this.$router.push('login')
       this.sendLog('start/login')
       if (this.guide.currentStepNumber === 2) {
-        this.nextGuideStep()
+        this.processGuide()
       }
     },
     singUp () {
       this.$router.push('reg')
       this.sendLog('start/reg')
       if (this.guide.currentStepNumber === 2) {
-        this.nextGuideStep()
+        this.processGuide()
       }
     },
     setHints () {
