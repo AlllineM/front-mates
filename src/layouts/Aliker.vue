@@ -7,10 +7,10 @@
                         <b-navbar-item @click="fact">
                             <span class="material-icons">home <button-component text="домой"></button-component></span>
                         </b-navbar-item>
-                        <b-navbar-item @click="mates">
+                        <b-navbar-item v-bind:style="{ zIndex: guideMatesZindex }" @click="mates">
                             <span class="material-icons green">group <button-component text="мэтчи"></button-component></span>
                         </b-navbar-item>
-                        <b-navbar-item id="addFactButton" @click="addFact">
+                        <b-navbar-item v-bind:style="{ zIndex: guideAddFactZindex }" @click="addFact">
                             <span class="material-icons">add_circle <button-component text="добавить факт"></button-component></span>
                         </b-navbar-item>
 
@@ -43,6 +43,14 @@
     computed: {
       balance () {
         return this.$store.state.auth.balance
+      },
+      guideAddFactZindex: function () {
+        let guide = JSON.parse(localStorage.getItem('guide'))
+        return guide.currentStepNumber === 3 ? 3 : 2
+      },
+      guideMatesZindex: function () {
+        let guide = JSON.parse(localStorage.getItem('guide'))
+        return guide.currentStepNumber === 4 ? 3 : 2
       }
     },
     methods: {
@@ -94,10 +102,6 @@ html, body, #aliker, #background{
 
 .navbar-burger {
     display: none;
-}
-
-#addFactButton {
-    z-index: 3;
 }
 </style>
 

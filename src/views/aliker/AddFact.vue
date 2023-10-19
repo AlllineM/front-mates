@@ -51,6 +51,10 @@
       }
     },
     methods: {
+      nextGuideStep () {
+        this.guide.currentStepNumber++
+        localStorage.setItem('guide', JSON.stringify(this.guide))
+      },
       reg () {
         const str = JSON.stringify({
           body: this.body
@@ -61,7 +65,8 @@
             this.body = ''
             this.showModal = true
             if (this.guide.currentStepNumber === 3) {
-              this.nextStep()
+              this.nextGuideStep()
+              this.$router.push('fact')
             }
           })
           .catch((error) => {
