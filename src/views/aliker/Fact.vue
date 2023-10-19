@@ -254,7 +254,7 @@
     },
     computed: {
       guideHeaderHintZindex: function () {
-        if (this.guide.currentStepNumber === 3) {
+        if (this.guide.currentStepNumber === 3 || this.guide.currentStepNumber === 4) {
           return 3
         } else {
           return 2
