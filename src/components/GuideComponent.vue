@@ -1,14 +1,24 @@
 <template>
     <div id="guide">
-        <Start ref="guide" />
+        <div v-if="this.guide.currentStepNumber >= 0 && this.guide.currentStepNumber <= 1" class="column">
+            <div class="notification">
+                <div class="content">
+                    <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                </div>
+            </div>
+        </div>
+        <div v-if="this.guide.currentStepNumber === 2" class="column">
+            <div class="notification">
+                <div class="content">
+                    <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
 
 <script>
-import Start from '../views/StartPage.vue'
-
 export default {
-  components: {Start},
   data () {
     return {
       guide: {
@@ -61,6 +71,22 @@ export default {
           break
       }
       console.log(this.guide.currentStepNumber)
+    }
+  },
+  computed: {
+    guideHintZindex: function () {
+      if (this.guide.currentStepNumber >= 0 && this.guide.currentStepNumber <= 1) {
+        return 3
+      } else {
+        return 2
+      }
+    },
+    guideRegHintZindex: function () {
+      if (this.guide.currentStepNumber >= 2) {
+        return 3
+      } else {
+        return 2
+      }
     }
   },
   mounted () {
