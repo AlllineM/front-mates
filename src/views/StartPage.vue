@@ -112,7 +112,7 @@
                 </div>
                 <div class="columns is-mobile">
                     <div class="column has-text-centered is-outlined">
-                        <b-button type="is-success" outlined @click="showWelcomeModal = false">Начать</b-button>
+                        <b-button type="is-success" outlined @click="showWelcomeModal = false">Начать обучение</b-button>
                     </div>
                 </div>
             </div>
@@ -170,8 +170,7 @@ export default {
             text: 'Отлично, <b>oцени еще 7 фактов</b>'
           },
           {
-            text: 'Теперь можно посмотреть мэтчи - список похожих на тебя людей. ' +
-                'Или написать о себе. Для этого нужно зарегистрироваться. '
+            text: 'Теперь можно написать о себе или получить мэтчи - список похожих на тебя людей. Для этого нужно зарегистрироваться. '
           },
           {
             text: 'Отлично. Чтобы рекомендации были точнее, напиши любой факт о себе. Он будет анонимно показываться другим пользователям'
