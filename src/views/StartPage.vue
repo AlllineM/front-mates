@@ -26,9 +26,15 @@
             <br>
             <br>
             <br>
+            <guide-component ref="guide"></guide-component>
             <div id="main-content" class="columns is-centered">
                 <div id="fact" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                    <guide-component ref="guide"></guide-component>
+                    <div class="column">
+                        <div class="notification">
+                            <div class="content">
+                            </div>
+                        </div>
+                    </div>
                     <div class="container">
                         <div class="columns is-mobile">
                             <div class="column has-text-centered">
@@ -65,7 +71,12 @@
             </div>
             <div class="columns is-centered">
                 <div id="registration" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                    <guide-component ref="guide"></guide-component>
+                    <div class="column">
+                        <div class="notification">
+                            <div class="content">
+                            </div>
+                        </div>
+                    </div>
                     <div class="columns is-mobile">
                         <div class="column has-text-centered is-outlined">
                             <telegram-login></telegram-login>
@@ -275,6 +286,22 @@ export default {
     }
   },
   components: { GuideComponent },
+  computed: {
+    guideHintZindex: function () {
+      if (this.$refs.guide.guideData.currentStepNumber >= 0 && this.$refs.guide.guideDatacurrentStepNumber <= 1) {
+        return 3
+      } else {
+        return 2
+      }
+    },
+    guideRegHintZindex: function () {
+      if (this.$refs.guide.guideData.currentStepNumber >= 2) {
+        return 3
+      } else {
+        return 2
+      }
+    }
+  },
   mounted () {
     this.setHints()
     this.getFirstFacts()
