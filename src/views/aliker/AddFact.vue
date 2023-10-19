@@ -46,7 +46,8 @@
         url: localStorage.getItem('url'),
         body: '',
         showModal: false,
-        error: null
+        error: null,
+        guide: JSON.parse(localStorage.getItem('guide'))
       }
     },
     methods: {
@@ -59,6 +60,9 @@
           .then((response) => {
             this.body = ''
             this.showModal = true
+            if (this.guide.currentStepNumber === 3) {
+              this.nextStep()
+            }
           })
           .catch((error) => {
             console.log(error)
