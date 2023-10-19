@@ -23,6 +23,7 @@ import TelegramLoginComponent from './components/TelegramLoginComponent.vue'
 import AgreementComponent from './components/AgreementComponent.vue'
 import PrivacyComponent from './components/PrivacyComponent.vue'
 import LegalComponent from './components/LegalComponent.vue'
+import GuideComponent from './components/GuideComponent.vue'
 
 localStorage.setItem('url', 'http://localhost:7777/api/v.0/')
 
@@ -37,6 +38,7 @@ Vue.component('unread-message', UnreadMessage)
 Vue.component('agreement-component', AgreementComponent)
 Vue.component('privacy-component', PrivacyComponent)
 Vue.component('legal-component', LegalComponent)
+Vue.component('guide', GuideComponent)
 
 Vue.use(Buefy)
 Vue.use(VueAxios, axios)
