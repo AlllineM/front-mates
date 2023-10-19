@@ -26,9 +26,8 @@
             <br>
             <br>
             <br>
-            <guide-component ref="guide"></guide-component>
             <div id="main-content" class="columns is-centered">
-                <div id="fact" v-bind:style="{ zIndex: this.$refs.guide.guideHintZindex }" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
+                <div id="fact" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
                     <guide-component ref="guide"></guide-component>
                     <div class="container">
                         <div class="columns is-mobile">
@@ -65,7 +64,7 @@
                 </div>
             </div>
             <div class="columns is-centered">
-                <div id="registration" v-bind:style="{ zIndex: this.$refs.guide.guideRegHintZindex }" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
+                <div id="registration" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
                     <guide-component ref="guide"></guide-component>
                     <div class="columns is-mobile">
                         <div class="column has-text-centered is-outlined">
