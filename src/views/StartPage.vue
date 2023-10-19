@@ -178,7 +178,7 @@ export default {
           }
         ]
       },
-      showModal: false,hints
+      showModal: false,
       showHint: false,
       showWelcomeModal: false,
       showAgreementModal: false,
@@ -230,12 +230,7 @@ export default {
           }
           break
         case 2:
-          if (currentStep.progress > 1) {
-            currentStep.progress--
-            this.guide.steps[this.guide.currentStepNumber] = currentStep
-          } else {
-            this.nextStep()
-          }
+          this.nextStep()
           break
       }
       console.log(this.guide.currentStepNumber)

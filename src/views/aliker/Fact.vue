@@ -175,7 +175,9 @@
         showHint: false,
         text: '',
         hints: JSON.parse(localStorage.getItem('hints')),
-        guide: JSON.parse(localStorage.getItem('guide')),
+        guide: JSON.parse(localStorage.getItem('guide'))
+      }
+    },
     methods: {
       doHint (action) {
         if (this.hints[action]) {
