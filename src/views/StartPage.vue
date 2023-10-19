@@ -220,19 +220,21 @@ export default {
             this.guide.steps[this.guide.currentStepNumber] = currentStep
           } else {
             this.guide.currentStepNumber++
+            localStorage.setItem('guide', JSON.stringify(this.guide))
           }
           break
         case 2:
           this.guide.currentStepNumber++
+          localStorage.setItem('guide', JSON.stringify(this.guide))
           break
       }
+      this.sendLog('start/guide/step_' + this.guide.currentStepNumber)
     },
     rate (action) {
       this.doHint(action)
       console.log(this.guide.currentStepNumber)
       if (this.guide.currentStepNumber <= 2) {
         this.nextGuideStep()
-        this.sendLog('start/guide/step_' + this.guide.currentStepNumber)
       }
       this.facts = JSON.parse(localStorage.getItem('firstFacts'))
       this.facts[this.fact.id - 1].status = this.rateData[action].status
@@ -258,10 +260,16 @@ export default {
     singIn () {
       this.$router.push('login')
       this.sendLog('start/login')
+      if (this.guide.currentStepNumber === 2) {
+        this.nextGuideStep()
+      }
     },
     singUp () {
       this.$router.push('reg')
       this.sendLog('start/reg')
+      if (this.guide.currentStepNumber === 2) {
+        this.nextGuideStep()
+      }
     },
     setHints () {
       this.hints = {
