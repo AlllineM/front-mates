@@ -54,6 +54,12 @@
     },
     methods: {
       mates () {
+        let guide = JSON.parse(localStorage.getItem('guide'))
+        // если во время обучения первый раз кликает на мэтов
+        if (guide.currentStepNumber === 4 && guide.steps[4].progress === 2) {
+          guide.steps[3].progress--
+          localStorage.setItem('guide', JSON.stringify(guide))
+        }
         this.$router.push('mates')
       },
       fact () {
