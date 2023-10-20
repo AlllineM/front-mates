@@ -7,10 +7,10 @@
                         <b-navbar-item @click="fact">
                             <span class="material-icons">home <button-component text="домой"></button-component></span>
                         </b-navbar-item>
-                        <b-navbar-item v-bind:style="{ zIndex: guideMatesZindex }" @click="mates">
+                        <b-navbar-item id="matesHeaderButton" v-bind:style="{ zIndex: guideMatesZindex }" @click="mates">
                             <span class="material-icons green">group <button-component text="мэтчи"></button-component></span>
                         </b-navbar-item>
-                        <b-navbar-item v-bind:style="{ zIndex: guideAddFactZindex }" @click="addFact">
+                        <b-navbar-item id="addFactHeaderButton" v-bind:style="{ zIndex: guideAddFactZindex }" @click="addFact">
                             <span class="material-icons">add_circle <button-component text="добавить факт"></button-component></span>
                         </b-navbar-item>
 
@@ -37,7 +37,8 @@
     name: 'Aliker',
     data () {
       return {
-        url: localStorage.getItem('url')
+        url: localStorage.getItem('url'),
+        currentStep: -1
       }
     },
     computed: {
@@ -45,12 +46,10 @@
         return this.$store.state.auth.balance
       },
       guideAddFactZindex: function () {
-        let guide = JSON.parse(localStorage.getItem('guide'))
-        return guide.currentStepNumber === 3 ? 3 : 2
+        return this.$store.state.auth.guideAddFactZindex
       },
       guideMatesZindex: function () {
-        let guide = JSON.parse(localStorage.getItem('guide'))
-        return guide.currentStepNumber === 4 ? 3 : 2
+        return this.$store.state.auth.guideMatesZindex
       }
     },
     methods: {

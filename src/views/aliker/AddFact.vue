@@ -67,6 +67,8 @@
             if (this.guide.currentStepNumber === 3) {
               this.nextGuideStep()
               this.$router.push('fact')
+              this.$store.state.auth.guideMatesZindex = 3
+              this.$store.state.auth.guideAddFactZindex = 2
             }
           })
           .catch((error) => {

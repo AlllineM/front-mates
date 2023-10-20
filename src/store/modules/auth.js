@@ -3,6 +3,8 @@ import cookie from 'vue-cookies'
 
 const state = {
   balance: 0,
+  guideMatesZindex: 2,
+  guideAddFactZindex: 3,
   status: '',
   token: localStorage.getItem('token') || '',
   telegramToken: cookie.get('stel_token') || ''
