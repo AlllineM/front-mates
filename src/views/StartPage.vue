@@ -112,7 +112,7 @@
                 </div>
                 <div class="columns is-mobile">
                     <div class="column has-text-centered is-outlined">
-                        <b-button type="is-success" outlined @click="showWelcomeModal = false">Начать обучение</b-button>
+                        <b-button type="is-success" outlined @click="showWelcomeModal = false">Начать</b-button>
                     </div>
                 </div>
             </div>

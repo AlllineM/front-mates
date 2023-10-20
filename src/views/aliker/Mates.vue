@@ -140,11 +140,6 @@
       }
     },
     mounted () {
-      if (this.hints.mates) {
-        this.doHint()
-        this.hints.mates = false
-        localStorage.setItem('hints', JSON.stringify(this.hints))
-      }
       this.getMates()
       this.getUnreadCount()
     }
