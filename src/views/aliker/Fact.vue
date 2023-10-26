@@ -1,9 +1,9 @@
 <template>
     <div id="fact" class="fact">
-        <div v-if="(this.guide.currentStepNumber === 3 || this.guide.currentStepNumber === 4) && (this.guide.steps[this.guide.currentStepNumber] && this.guide.steps[this.guide.currentStepNumber].text)" class="column">
+        <div v-if="(this.$store.state.guide.currentStep === 3 || this.$store.state.guide.currentStep === 4) && (this.guide.steps[this.$store.state.guide.currentStep] && this.guide.steps[this.$store.state.guide.currentStep].text)" class="column">
             <div v-bind:style="{ zIndex: guideHeaderHintZindex }" class="notification">
                 <div class="content">
-                    <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                    <span v-html="this.guide.steps[this.$store.state.guide.currentStep].text"></span>
                 </div>
             </div>
         </div>
@@ -251,10 +251,11 @@
       }
       this.getRundomFact()
       localStorage.setItem('guide', JSON.stringify(this.guide))
+      console.log(this.$store.state.guide.currentStep)
     },
     computed: {
       guideHeaderHintZindex: function () {
-        if (this.guide.currentStepNumber === 3 || this.guide.currentStepNumber === 4) {
+        if (this.$store.state.guide.currentStep === 3 || this.$store.state.guide.currentStep === 4) {
           return 3
         } else {
           return 2

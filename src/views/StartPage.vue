@@ -157,7 +157,6 @@ export default {
         }
       },
       guide: {
-        currentStepNumber: 0,
         steps: [
           {
             // 0

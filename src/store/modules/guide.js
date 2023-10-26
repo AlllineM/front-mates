@@ -1,7 +1,5 @@
 const state = {
-  guideMatesZindex: 2,
-  guideAddFactZindex: 3,
-  currentStep: 0
+  currentStep: localStorage.getItem('guideCurrentStep') || 0
 }
 
 const getters = {
@@ -17,9 +15,9 @@ const mutations = {
 const actions = {
   nextStep ({commit}, data) {
     return new Promise((resolve, reject) => {
-      let guide = JSON.parse(localStorage.getItem('guide'))
-      guide.currentStepNumber++
-      localStorage.setItem('guide', JSON.stringify(guide))
+      let currentStep = localStorage.getItem('guideCurrentStep')
+      currentStep++
+      localStorage.setItem('guideCurrentStep', currentStep)
       commit('NEXT_STEP')
       resolve()
     })
