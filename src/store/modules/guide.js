@@ -1,3 +1,5 @@
+import axios from 'axios'
+
 const state = {
   currentStep: JSON.parse(localStorage.getItem('guideCurrentStep')) || 0
 }
@@ -13,11 +15,17 @@ const mutations = {
 }
 
 const actions = {
-  nextStep ({commit}, data) {
+  nextStep ({commit}, action) {
     return new Promise((resolve, reject) => {
       let currentStep = JSON.parse(localStorage.getItem('guideCurrentStep'))
       currentStep++
       localStorage.setItem('guideCurrentStep', JSON.stringify(currentStep))
+      if (action) {
+        let logData = {
+          action: action
+        }
+        axios.post(localStorage.getItem('url') + 'log/create', JSON.stringify(logData))
+      }
       commit('NEXT_STEP')
       resolve()
     })
