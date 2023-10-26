@@ -240,7 +240,6 @@ export default {
           this.nextStep()
           break
       }
-      console.log(this.guide.currentStepNumber)
     },
     rate (action) {
       this.doHint(action)
@@ -338,6 +337,11 @@ export default {
         action: action
       }
       this.axios.post(localStorage.getItem('url') + 'log/create', JSON.stringify(logData))
+    },
+    setGuide () {
+      if (this.$store.state.guide.currentStep === 0) {
+        localStorage.setItem('guide', JSON.stringify(this.guide))
+      }
     }
   },
   computed: {
@@ -360,7 +364,7 @@ export default {
     this.setHints()
     this.getFirstFacts()
     this.sendLog('start')
-    localStorage.setItem('guide', JSON.stringify(this.guide))
+    this.setGuide()
     this.calculateScreenHeight()
   }
 }

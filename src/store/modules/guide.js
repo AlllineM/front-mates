@@ -1,7 +1,7 @@
 const state = {
   guideMatesZindex: 2,
   guideAddFactZindex: 3,
-  guideCurrentStep: 0
+  currentStep: 0
 }
 
 const getters = {
