@@ -117,6 +117,10 @@
           })
       },
       mateCard (mateId, mateNick) {
+        let currentStep = this.$store.state.guide.currentStep
+        if (currentStep === 6) {
+          this.$store.dispatch('guide/nextStep')
+        }
         this.$router.push({
           path: '/mate-card',
           query: {

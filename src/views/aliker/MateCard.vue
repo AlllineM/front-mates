@@ -12,6 +12,14 @@
             </div>
         </div>
 
+        <div v-if="this.$store.state.guide.currentStep === 7 && (this.guide.steps[this.$store.state.guide.currentStep] && this.guide.steps[this.$store.state.guide.currentStep].text)" class="column">
+            <div v-bind:style="{ zIndex: guideHeaderHintZindex }" class="notification">
+                <div class="content">
+                    <span v-html="this.guide.steps[this.$store.state.guide.currentStep].text"></span>
+                </div>
+            </div>
+        </div>
+
         <div class="facts">
             <div class="box" v-if="'yours' in facts && facts.yours.length != 0">
                 <div class="columns is-mobile">
@@ -94,7 +102,8 @@
         url: localStorage.getItem('url'),
         postBody: {
           alikerId: this.$route.query.mateId
-        }
+        },
+        guide: JSON.parse(localStorage.getItem('guide'))
       }
     },
     methods: {
