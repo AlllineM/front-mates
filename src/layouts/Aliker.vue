@@ -53,10 +53,9 @@
       guideMatesZindex: function () {
         // без объявление переменной не работает, блять
         let currentStep = this.$store.state.guide.currentStep
-        return currentStep === 5 ? 3 : 2
+        return currentStep >= 5 ? 3 : 2
       },
       isBackgroundHidden: function () {
-        console.log('backrg')
         let currentStep = this.$store.state.guide.currentStep
         if (currentStep >= 3 && currentStep < 10) {
           return 'hiddenBackgound'
@@ -67,11 +66,10 @@
     },
     methods: {
       mates () {
-        let guide = JSON.parse(localStorage.getItem('guide'))
-        // если во время обучения первый раз кликает на мэтов
-        if (guide.currentStepNumber === 4) {
-          guide.currentStepNumber++
-          localStorage.setItem('guide', JSON.stringify(guide))
+        // если во время обучения первый раз кликает на мэйтов
+        let currentStep = this.$store.state.guide.currentStep
+        if (currentStep === 5) {
+          this.$store.dispatch('guide/nextStep')
         }
         this.$router.push('mates')
       },

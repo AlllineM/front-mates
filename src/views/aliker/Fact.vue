@@ -1,6 +1,6 @@
 <template>
     <div id="fact" class="fact" v-bind:class="isBackgroundHidden">
-        <div v-if="(this.$store.state.guide.currentStep === 3 || this.$store.state.guide.currentStep === 4) && (this.guide.steps[this.$store.state.guide.currentStep] && this.guide.steps[this.$store.state.guide.currentStep].text)" class="column">
+        <div v-if="(this.$store.state.guide.currentStep === 3 || this.$store.state.guide.currentStep === 5) && (this.guide.steps[this.$store.state.guide.currentStep] && this.guide.steps[this.$store.state.guide.currentStep].text)" class="column">
             <div v-bind:style="{ zIndex: guideHeaderHintZindex }" class="notification">
                 <div class="content">
                     <span v-html="this.guide.steps[this.$store.state.guide.currentStep].text"></span>
@@ -256,7 +256,7 @@
     },
     computed: {
       guideHeaderHintZindex: function () {
-        if (this.$store.state.guide.currentStep === 3 || this.$store.state.guide.currentStep === 4) {
+        if (this.$store.state.guide.currentStep === 3 || this.$store.state.guide.currentStep === 5) {
           return 3
         } else {
           return 2
