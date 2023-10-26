@@ -46,7 +46,7 @@
         return this.$store.state.auth.balance
       },
       guideAddFactZindex: function () {
-        return this.$store.state.auth.guideAddFactZindex
+        return this.$store.dispatch('guide/getAddFactZindex')
       },
       guideMatesZindex: function () {
         return this.$store.state.auth.guideMatesZindex

@@ -23,6 +23,9 @@ const actions = {
       commit('NEXT_STEP')
       resolve()
     })
+  },
+  getAddFactZindex ({commit}, data) {
+    return state.currentStep === 3 ? 3 : 2
   }
 }
 
