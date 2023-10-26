@@ -418,16 +418,4 @@ html, body, #start-page, #background{
 #registration {
     background: white;
 }
-.hiddenBackgound:after {
-    --zIndexVar: 2;
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: black;
-    z-index: var(--zIndexVar);
-    opacity: 0.7;
-}
 </style>
