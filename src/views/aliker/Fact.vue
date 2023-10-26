@@ -225,10 +225,11 @@
         this.$router.push('fact')
       },
       addFact () {
-        let guide = JSON.parse(localStorage.getItem('guide'))
-        if (guide.currentStepNumber === 3) {
-          guide.currentStepNumber++
-          localStorage.setItem('guide', JSON.stringify(guide))
+        // если во время обучения первый раз кликает на "добавить факт"
+        let currentStep = this.$store.state.guide.currentStep
+        if (currentStep === 3) {
+          this.$store.dispatch('guide/nextStep')
+          // this.sendLog('fact/guide/step_' + this.$store.state.guide.currentStep)
         }
         this.$router.push('add-fact')
       },

@@ -48,12 +48,12 @@
       guideAddFactZindex: function () {
         // без объявление переменной не работает, блять
         let currentStep = this.$store.state.guide.currentStep
-        return currentStep === 3 ? 3 : 2
+        return currentStep === 3 || currentStep === 4 ? 3 : 2
       },
       guideMatesZindex: function () {
         // без объявление переменной не работает, блять
         let currentStep = this.$store.state.guide.currentStep
-        return currentStep === 4 ? 3 : 2
+        return currentStep === 5 ? 3 : 2
       },
       isBackgroundHidden: function () {
         console.log('backrg')
@@ -79,11 +79,11 @@
         this.$router.push('fact')
       },
       addFact () {
-        let guide = JSON.parse(localStorage.getItem('guide'))
         // если во время обучения первый раз кликает на "добавить факт"
-        if (guide.currentStepNumber === 3 && guide.steps[3].progress === 2) {
-          guide.steps[3].progress--
-          localStorage.setItem('guide', JSON.stringify(guide))
+        let currentStep = this.$store.state.guide.currentStep
+        if (currentStep === 3) {
+          this.$store.dispatch('guide/nextStep')
+          // this.sendLog('fact/guide/step_' + this.$store.state.guide.currentStep)
         }
         this.$router.push('add-fact')
       },
