@@ -460,8 +460,10 @@ html, body, #start-page, #background{
 
 #fact {
     background: white;
+    position: relative;
 }
 #registration {
     background: white;
+    position: relative;
 }
 </style>
