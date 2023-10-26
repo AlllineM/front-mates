@@ -7,7 +7,7 @@
             <a class="is-text" @click="showMateCard(alikerId, mateNick)"> &nbsp;посмотреть сходство</a>
         </div>
         <div v-if="this.$store.state.guide.currentStep === 8 && (this.guide && this.guide && this.guide.steps[this.$store.state.guide.currentStep] && this.guide.steps[this.$store.state.guide.currentStep].text)" class="column">
-            <div v-bind:style="{ zIndex: guideHeaderHintZindex }" class="notification">
+            <div class="notification">
                 <div class="content">
                     <span v-html="this.guide.steps[this.$store.state.guide.currentStep].text"></span>
                 </div>

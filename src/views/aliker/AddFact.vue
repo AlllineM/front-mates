@@ -1,5 +1,12 @@
 <template>
     <div id="idfact">
+        <div v-if="this.$store.state.guide.currentStep === 4 && (this.guide && this.guide.steps[this.$store.state.guide.currentStep] && this.guide.steps[this.$store.state.guide.currentStep].text)" class="column">
+            <div class="notification">
+                <div class="content">
+                    <span v-html="this.guide.steps[this.$store.state.guide.currentStep].text"></span>
+                </div>
+            </div>
+        </div>
         <div class="box">
             <div class="container">
                 <form v-on:submit.prevent="reg" novalidate>
