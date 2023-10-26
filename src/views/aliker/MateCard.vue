@@ -118,6 +118,10 @@
           })
       },
       sendMessage (alikerId, mateNick) {
+        let currentStep = this.$store.state.guide.currentStep
+        if (currentStep === 7) {
+          this.$store.dispatch('guide/nextStep')
+        }
         this.$router.push({
           path: '/messages',
           query: {

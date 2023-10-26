@@ -4,7 +4,7 @@
             <header id="header">
                 <b-navbar type="is-dark" class="is-centered" v-bind:class="isBackgroundHidden">
                     <template slot="brand">
-                        <b-navbar-item @click="fact">
+                        <b-navbar-item @click="fact" v-bind:style="{ zIndex: guideHomeZindex }">
                             <span class="material-icons">home <button-component text="домой"></button-component></span>
                         </b-navbar-item>
                         <b-navbar-item id="matesHeaderButton" v-bind:style="{ zIndex: guideMatesZindex }" @click="mates">
@@ -45,6 +45,11 @@
       balance () {
         return this.$store.state.auth.balance
       },
+      guideHomeZindex: function () {
+        // без объявление переменной не работает, блять
+        let currentStep = this.$store.state.guide.currentStep
+        return currentStep === 8 || currentStep === 4 ? 3 : 2
+      },
       guideAddFactZindex: function () {
         // без объявление переменной не работает, блять
         let currentStep = this.$store.state.guide.currentStep
@@ -53,7 +58,7 @@
       guideMatesZindex: function () {
         // без объявление переменной не работает, блять
         let currentStep = this.$store.state.guide.currentStep
-        return currentStep >= 5 ? 3 : 2
+        return currentStep >= 5 && currentStep <= 7 ? 3 : 2
       },
       isBackgroundHidden: function () {
         let currentStep = this.$store.state.guide.currentStep

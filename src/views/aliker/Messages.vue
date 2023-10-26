@@ -6,6 +6,13 @@
             <b v-else> пользователем №{{alikerId}}</b>
             <a class="is-text" @click="showMateCard(alikerId, mateNick)"> &nbsp;посмотреть сходство</a>
         </div>
+        <div v-if="this.$store.state.guide.currentStep === 8 && (this.guide && this.guide && this.guide.steps[this.$store.state.guide.currentStep] && this.guide.steps[this.$store.state.guide.currentStep].text)" class="column">
+            <div v-bind:style="{ zIndex: guideHeaderHintZindex }" class="notification">
+                <div class="content">
+                    <span v-html="this.guide.steps[this.$store.state.guide.currentStep].text"></span>
+                </div>
+            </div>
+        </div>
         <div class="box">
             <div class="container">
                 <form v-on:submit.prevent="reg" novalidate>
@@ -49,7 +56,8 @@
         alikerId: this.$route.query.alikerId,
         mateNick: this.$route.query.mateNick,
         messages: null,
-        showModal: false
+        showModal: false,
+        guide: JSON.parse(localStorage.getItem('guide'))
       }
     },
     methods: {
