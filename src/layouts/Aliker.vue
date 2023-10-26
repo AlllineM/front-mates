@@ -2,7 +2,7 @@
     <div id="aliker" class="columns is-centered">
         <div id="background" class="column is-10-tablet is-8-desktop is-7-widescreen">
             <header id="header">
-                <b-navbar type="is-dark" class="is-centered">
+                <b-navbar type="is-dark" class="is-centered" v-bind:class="isBackgroundHidden">
                     <template slot="brand">
                         <b-navbar-item @click="fact">
                             <span class="material-icons">home <button-component text="домой"></button-component></span>
@@ -50,6 +50,14 @@
       },
       guideMatesZindex: function () {
         return this.$store.dispatch('guide/getMatesZindex')
+      },
+      isBackgroundHidden: function () {
+        let currentStep = this.$store.state.guide.currentStep
+        if (currentStep >= 3 && currentStep < 10) {
+          return 'hiddenBackgound'
+        } else {
+          return ''
+        }
       }
     },
     methods: {
@@ -107,17 +115,6 @@ html, body, #aliker, #background{
 
 .navbar-burger {
     display: none;
-}
-nav:after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: black;
-    z-index: 2;
-    opacity: 0.7;
 }
 </style>
 

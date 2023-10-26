@@ -1,5 +1,5 @@
 <template>
-    <div id="fact" class="fact">
+    <div id="fact" class="fact" v-bind:class="isBackgroundHidden">
         <div v-if="(this.$store.state.guide.currentStep === 3 || this.$store.state.guide.currentStep === 4) && (this.guide.steps[this.$store.state.guide.currentStep] && this.guide.steps[this.$store.state.guide.currentStep].text)" class="column">
             <div v-bind:style="{ zIndex: guideHeaderHintZindex }" class="notification">
                 <div class="content">
@@ -261,32 +261,15 @@
         } else {
           return 2
         }
+      },
+      isBackgroundHidden: function () {
+        let currentStep = this.$store.state.guide.currentStep
+        if (currentStep >= 0 && currentStep < 10) {
+          return 'hiddenBackgound'
+        } else {
+          return ''
+        }
       }
     }
   }
 </script>
-
-<style>
-#fact:after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: black;
-    z-index: 2;
-    opacity: 0.7;
-}
-nav:after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: black;
-    z-index: 2;
-    opacity: 0.7;
-}
-</style>
