@@ -10,6 +10,13 @@
                 </b-button>
             </div>
         </div>
+        <div v-if="this.guide.currentStepNumber === 5 && (this.guide.steps[this.guide.currentStepNumber] && this.guide.steps[this.guide.currentStepNumber].text)" class="column">
+            <div v-bind:style="{ zIndex: guideHeaderHintZindex }" class="notification">
+                <div class="content">
+                    <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                </div>
+            </div>
+        </div>
         <div class="box columns is-mobile">
             <div class="column has-text-centered is-one-third"><b>ник</b></div>
             <div class="column has-text-right is-two-thirds">
@@ -76,7 +83,8 @@
         showHint: false,
         hints: JSON.parse(localStorage.getItem('hints')),
         text: null,
-        cnt: null
+        cnt: null,
+        guide: JSON.parse(localStorage.getItem('guide'))
       }
     },
     methods: {
@@ -135,7 +143,7 @@
       },
       doHint () {
         this.text = 'Здесь люди, у которых наибольшее сходство с тобой. ' +
-          'Чтобы увидеть, в чем вы совпали, кликни на ник. Для более точных рекомендаций ставь оценки (минимум 50)'
+          'Чтобы увидеть, в чем вы совпали, кликни на ник. Для более точных рекомендаций ставь оценки, чем больше, тем лучше'
         this.showHint = true
       }
     },
