@@ -9,14 +9,19 @@ const getters = {
 }
 
 const mutations = {
+  NEXT_STEP (state) {
+    state.currentStep = state.currentStep + 1
+  }
 }
 
 const actions = {
-  nextGuideStep ({commit}, data) {
+  nextStep ({commit}, data) {
     return new Promise((resolve, reject) => {
       let guide = JSON.parse(localStorage.getItem('guide'))
       guide.currentStepNumber++
       localStorage.setItem('guide', JSON.stringify(guide))
+      commit('NEXT_STEP')
+      resolve()
     })
   }
 }

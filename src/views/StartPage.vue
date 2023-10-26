@@ -28,10 +28,10 @@
             <br>
             <div id="main-content" class="columns is-centered">
                 <div id="fact" v-bind:style="{ zIndex: guideHintZindex }" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                    <div v-if="this.guide.currentStepNumber >= 0 && this.guide.currentStepNumber <= 1" class="column">
+                    <div v-if="this.$store.state.guide.currentStep >= 0 && this.$store.state.guide.currentStep <= 1" class="column">
                         <div class="notification">
                             <div class="content">
-                                <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                                <span v-html="this.guide.steps[this.$store.state.guide.currentStep].text"></span>
                             </div>
                         </div>
                     </div>
@@ -71,10 +71,10 @@
             </div>
             <div class="columns is-centered">
                 <div id="registration" v-bind:style="{ zIndex: guideRegHintZindex }" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                    <div v-if="this.guide.currentStepNumber === 2" class="column">
+                    <div v-if="this.$store.state.guide.currentStep === 2" class="column">
                         <div class="notification">
                             <div class="content">
-                                <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                                <span v-html="this.guide.steps[this.$store.state.guide.currentStep].text"></span>
                             </div>
                         </div>
                     </div>
@@ -216,14 +216,12 @@ export default {
       this.sendLog('start/profile')
     },
     nextStep () {
-      this.guide.currentStepNumber++
-      localStorage.setItem('guide', JSON.stringify(this.guide))
-      this.sendLog('start/guide/step_' + this.guide.currentStepNumber)
+      this.$store.dispatch('guide/nextStep')
+      this.sendLog('start/guide/step_' + this.$store.state.guide.currentStep)
     },
     processGuide () {
-      console.log(this.guide.currentStepNumber)
-      let currentStep = this.guide.steps[this.guide.currentStepNumber]
-      switch (this.guide.currentStepNumber) {
+      let currentStep = this.guide.steps[this.$store.state.guide.currentStep]
+      switch (this.$store.state.guide.currentStep) {
         case 0:
           this.nextStep()
           break
@@ -231,7 +229,7 @@ export default {
           if (currentStep.progress > 1) {
             currentStep.progress--
             currentStep.text = 'Отлично, <b>oцени еще ' + currentStep.progress + ' фактов</b>'
-            this.guide.steps[this.guide.currentStepNumber] = currentStep
+            this.guide.steps[this.$store.state.guide.currentStep] = currentStep
           } else {
             this.nextStep()
           }
@@ -243,7 +241,7 @@ export default {
     },
     rate (action) {
       this.doHint(action)
-      if (this.guide.currentStepNumber <= 2) {
+      if (this.$store.state.guide.currentStep <= 2) {
         this.processGuide()
       }
       this.facts = JSON.parse(localStorage.getItem('firstFacts'))
@@ -270,14 +268,14 @@ export default {
     singIn () {
       this.$router.push('login')
       this.sendLog('start/login')
-      if (this.guide.currentStepNumber === 2) {
+      if (this.$store.state.guide.currentStep === 2) {
         this.processGuide()
       }
     },
     singUp () {
       this.$router.push('reg')
       this.sendLog('start/reg')
-      if (this.guide.currentStepNumber === 2) {
+      if (this.$store.state.guide.currentStep === 2) {
         this.processGuide()
       }
     },
@@ -346,14 +344,14 @@ export default {
   },
   computed: {
     guideHintZindex: function () {
-      if (this.guide.currentStepNumber >= 0 && this.guide.currentStepNumber <= 1) {
+      if (this.$store.state.guide.currentStep >= 0 && this.$store.state.guide.currentStep <= 1) {
         return 3
       } else {
         return 2
       }
     },
     guideRegHintZindex: function () {
-      if (this.guide.currentStepNumber >= 2) {
+      if (this.$store.state.guide.currentStep >= 2) {
         return 3
       } else {
         return 2
