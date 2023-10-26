@@ -225,7 +225,6 @@ export default {
     },
     nextStep () {
       this.$store.dispatch('guide/nextStep')
-      this.sendLog('start/guide/step_' + this.$store.state.guide.currentStep)
     },
     processGuide () {
       let currentStep = this.guide.steps[this.$store.state.guide.currentStep]

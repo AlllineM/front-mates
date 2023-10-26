@@ -82,7 +82,7 @@
         // если во время обучения первый раз кликает на "добавить факт"
         let currentStep = this.$store.state.guide.currentStep
         if (currentStep === 3) {
-          this.$store.dispatch('guide/nextStep', 'fact/guide/step_' + currentStep)
+          this.$store.dispatch('guide/nextStep')
         }
         this.$router.push('add-fact')
       },
