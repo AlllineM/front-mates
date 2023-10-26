@@ -264,7 +264,7 @@
       },
       isBackgroundHidden: function () {
         let currentStep = this.$store.state.guide.currentStep
-        if (currentStep >= 0 && currentStep < 10) {
+        if (currentStep >= 0 && currentStep <= 8) {
           return 'hiddenBackgound'
         } else {
           return ''

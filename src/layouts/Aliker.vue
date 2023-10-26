@@ -48,7 +48,7 @@
       guideHomeZindex: function () {
         // без объявление переменной не работает, блять
         let currentStep = this.$store.state.guide.currentStep
-        return currentStep === 8 || currentStep === 4 ? 3 : 2
+        return currentStep === 8 ? 3 : 2
       },
       guideAddFactZindex: function () {
         // без объявление переменной не работает, блять
@@ -62,7 +62,7 @@
       },
       isBackgroundHidden: function () {
         let currentStep = this.$store.state.guide.currentStep
-        if (currentStep >= 3 && currentStep < 10) {
+        if (currentStep >= 3 && currentStep <= 8) {
           return 'hiddenBackgound'
         } else {
           return ''
@@ -79,6 +79,11 @@
         this.$router.push('mates')
       },
       fact () {
+        // если во время обучения первый раз кликает домой
+        let currentStep = this.$store.state.guide.currentStep
+        if (currentStep === 8) {
+          this.$store.dispatch('guide/nextStep')
+        }
         this.$router.push('fact')
       },
       addFact () {
