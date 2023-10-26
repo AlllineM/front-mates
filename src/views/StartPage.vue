@@ -276,7 +276,10 @@ export default {
         case 1:
           if (currentStep.progress > 1) {
             currentStep.progress--
-            currentStep.text = 'Отлично, <b>oцени еще ' + currentStep.progress + ' фактов</b>'
+            currentStep.text =
+                '<b>Шаг 2 из 9</b>' +
+                '<br><br>' +
+                'Отлично, <b>oцени еще ' + currentStep.progress + ' фактов</b>'
             this.guide.steps[this.$store.state.guide.currentStep] = currentStep
           } else {
             this.nextStep()
