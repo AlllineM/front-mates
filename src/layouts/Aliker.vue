@@ -49,7 +49,7 @@
         return this.$store.dispatch('guide/getAddFactZindex')
       },
       guideMatesZindex: function () {
-        return this.$store.state.auth.guideMatesZindex
+        return this.$store.dispatch('guide/getMatesZindex')
       }
     },
     methods: {
