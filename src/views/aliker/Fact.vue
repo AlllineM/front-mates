@@ -252,6 +252,7 @@
       this.getRundomFact()
       localStorage.setItem('guide', JSON.stringify(this.guide))
       console.log(this.$store.state.guide.currentStep)
+      console.log(this.guide)
     },
     computed: {
       guideHeaderHintZindex: function () {
