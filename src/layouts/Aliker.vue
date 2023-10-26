@@ -46,12 +46,17 @@
         return this.$store.state.auth.balance
       },
       guideAddFactZindex: function () {
-        return this.$store.dispatch('guide/getAddFactZindex')
+        // без объявление переменной не работает, блять
+        let currentStep = this.$store.state.guide.currentStep
+        return currentStep === 3 ? 3 : 2
       },
       guideMatesZindex: function () {
-        return this.$store.dispatch('guide/getMatesZindex')
+        // без объявление переменной не работает, блять
+        let currentStep = this.$store.state.guide.currentStep
+        return currentStep === 4 ? 3 : 2
       },
       isBackgroundHidden: function () {
+        console.log('backrg')
         let currentStep = this.$store.state.guide.currentStep
         if (currentStep >= 3 && currentStep < 10) {
           return 'hiddenBackgound'
