@@ -10,10 +10,10 @@
                 </b-button>
             </div>
         </div>
-        <div v-if="this.guide.currentStepNumber === 5 && (this.guide.steps[this.guide.currentStepNumber] && this.guide.steps[this.guide.currentStepNumber].text)" class="column">
+        <div v-if="this.$store.state.guide.currentStep === 6 && (this.guide.steps[this.$store.state.guide.currentStep] && this.guide.steps[this.$store.state.guide.currentStep].text)" class="column">
             <div v-bind:style="{ zIndex: guideHeaderHintZindex }" class="notification">
                 <div class="content">
-                    <span v-html="this.guide.steps[this.guide.currentStepNumber].text"></span>
+                    <span v-html="this.guide.steps[this.$store.state.guide.currentStep].text"></span>
                 </div>
             </div>
         </div>
