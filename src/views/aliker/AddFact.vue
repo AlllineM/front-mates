@@ -64,12 +64,11 @@
           .then((response) => {
             this.body = ''
             this.showModal = true
-            if (this.guide.currentStepNumber === 3) {
-              this.nextGuideStep()
-              this.$router.push('fact')
-              this.$store.state.auth.guideMatesZindex = 3
-              this.$store.state.auth.guideAddFactZindex = 2
+            let currentStep = this.$store.state.guide.currentStep
+            if (currentStep === 4) {
+              this.$store.dispatch('guide/nextStep')
             }
+            this.$router.push('fact')
           })
           .catch((error) => {
             console.log(error)
