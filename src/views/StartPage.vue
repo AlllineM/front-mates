@@ -28,7 +28,7 @@
             <br>
             <div id="main-content" class="columns is-centered">
                 <div id="fact" v-bind:style="{ zIndex: guideHintZindex }" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                    <div v-if="this.$store.state.guide.currentStep >= 0 && this.$store.state.guide.currentStep <= 1" class="column">
+                    <div v-if="this.$store.state.guide.currentStep >= 0 && this.$store.state.guide.currentStep <= 1 && (this.guide && this.guide.steps[this.$store.state.guide.currentStep] && this.guide.steps[this.$store.state.guide.currentStep].text)" class="column">
                         <div class="notification">
                             <div class="content">
                                 <span v-html="this.guide.steps[this.$store.state.guide.currentStep].text"></span>
@@ -71,7 +71,7 @@
             </div>
             <div class="columns is-centered">
                 <div id="registration" v-bind:style="{ zIndex: guideRegHintZindex }" class="fact column is-6-tablet is-6-desktop is-6-widescreen">
-                    <div v-if="this.$store.state.guide.currentStep === 2" class="column">
+                    <div v-if="this.$store.state.guide.currentStep === 2 && (this.guide && this.guide.steps[this.$store.state.guide.currentStep] && this.guide.steps[this.$store.state.guide.currentStep].text)" class="column">
                         <div class="notification">
                             <div class="content">
                                 <span v-html="this.guide.steps[this.$store.state.guide.currentStep].text"></span>
@@ -195,7 +195,7 @@ export default {
             // 7
             text: 'Здесь отображаются только факты, которые вы оценили одинаково.' +
                 '<br>' +
-                'Совпадения можно использовать, как зацепки для начала диалога) Нажми «написать», чтобы посмотреть чат'
+                'Совпадения можно использовать, как зацепки для начала диалога) Нажми вверху «написать», чтобы посмотреть чат'
           },
           {
             // 8
